@@ -1,49 +1,111 @@
+
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Add Money - Beeperpay</title>
 
 <style>
-
 *{box-sizing:border-box}
 
-body{font-family:Arial,sans-serif;background:#f3f5f9;color:#07152e;padding:20px}
+body{
+font-family:Arial,sans-serif;
+background:#f3f5f9;
+color:#07152e;
+padding:20px;
+}
 
-.container{max-width:450px;margin:30px auto;background:white;padding:25px;border-radius:12px}
+.container{
+max-width:450px;
+margin:30px auto;
+background:white;
+padding:25px;
+border-radius:12px;
+box-shadow:0 4px 15px rgba(0,0,0,.05);
+}
 
 h2{text-align:center;letter-spacing:2px}
-
 .brand{text-align:center;color:#b58a2b;font-size:12px}
-
 .tagline{text-align:center;font-size:11px;color:#687386;margin-top:7px}
 
 label{display:block;margin-top:18px;font-weight:bold}
 
-input,select{width:100%;padding:13px;margin-top:8px;border:1px solid #ccc;border-radius:7px;font-size:16px}
+input,select{
+width:100%;
+padding:13px;
+margin-top:8px;
+border:1px solid #ccc;
+border-radius:7px;
+font-size:16px;
+}
 
-button{width:100%;padding:14px;margin-top:22px;background:#07152e;color:white;border:0;border-radius:7px;font-weight:bold;cursor:pointer}
+button{
+width:100%;
+padding:14px;
+margin-top:22px;
+background:#07152e;
+color:white;
+border:0;
+border-radius:7px;
+font-weight:bold;
+cursor:pointer;
+}
 
 button:disabled{opacity:.6}
 
-#message{margin-top:18px;line-height:1.6;overflow-wrap:anywhere;font-size:14px}
-
-a{color:#07152e}
-
-.notice{font-size:12px;color:#666;margin-top:20px;line-height:1.6}
+#message{
+margin-top:18px;
+line-height:1.6;
+overflow-wrap:anywhere;
+font-size:14px;
+}
 
 .success{color:#16803c}
-
 .error{color:#b42318}
 
-</style>
+.payment-box{
+display:none;
+margin-top:20px;
+padding:18px;
+background:#f3f5f9;
+border-radius:10px;
+line-height:1.8;
+}
 
+.payment-box h3{text-align:center}
+
+.account-number{
+font-size:27px;
+font-weight:bold;
+letter-spacing:2px;
+text-align:center;
+color:#07152e;
+}
+
+.detail{
+border-bottom:1px solid #ddd;
+padding:9px 0;
+}
+
+.detail span{
+float:right;
+font-weight:bold;
+}
+
+.copy-button{
+background:#b58a2b;
+color:#07152e;
+margin-top:12px;
+}
+
+.notice{
+font-size:12px;
+color:#666;
+margin-top:20px;
+line-height:1.6;
+}
+</style>
 </head>
 
 <body>
@@ -51,9 +113,7 @@ a{color:#07152e}
 <div class="container">
 
 <h2>BEEPERPAY</h2>
-
 <div class="brand">MICROFINANCE BANK</div>
-
 <div class="tagline">Your money. Your future. Our priority.</div>
 
 <h3>Add Money</h3>
@@ -62,36 +122,83 @@ a{color:#07152e}
 
 <label for="amount">Amount (₦)</label>
 
-<input type="number" id="amount" min="100" step="1" required placeholder="Enter amount">
+<input
+type="number"
+id="amount"
+min="100"
+step="1"
+required
+placeholder="Enter amount"
+>
 
 <label for="method">Payment Method</label>
 
 <select id="method" required>
-
 <option value="">Select payment method</option>
-
-<option value="Bank Transfer">Bank Transfer</option>
-
-<option value="Debit Card (Demo)">Debit Card (Demo)</option>
-
+<option value="BANK_TRANSFER">Bank Transfer (Paga)</option>
+<option value="DEMO">Debit Card (Demo)</option>
 </select>
 
-<button type="submit" id="submitButton">CONTINUE</button>
+<button type="submit" id="submitButton">
+CONTINUE
+</button>
 
 </form>
 
 <div id="message"></div>
+
+<div class="payment-box" id="paymentBox">
+
+<h3>Complete Your Payment</h3>
+
+<div class="detail">
+Bank <span id="bankName">Paga</span>
+</div>
+
+<div class="detail">
+Account name <span id="accountName">-</span>
+</div>
+
+<p style="text-align:center;margin-bottom:5px">
+ACCOUNT NUMBER
+</p>
+
+<div class="account-number" id="accountNumber">-</div>
+
+<button
+type="button"
+class="copy-button"
+id="copyButton">
+COPY ACCOUNT NUMBER
+</button>
+
+<div class="detail">
+Amount to pay <span id="paymentAmount">-</span>
+</div>
+
+<div class="detail">
+Reference <span id="paymentReference">-</span>
+</div>
+
+<div class="detail">
+Expires <span id="expiryTime">-</span>
+</div>
+
+<p class="notice">
+Transfer the exact amount displayed above.
+Your account will be credited only after Paga confirms
+the payment and Beeperpay verifies the notification.
+</p>
+
+</div>
 
 <p><a href="dashboard.html">Back to Dashboard</a></p>
 
 <p><a href="transactions.html">View Transaction History</a></p>
 
 <p class="notice">
-
-Demonstration only. No real money will be transferred or added to your wallet.
-
-Your request will be recorded for administrative demonstration purposes.
-
+Beeperpay Sandbox testing. Do not use this page to make
+real customer deposits until Live integration is approved.
 </p>
 
 </div>
@@ -100,165 +207,209 @@ Your request will be recorded for administrative demonstration purposes.
 
 <script>
 
-// SUPABASE CONNECTION
-
-const client=window.supabase.createClient(
-
+const client = window.supabase.createClient(
 "https://wrjvcvxswdojpxzcwyqw.supabase.co",
-
 "sb_publishable_zTksapAhIoJp_0-9w1twlQ_j7WECGcv"
-
 );
 
-// PAGE ELEMENTS
-
-const form=document.getElementById("addMoneyForm");
-
-const message=document.getElementById("message");
-
-const button=document.getElementById("submitButton");
-
-// MESSAGE DISPLAY
+const form = document.getElementById("addMoneyForm");
+const message = document.getElementById("message");
+const button = document.getElementById("submitButton");
+const paymentBox = document.getElementById("paymentBox");
 
 function showMessage(text,type){
-
-message.textContent=text;
-
-message.className=type;
-
+message.textContent = text;
+message.className = type || "";
 }
 
-// GET AUTHENTICATED CUSTOMER
+function money(value){
+return "₦" + Number(value).toLocaleString("en-NG",{
+minimumFractionDigits:2,
+maximumFractionDigits:2
+});
+}
+
+function formatExpiry(value){
+if(!value) return "Not provided";
+
+const date = new Date(value.endsWith("Z") ? value : value + "Z");
+
+if(isNaN(date.getTime())) return value;
+
+return date.toLocaleString("en-NG",{
+timeZone:"Africa/Lagos",
+dateStyle:"medium",
+timeStyle:"short"
+});
+}
 
 async function getUser(){
 
-const {data,error}=await client.auth.getUser();
+const {data,error} = await client.auth.getUser();
 
-if(error||!data.user){
-
-window.location.href="login.html";
-
+if(error || !data.user){
+window.location.href = "login.html";
 return null;
-
 }
 
 return data.user;
-
 }
 
-// GENERATE REFERENCE
-
-function generateReference(){
-
-return "BEEPER"+Date.now()+Math.floor(Math.random()*1000);
-
-}
-
-// SAVE ADD MONEY REQUEST
+// CREATE PAYMENT
 
 form.addEventListener("submit",async function(e){
 
 e.preventDefault();
 
-button.disabled=true;
+paymentBox.style.display = "none";
 
-button.textContent="SAVING...";
+button.disabled = true;
+button.textContent = "PROCESSING...";
 
-showMessage("Saving your demonstration request...","");
+showMessage("Preparing your payment request...","");
 
 try{
 
-const user=await getUser();
+const user = await getUser();
 
 if(!user){
-
 throw new Error("Please sign in to continue.");
-
 }
 
-const amount=Number(document.getElementById("amount").value);
+const amount = Number(
+document.getElementById("amount").value
+);
 
-const method=document.getElementById("method").value;
+const method = document.getElementById("method").value;
 
-if(!Number.isFinite(amount)||amount<100){
-
-throw new Error("Enter an amount of at least ₦100.");
-
+if(!Number.isFinite(amount) || amount < 100){
+throw new Error("Minimum deposit is ₦100.");
 }
 
 if(!Number.isInteger(amount)){
-
 throw new Error("Enter a whole number amount.");
-
 }
 
-if(!method){
-
-throw new Error("Select a payment method.");
-
-}
-
-const reference=generateReference();
-
-const {data,error}=await client
-
-.from("transaction_requests")
-
-.insert({
-
-user_id:user.id,
-
-transaction_type:"Add Money",
-
-amount:amount,
-
-description:"Payment Method: "+method+" | Reference: "+reference,
-
-status:"Pending"
-
-})
-
-.select("id,amount,status,created_at")
-
-.single();
-
-if(error){
-
-throw error;
-
-}
+if(method === "DEMO"){
 
 showMessage(
-
-"Your Add Money demonstration request was saved successfully. Reference: "+reference+". Amount: ₦"+Number(data.amount).toLocaleString("en-NG")+". Status: "+data.status+". No money was transferred.",
-
+"Demo card payment selected. No money will be transferred. Please use Bank Transfer for Paga testing.",
 "success"
+);
 
+return;
+}
+
+if(method !== "BANK_TRANSFER"){
+throw new Error("Please select a payment method.");
+}
+
+// CALL SECURE SUPABASE EDGE FUNCTION
+
+const {data,error} = await client.functions.invoke(
+"paga-create-payment",
+{
+body:{
+amount:amount
+}
+}
+);
+
+if(error){
+throw error;
+}
+
+if(!data || !data.success || !data.payment){
+throw new Error(
+data?.message || "Unable to create Paga payment request."
+);
+}
+
+const payment = data.payment;
+
+// DISPLAY VIRTUAL ACCOUNT
+
+if(!payment.accountNumber){
+throw new Error(
+"Paga did not return an account number. Please contact support."
+);
+}
+
+document.getElementById("bankName").textContent =
+payment.bankName || "Paga";
+
+document.getElementById("accountName").textContent =
+payment.accountName || "Beeperpay";
+
+document.getElementById("accountNumber").textContent =
+payment.accountNumber;
+
+document.getElementById("paymentAmount").textContent =
+money(payment.totalPaymentAmount ?? amount);
+
+document.getElementById("paymentReference").textContent =
+payment.referenceNumber || "-";
+
+document.getElementById("expiryTime").textContent =
+formatExpiry(payment.expiryDateTimeUTC);
+
+paymentBox.style.display = "block";
+
+showMessage(
+"Your Paga payment account has been created. Transfer the displayed amount to complete your deposit.",
+"success"
 );
 
 form.reset();
 
 }catch(error){
 
-console.error("Add Money Error:",error);
+console.error("Paga Payment Error:",error);
 
 showMessage(
-
-"Unable to save request: "+error.message,
-
+"Unable to create payment: " + error.message,
 "error"
-
 );
 
 }finally{
 
-button.disabled=false;
-
-button.textContent="CONTINUE";
+button.disabled = false;
+button.textContent = "CONTINUE";
 
 }
 
 });
+
+// COPY ACCOUNT NUMBER
+
+document.getElementById("copyButton").addEventListener(
+"click",
+async function(){
+
+const account =
+document.getElementById("accountNumber").textContent;
+
+try{
+
+await navigator.clipboard.writeText(account);
+
+this.textContent = "COPIED!";
+
+setTimeout(()=>{
+this.textContent = "COPY ACCOUNT NUMBER";
+},2000);
+
+}catch(error){
+
+showMessage(
+"Unable to copy account number. Please copy it manually.",
+"error"
+);
+
+}
+
+}
+);
 
 // CHECK CUSTOMER SESSION
 
@@ -267,5 +418,4 @@ getUser();
 </script>
 
 </body>
-
 </html>
