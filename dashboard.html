@@ -1,649 +1,275 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Beeperpay - Home</title>
+<title>Beeperpay - Dashboard</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
- --navy:#06152f;--navy2:#102b50;--gold:#e9c36a;
- --gold2:#fff0bd;--glass:rgba(255,255,255,.76);--text:#10213e;
+ --navy:#050e20;--navy2:#0b1c36;--gold:#d8b568;
+ --gold2:#f8e5b2;--text:#edf1f8;--muted:#9ba9bd;
+ --glass:rgba(255,255,255,.075);--line:rgba(255,255,255,.13)
 }
 body{
  margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
- background:radial-gradient(circle at 10% 5%,#dce7f7,transparent 35%),linear-gradient(145deg,#f8faff,#e9eef7);
- color:var(--text);padding-bottom:100px;
+ color:var(--text);
+ background:
+ radial-gradient(ellipse at 15% 5%,#17365d 0%,transparent 38%),
+ radial-gradient(ellipse at 90% 45%,#172943 0%,transparent 35%),
+ linear-gradient(145deg,#050c19,#0a1930 55%,#071020);
+ padding-bottom:110px
 }
 header{
- background:linear-gradient(135deg,rgba(20,52,91,.98),rgba(3,15,36,.99));
- color:white;padding:24px 18px 30px;border-radius:0 0 30px 30px;
- box-shadow:0 12px 35px #07183130;position:relative;overflow:hidden;
+ position:relative;overflow:hidden;padding:27px 20px 32px;
+ border-radius:0 0 34px 34px;
+ background:radial-gradient(ellipse at 80% 0%,#ffffff16,transparent 45%),
+ linear-gradient(140deg,#152e50,#071326 75%);
+ border-bottom:1px solid #d8b56850;box-shadow:0 20px 55px #0008
 }
 header:before{
- content:"";position:absolute;width:260px;height:260px;right:-110px;top:-130px;
- border-radius:50%;background:linear-gradient(135deg,#ffffff25,#e9c36a08);
- border:1px solid #ffffff20;
-}
-header:after{
- content:"";position:absolute;left:-100px;bottom:-180px;width:280px;height:280px;
- border-radius:50%;border:1px solid #e9c36a35;
+ content:"";position:absolute;width:300px;height:300px;right:-160px;top:-180px;
+ border-radius:50%;border:1px solid #f8e5b245;box-shadow:0 0 60px #d8b56820
 }
 .top,.greeting,.balance-card{position:relative;z-index:1}
 .top{display:flex;justify-content:space-between;align-items:center}
-.brand-wrap{display:flex;align-items:center;gap:9px}
-.brand-person{font-size:25px}
-.brand{
- color:var(--gold);font-weight:900;font-size:21px;letter-spacing:1.5px;
- text-shadow:0 2px 12px #e9c36a40;
-}
-.top-icons{display:flex;align-items:center;gap:15px;font-size:23px}
-.notification{cursor:pointer}
-.greeting{margin-top:27px;font-size:13px;color:#cbd8eb}
-.greeting h2{color:white;margin:7px 0;font-size:25px;font-weight:750;letter-spacing:-.5px}
+.brand-wrap{display:flex;align-items:center;gap:12px}
+.brand-person{font-size:26px}
+.brand{color:var(--gold2);font-size:21px;font-weight:900;letter-spacing:2px;text-shadow:0 0 20px #d8b56870}
+.notification{font-size:23px;text-decoration:none;filter:drop-shadow(0 0 8px #d8b56855)}
+.greeting{margin-top:32px;color:#bdc9d9;font-size:13px;letter-spacing:.4px}
+.greeting h2{color:white;font-size:27px;font-weight:750;letter-spacing:-.8px;margin:9px 0}
 .balance-card{
- background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.035) 45%,rgba(233,195,106,.12)),linear-gradient(145deg,#173c68,#07172f);
- color:white;border:1px solid #ffffff45;border-radius:23px;padding:22px;margin-top:23px;
- box-shadow:0 12px 30px #00000030,inset 0 1px 1px #ffffff45;
- backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
- position:relative;overflow:hidden;
+ overflow:hidden;margin-top:26px;padding:25px 23px;min-height:165px;
+ border-radius:26px;border:1px solid #e9d29b80;
+ background:linear-gradient(115deg,#ffffff20,transparent 35%,#d8b56815 75%),
+ linear-gradient(145deg,#23466c,#0b1a31 65%,#101d30);
+ box-shadow:0 20px 45px #0008,inset 0 1px 2px #ffffff65;
+ backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px)
 }
 .balance-card:before{
- content:"";position:absolute;width:150%;height:75%;left:-20%;top:-45%;
- background:linear-gradient(110deg,transparent,#ffffff17,transparent);
- transform:rotate(-12deg);pointer-events:none;
+ content:"";position:absolute;top:-65%;left:-35%;width:150%;height:110%;
+ background:linear-gradient(115deg,transparent 35%,#ffffff20 48%,transparent 60%);
+ transform:rotate(-15deg);pointer-events:none
 }
-.balance-label{font-size:13px;color:#dce7f7}
-.balance-line{display:flex;align-items:center;gap:11px;margin:12px 0}
-.balance-line h1{color:var(--gold2);font-size:32px;margin:0;letter-spacing:-1px;text-shadow:0 2px 15px #e9c36a35}
+.balance-label{color:#d5deeb;font-size:13px;letter-spacing:.7px}
+.balance-line{display:flex;align-items:center;gap:12px;margin:16px 0}
+.balance-line h1{color:var(--gold2);font-size:34px;font-weight:800;letter-spacing:-1.5px;margin:0}
 .eye{
- background:rgba(255,255,255,.15);color:white;border:1px solid #ffffff35;
- border-radius:50%;width:34px;height:34px;padding:6px;display:grid;
- place-items:center;cursor:pointer;
+ display:grid;place-items:center;width:37px;height:37px;border-radius:50%;
+ background:#ffffff15;border:1px solid #ffffff35;color:white;cursor:pointer
 }
-.eye svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2}
-.earnings{color:#d1ddef;font-size:12px;margin-top:12px}
-main{max-width:650px;margin:auto;padding:17px}
-.section-head{display:flex;align-items:center;justify-content:space-between;margin:25px 2px 14px}
-.section-head h3{margin:0;font-size:17px;font-weight:750;letter-spacing:-.3px}
-.section-head a{text-decoration:none;color:#a47a25;font-size:12px;font-weight:bold}
+.eye svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.earnings{color:#c4cfdf;font-size:12px;margin-top:13px}
+main{max-width:650px;margin:auto;padding:20px 17px}
+.section-head{display:flex;align-items:center;justify-content:space-between;margin:30px 3px 16px}
+.section-head h3{margin:0;color:#f6f7fb;font-size:17px;font-weight:750}
+.section-head a{color:var(--gold);text-decoration:none;font-size:11px;font-weight:800}
 .action-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px 9px}
 .action{
- background:var(--glass);border:1px solid #ffffff;border-radius:19px;
- padding:15px 4px;text-align:center;color:#142744;text-decoration:none;
- min-width:0;box-shadow:0 5px 17px #142b4d0b,inset 0 1px 1px white;
- backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);
- cursor:pointer;font-family:inherit;transition:transform .2s,box-shadow .2s;
+ min-width:0;padding:16px 4px;border-radius:20px;text-align:center;color:#f2f5fa;
+ text-decoration:none;font-family:inherit;cursor:pointer;
+ background:linear-gradient(145deg,#ffffff12,#ffffff04);
+ border:1px solid #ffffff17;box-shadow:0 8px 22px #0003,inset 0 1px 1px #ffffff20;
+ backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)
 }
-.action:active{transform:scale(.96);box-shadow:0 2px 8px #142b4d15}
+.action:active{transform:scale(.95);border-color:var(--gold)}
 .action .symbol{
- width:45px;height:45px;margin:0 auto 10px;border-radius:15px;
- display:grid;place-items:center;font-size:22px;color:#f4d17b;
- background:linear-gradient(145deg,#173b68,#071a36);
- box-shadow:0 4px 12px #07183125,inset 0 1px 2px #ffffff45;
+ display:grid;place-items:center;width:47px;height:47px;margin:0 auto 11px;
+ border-radius:16px;color:var(--gold2);font-size:22px;
+ background:linear-gradient(145deg,#29496e,#0a1930);
+ border:1px solid #d8b56845;box-shadow:0 7px 16px #0005
 }
-.action strong{font-size:11px;display:block;font-weight:750}
-.action small{display:block;font-size:9px;color:#a47a25;margin-top:5px}
-.history-card{
- background:rgba(255,255,255,.8);border:1px solid white;border-radius:18px;
- padding:16px;display:flex;align-items:center;gap:12px;
- box-shadow:0 5px 18px #142b4d0b;backdrop-filter:blur(15px);
- -webkit-backdrop-filter:blur(15px);
+.action strong{display:block;font-size:10px;font-weight:750}
+.action small{display:block;margin-top:5px;color:var(--gold);font-size:9px}
+.history-card,.receive-card{
+ border:1px solid #ffffff17;border-radius:21px;
+ background:linear-gradient(145deg,#ffffff12,#ffffff05);
+ box-shadow:0 12px 28px #0003,inset 0 1px 1px #ffffff15;
+ backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)
 }
+.history-card{display:flex;align-items:center;gap:13px;padding:17px}
 .history-icon{
- width:44px;height:44px;border-radius:15px;display:grid;place-items:center;
- background:linear-gradient(145deg,#173b68,#071a36);color:#f4d17b;font-size:20px;
+ display:grid;place-items:center;width:46px;height:46px;flex-shrink:0;
+ border-radius:15px;color:var(--gold2);font-size:20px;
+ background:linear-gradient(145deg,#29496e,#0a1930);border:1px solid #d8b56845
 }
 .history-info{flex:1;min-width:0}
-.history-info strong{font-size:13px}
-.history-info p{margin:5px 0 0;color:#8791a1;font-size:11px}
-.history-amount{font-size:13px;font-weight:bold}
+.history-info strong{color:#fff;font-size:13px}
+.history-info p{margin:5px 0 0;color:var(--muted);font-size:11px}
+.history-amount{color:var(--gold2);font-size:13px;font-weight:800}
 .promo{
- background:linear-gradient(120deg,rgba(255,255,255,.12),transparent),linear-gradient(135deg,#153b68,#06152f);
- color:white;border:1px solid #ffffff35;padding:20px;border-radius:21px;
  display:flex;align-items:center;justify-content:space-between;gap:12px;
- margin-top:14px;box-shadow:0 9px 24px #07183125;
+ margin-top:15px;padding:22px;border-radius:23px;border:1px solid #d8b56855;
+ background:linear-gradient(120deg,#ffffff17,transparent),linear-gradient(145deg,#1c3a5e,#071326);
+ box-shadow:0 14px 30px #0005
 }
-.promo h3{margin:0 0 8px;color:var(--gold);font-size:18px}
-.promo p{font-size:12px;line-height:1.5;margin:0;color:#e1e8f1}
+.promo h3{color:var(--gold2);font-size:18px;margin:0 0 9px}
+.promo p{color:#d2dbea;font-size:12px;line-height:1.6;margin:0}
 .promo button{
- background:linear-gradient(135deg,#fff0bd,#d7a83f);color:#07152c;
- border:0;border-radius:20px;padding:11px 15px;font-weight:bold;box-shadow:0 4px 12px #0002;
+ flex-shrink:0;border:1px solid #fff1c7;border-radius:25px;padding:12px 17px;
+ color:#172238;font-weight:800;background:linear-gradient(135deg,#fff0bd,#c49a4c)
 }
-.receive-card{
- background:rgba(255,255,255,.82);border:1px solid white;padding:17px;
- border-radius:19px;box-shadow:0 5px 18px #142b4d0b;
- backdrop-filter:blur(15px);-webkit-backdrop-filter:blur(15px);
-}
-.receive-card p{font-size:12px;border-bottom:1px solid #e9edf4;padding:9px 0;overflow-wrap:anywhere}
-.receive-card strong{color:#263c5e}
+.receive-card{padding:18px}
+.receive-card p{color:#d7dfeb;font-size:12px;padding:11px 0;border-bottom:1px solid #ffffff13;overflow-wrap:anywhere}
+.receive-card strong{color:var(--gold2)}
 .copy-btn{
- background:linear-gradient(135deg,#173b68,#06152f);color:#f5d17b;
- padding:14px;border:1px solid #ffffff30;border-radius:12px;width:100%;
- font-weight:bold;box-shadow:0 5px 14px #07183120;
+ width:100%;padding:15px;border-radius:14px;border:1px solid #fff0bd80;
+ color:#172238;font-size:12px;font-weight:900;letter-spacing:1px;
+ background:linear-gradient(135deg,#fff0bd,#c49a4c)
 }
 .notice{
- background:#fff7e5;color:#765817;border:1px solid #f0dfb6;font-size:11px;
- line-height:1.6;padding:12px;border-radius:12px;margin-top:12px;
+ margin-top:13px;padding:13px;border-radius:13px;color:#f3dba5;
+ background:#d8b56812;border:1px solid #d8b56840;font-size:11px;line-height:1.7
 }
 .bottom-nav{
- position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.88);
- border-top:1px solid #ffffff;display:grid;grid-template-columns:repeat(4,1fr);
- padding:11px 5px calc(11px + env(safe-area-inset-bottom));z-index:10;
- box-shadow:0 -7px 25px #142b4d10;backdrop-filter:blur(22px);
- -webkit-backdrop-filter:blur(22px);
+ position:fixed;z-index:10;left:0;right:0;bottom:0;
+ display:grid;grid-template-columns:repeat(4,1fr);
+ padding:12px 5px calc(12px + env(safe-area-inset-bottom));
+ background:rgba(5,14,32,.92);border-top:1px solid #d8b56835;
+ box-shadow:0 -12px 35px #0006;backdrop-filter:blur(25px)
 }
 .bottom-nav a,.bottom-nav button{
- text-align:center;text-decoration:none;color:#8993a2;background:none;
- border:0;font-size:11px;font-weight:bold;
+ color:#9ba9bd;text-align:center;text-decoration:none;background:none;
+ border:0;font-size:11px;font-weight:700
 }
-.bottom-nav span{display:block;font-size:21px;margin-bottom:5px}
-.bottom-nav .active{color:#a47a25}
-footer{text-align:center;color:#8993a2;font-size:10px;line-height:1.6;padding:22px 12px}
+.bottom-nav span{display:block;font-size:22px;margin-bottom:5px}
+.bottom-nav .active{color:var(--gold2)}
+footer{padding:24px 12px;color:#8f9db1;text-align:center;font-size:10px;line-height:1.8}
 @media(max-width:370px){
  .action-grid{grid-template-columns:repeat(3,1fr)}
  .balance-line h1{font-size:27px}
+ .brand{font-size:18px}
 }
 </style>
+</head>
 
-* {
-  box-sizing: border-box;
-  -webkit-tap-highlight-color: transparent;
-}
+<body>
+<header>
+ <div class="top">
+  <div class="brand-wrap">
+   <span class="brand-person">👤</span>
+   <div class="brand">BEEPERPAY</div>
+  </div>
+  <a class="notification" href="notifications.html" aria-label="Notifications">🔔</a>
+ </div>
 
-:root {
-  --navy: #050e20;
-  --navy2: #0b1c36;
-  --gold: #d8b568;
-  --gold2: #f8e5b2;
-  --text: #edf1f8;
-  --muted: #9ba9bd;
-  --glass: rgba(255,255,255,.075);
-  --line: rgba(255,255,255,.13);
-}
+ <div class="greeting">
+  <span>Welcome back</span>
+  <h2 id="welcome">Hi, Customer</h2>
+  <span>Your money. Your future. Our priority.</span>
+ </div>
 
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
-  color: var(--text);
-  background:
-    radial-gradient(ellipse at 15% 5%, #17365d 0%, transparent 38%),
-    radial-gradient(ellipse at 90% 45%, #172943 0%, transparent 35%),
-    linear-gradient(145deg, #050c19, #0a1930 55%, #071020);
-  padding-bottom: 110px;
-}
+ <div class="balance-card">
+  <div class="balance-label">Available Balance</div>
+  <div class="balance-line">
+   <h1 id="walletBalance">••••••</h1>
+   <button class="eye" id="toggleBalance" type="button" aria-label="Show balance">
+    <svg id="eyeIcon" viewBox="0 0 24 24">
+     <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
+     <circle cx="12" cy="12" r="3"/>
+    </svg>
+   </button>
+  </div>
+  <div class="earnings">Demo earnings: ₦0.00</div>
+ </div>
+</header>
 
-header {
-  position: relative;
-  overflow: hidden;
-  padding: 27px 20px 32px;
-  border-radius: 0 0 34px 34px;
-  background:
-    radial-gradient(ellipse at 80% 0%, #ffffff16, transparent 45%),
-    linear-gradient(140deg, #152e50, #071326 75%);
-  border-bottom: 1px solid #d8b56850;
-  box-shadow: 0 20px 55px #0008;
-}
+<main>
+ <div class="section-head">
+  <h3>Transaction History</h3>
+  <a href="transactions.html">VIEW ALL ›</a>
+ </div>
 
-header:before {
-  content: "";
-  position: absolute;
-  width: 300px;
-  height: 300px;
-  right: -160px;
-  top: -180px;
-  border-radius: 50%;
-  border: 1px solid #f8e5b245;
-  box-shadow: 0 0 60px #d8b56820;
-}
+ <div class="history-card" id="latestTransaction">
+  <div class="history-icon">📄</div>
+  <div class="history-info">
+   <strong>No transactions yet</strong>
+   <p>Your recent activity will appear here.</p>
+  </div>
+ </div>
 
-header:after {
-  content: "";
-  position: absolute;
-  width: 230px;
-  height: 230px;
-  left: -150px;
-  bottom: -170px;
-  border-radius: 50%;
-  border: 1px solid #ffffff20;
-}
+ <div class="section-head"><h3>Money Services</h3></div>
+ <div class="action-grid">
+  <a class="action" href="add-money.html"><div class="symbol">💰</div><strong>Add Money</strong></a>
+  <a class="action" href="transfer.html"><div class="symbol">🏦</div><strong>To Bank</strong></a>
+  <a class="action" href="beeperpay-transfer.html"><div class="symbol">🔄</div><strong>To Beeperpay</strong></a>
+  <button class="action" onclick="comingSoon('Savings')"><div class="symbol">🐷</div><strong>Savings</strong><small>Coming soon</small></button>
+  <button class="action" onclick="comingSoon('Loans')"><div class="symbol">💳</div><strong>Loan</strong><small>Coming soon</small></button>
+  <button class="action" onclick="comingSoon('Investment')"><div class="symbol">📈</div><strong>Invest</strong><small>Coming soon</small></button>
+  <button class="action" onclick="comingSoon('Rewards')"><div class="symbol">🎁</div><strong>Rewards</strong><small>Coming soon</small></button>
+  <button class="action" onclick="document.getElementById('receiveSection').scrollIntoView({behavior:'smooth'})"><div class="symbol">📥</div><strong>Receive</strong></button>
+ </div>
 
-.top, .greeting, .balance-card {
-  position: relative;
-  z-index: 1;
-}
+ <div class="section-head"><h3>More Services</h3></div>
+ <div class="action-grid">
+  <button class="action" onclick="comingSoon('Airtime')"><div class="symbol">📱</div><strong>Airtime</strong><small>Coming soon</small></button>
+  <button class="action" onclick="comingSoon('Data')"><div class="symbol">🌐</div><strong>Data</strong><small>Coming soon</small></button>
+  <button class="action" onclick="comingSoon('Betting')"><div class="symbol">🎮</div><strong>Betting</strong><small>Coming soon</small></button>
+  <button class="action" onclick="comingSoon('Electricity')"><div class="symbol">💡</div><strong>Electricity</strong><small>Coming soon</small></button>
+  <a class="action" href="support.html"><div class="symbol">🎧</div><strong>Support</strong></a>
+  <a class="action" href="profile.html"><div class="symbol">👤</div><strong>My Profile</strong></a>
+  <a class="action" href="statement.html"><div class="symbol">📑</div><strong>Statement</strong></a>
+  <a class="action" href="security.html"><div class="symbol">🔐</div><strong>Security</strong></a>
+ </div>
 
-.top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
+ <div class="section-head"><h3>Featured</h3></div>
+ <div class="promo">
+  <div>
+   <h3>Exclusive Data Deals</h3>
+   <p>Special offers are coming to Beeperpay.</p>
+  </div>
+  <button onclick="comingSoon('Data deals')">Explore</button>
+ </div>
 
-.brand-wrap {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
+ <div class="section-head" id="receiveSection"><h3>Receive Money</h3></div>
+ <div class="receive-card">
+  <p><strong>Account Name:</strong><br><span id="receiveName">Loading...</span></p>
+  <p><strong>Email Address:</strong><br><span id="receiveEmail">Loading...</span></p>
+  <p><strong>Phone Number:</strong><br><span id="receivePhone">Loading...</span></p>
+  <p><strong>Beeperpay Account Number:</strong><br>Not yet assigned</p>
+  <button class="copy-btn" id="copyDetails">COPY MY DETAILS</button>
+  <p id="copyMessage"></p>
+  <div class="notice">
+   Demo information only. Incoming payments and real bank transfers are not currently enabled.
+   Do not send real funds to these details.
+  </div>
+ </div>
 
-.brand-person {
-  font-size: 26px;
-}
+ <div class="section-head"><h3>Account Information</h3></div>
+ <div class="receive-card">
+  <p><strong>Account Status:</strong> <span id="accountStatus">Loading...</span></p>
+  <p><strong>Verification:</strong> <span id="verificationStatus">Loading...</span></p>
+ </div>
+</main>
 
-.brand {
-  color: var(--gold2);
-  font-size: 21px;
-  font-weight: 900;
-  letter-spacing: 2px;
-  text-shadow: 0 0 20px #d8b56870;
-}
+<footer>
+ BEEPERPAY<br>
+ © 2026 Beeperpay. All rights reserved.<br>
+ Demonstration platform only. No live banking services are connected.
+</footer>
 
-.top-icons {
-  display: flex;
-  gap: 15px;
-  font-size: 23px;
-}
+<nav class="bottom-nav">
+ <a class="active" href="dashboard.html"><span>⌂</span>Home</a>
+ <button onclick="comingSoon('Loans')"><span>💳</span>Loan</button>
+ <button onclick="comingSoon('Wealth')"><span>📊</span>Wealth</button>
+ <button onclick="comingSoon('Rewards')"><span>🎁</span>Reward</button>
+</nav>
 
-.notification {
-  cursor: pointer;
-  filter: drop-shadow(0 0 8px #d8b56855);
-}
-
-.greeting {
-  margin-top: 32px;
-  color: #bdc9d9;
-  font-size: 13px;
-  letter-spacing: .4px;
-}
-
-.greeting h2 {
-  color: white;
-  font-size: 27px;
-  font-weight: 750;
-  letter-spacing: -.8px;
-  margin: 9px 0;
-}
-
-.balance-card {
-  position: relative;
-  overflow: hidden;
-  margin-top: 26px;
-  padding: 25px 23px;
-  min-height: 165px;
-  border-radius: 26px;
-  border: 1px solid #e9d29b80;
-  background:
-    linear-gradient(115deg, #ffffff20, transparent 35%, #d8b56815 75%),
-    linear-gradient(145deg, #23466c, #0b1a31 65%, #101d30);
-  box-shadow:
-    0 20px 45px #0008,
-    inset 0 1px 2px #ffffff65,
-    inset 0 -1px 2px #d8b56830;
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
-}
-
-.balance-card:before {
-  content: "";
-  position: absolute;
-  top: -65%;
-  left: -35%;
-  width: 150%;
-  height: 110%;
-  background: linear-gradient(
-    115deg,
-    transparent 35%,
-    #ffffff20 48%,
-    transparent 60%
-  );
-  transform: rotate(-15deg);
-  pointer-events: none;
-}
-
-.balance-label {
-  color: #d5deeb;
-  font-size: 13px;
-  letter-spacing: .7px;
-}
-
-.balance-line {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 16px 0;
-}
-
-.balance-line h1 {
-  color: var(--gold2);
-  font-size: 34px;
-  font-weight: 800;
-  letter-spacing: -1.5px;
-  margin: 0;
-  text-shadow: 0 0 25px #d8b56850;
-}
-
-.eye {
-  display: grid;
-  place-items: center;
-  width: 37px;
-  height: 37px;
-  border-radius: 50%;
-  background: #ffffff15;
-  border: 1px solid #ffffff35;
-  color: white;
-  cursor: pointer;
-}
-
-.eye svg {
-  width: 18px;
-  height: 18px;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-}
-
-.earnings {
-  color: #c4cfdf;
-  font-size: 12px;
-  margin-top: 13px;
-}
-
-main {
-  max-width: 650px;
-  margin: auto;
-  padding: 20px 17px;
-}
-
-.section-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin: 30px 3px 16px;
-}
-
-.section-head h3 {
-  margin: 0;
-  color: #f6f7fb;
-  font-size: 17px;
-  font-weight: 750;
-  letter-spacing: -.3px;
-}
-
-.section-head a {
-  color: var(--gold);
-  text-decoration: none;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .7px;
-}
-
-.action-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px 9px;
-}
-
-.action {
-  min-width: 0;
-  padding: 16px 4px;
-  border-radius: 20px;
-  text-align: center;
-  color: #f2f5fa;
-  text-decoration: none;
-  font-family: inherit;
-  cursor: pointer;
-  background:
-    linear-gradient(145deg, #ffffff12, #ffffff04);
-  border: 1px solid #ffffff17;
-  box-shadow:
-    0 8px 22px #0003,
-    inset 0 1px 1px #ffffff20;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  transition: transform .2s, border-color .2s;
-}
-
-.action:active {
-  transform: scale(.95);
-  border-color: var(--gold);
-}
-
-.action .symbol {
-  display: grid;
-  place-items: center;
-  width: 47px;
-  height: 47px;
-  margin: 0 auto 11px;
-  border-radius: 16px;
-  color: var(--gold2);
-  font-size: 22px;
-  background:
-    linear-gradient(145deg, #29496e, #0a1930);
-  border: 1px solid #d8b56845;
-  box-shadow:
-    0 7px 16px #0005,
-    inset 0 1px 2px #ffffff35;
-}
-
-.action strong {
-  display: block;
-  font-size: 10px;
-  font-weight: 750;
-}
-
-.action small {
-  display: block;
-  margin-top: 5px;
-  color: var(--gold);
-  font-size: 9px;
-}
-
-.history-card,
-.receive-card {
-  border: 1px solid #ffffff17;
-  border-radius: 21px;
-  background:
-    linear-gradient(145deg, #ffffff12, #ffffff05);
-  box-shadow: 0 12px 28px #0003, inset 0 1px 1px #ffffff15;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-}
-
-.history-card {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-  padding: 17px;
-}
-
-.history-icon {
-  display: grid;
-  place-items: center;
-  width: 46px;
-  height: 46px;
-  flex-shrink: 0;
-  border-radius: 15px;
-  color: var(--gold2);
-  font-size: 20px;
-  background: linear-gradient(145deg, #29496e, #0a1930);
-  border: 1px solid #d8b56845;
-}
-
-.history-info {
-  flex: 1;
-  min-width: 0;
-}
-
-.history-info strong {
-  color: #fff;
-  font-size: 13px;
-}
-
-.history-info p {
-  margin: 5px 0 0;
-  color: var(--muted);
-  font-size: 11px;
-}
-
-.history-amount {
-  color: var(--gold2);
-  font-size: 13px;
-  font-weight: 800;
-}
-
-.promo {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 15px;
-  padding: 22px;
-  border-radius: 23px;
-  border: 1px solid #d8b56855;
-  background:
-    linear-gradient(120deg, #ffffff17, transparent),
-    linear-gradient(145deg, #1c3a5e, #071326);
-  box-shadow: 0 14px 30px #0005;
-}
-
-.promo h3 {
-  color: var(--gold2);
-  font-size: 18px;
-  margin: 0 0 9px;
-}
-
-.promo p {
-  color: #d2dbea;
-  font-size: 12px;
-  line-height: 1.6;
-  margin: 0;
-}
-
-.promo button {
-  flex-shrink: 0;
-  border: 1px solid #fff1c7;
-  border-radius: 25px;
-  padding: 12px 17px;
-  color: #172238;
-  font-weight: 800;
-  background: linear-gradient(135deg, #fff0bd, #c49a4c);
-  box-shadow: 0 5px 18px #d8b56835;
-}
-
-.receive-card {
-  padding: 18px;
-}
-
-.receive-card p {
-  color: #d7dfeb;
-  font-size: 12px;
-  padding: 11px 0;
-  border-bottom: 1px solid #ffffff13;
-  overflow-wrap: anywhere;
-}
-
-.receive-card strong {
-  color: var(--gold2);
-}
-
-.copy-btn {
-  width: 100%;
-  padding: 15px;
-  border-radius: 14px;
-  border: 1px solid #fff0bd80;
-  color: #172238;
-  font-size: 12px;
-  font-weight: 900;
-  letter-spacing: 1px;
-  background: linear-gradient(135deg, #fff0bd, #c49a4c);
-  box-shadow: 0 8px 22px #0004;
-}
-
-.notice {
-  margin-top: 13px;
-  padding: 13px;
-  border-radius: 13px;
-  color: #f3dba5;
-  background: #d8b56812;
-  border: 1px solid #d8b56840;
-  font-size: 11px;
-  line-height: 1.7;
-}
-
-.bottom-nav {
-  position: fixed;
-  z-index: 10;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  padding: 12px 5px calc(12px + env(safe-area-inset-bottom));
-  background: rgba(5, 14, 32, .92);
-  border-top: 1px solid #d8b56835;
-  box-shadow: 0 -12px 35px #0006;
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
-}
-
-.bottom-nav a,
-.bottom-nav button {
-  color: #9ba9bd;
-  text-align: center;
-  text-decoration: none;
-  background: none;
-  border: 0;
-  font-size: 11px;
-  font-weight: 700;
-}
-
-.bottom-nav span {
-  display: block;
-  font-size: 22px;
-  margin-bottom: 5px;
-}
-
-.bottom-nav .active {
-  color: var(--gold2);
-}
-
-footer {
-  padding: 24px 12px;
-  color: #8f9db1;
-  text-align: center;
-  font-size: 10px;
-  line-height: 1.8;
-}
-
-@media(max-width:370px) {
-  .action-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .balance-line h1 {
-    font-size: 27px;
-  }
-
-  .brand {
-    font-size: 18px;
-  }
-}
-
-);
+<script>
+const SUPABASE_URL = "https://wrjvcvxswdojpxzcwyqw.supabase.co";
+const SUPABASE_KEY = "sb_publishable_zTksapAhIoJp_0-9w1twlQ_j7WECGcv";
+const client = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 const DEMO_BALANCE = 0;
 let balanceVisible = false;
+let customerDetails = {name:"",email:"",phone:""};
 
-let customerDetails = {
- name:"",
- email:"",
- phone:""
-};
-
-const money = value =>
- "₦" + (Number(value)||0).toLocaleString("en-NG",{
-  minimumFractionDigits:2,
-  maximumFractionDigits:2
+const money = value => "₦" + (Number(value)||0).toLocaleString("en-NG",{
+ minimumFractionDigits:2,maximumFractionDigits:2
 });
 
 function updateBalance(){
@@ -651,35 +277,21 @@ function updateBalance(){
  const button = document.getElementById("toggleBalance");
  const icon = document.getElementById("eyeIcon");
 
- balance.textContent = balanceVisible
-  ? money(DEMO_BALANCE)
-  : "••••••";
+ balance.textContent = balanceVisible ? money(DEMO_BALANCE) : "••••••";
 
  if(balanceVisible){
-  icon.innerHTML = `
-   <path d="M3 3l18 18"/>
-   <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
-   <path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a15 15 0 0 1-3.1 3.8"/>
-   <path d="M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7c1.2 0 2.3-.2 3.3-.6"/>
-  `;
+  icon.innerHTML = '<path d="M3 3l18 18"/><path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/><path d="M9.9 5.2A10.8 10.8 0 0 1 12 5c6.5 0 10 7 10 7a15 15 0 0 1-3.1 3.8"/><path d="M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7c1.2 0 2.3-.2 3.3-.6"/>';
   button.setAttribute("aria-label","Hide balance");
-  button.title = "Hide balance";
  }else{
-  icon.innerHTML = `
-   <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/>
-   <circle cx="12" cy="12" r="3"/>
-  `;
+  icon.innerHTML = '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>';
   button.setAttribute("aria-label","Show balance");
-  button.title = "Show balance";
  }
 }
 
-document.getElementById("toggleBalance")
- .addEventListener("click",()=>{
-  balanceVisible = !balanceVisible;
-  updateBalance();
- });
-
+document.getElementById("toggleBalance").addEventListener("click",()=>{
+ balanceVisible = !balanceVisible;
+ updateBalance();
+});
 updateBalance();
 
 function comingSoon(service){
@@ -687,7 +299,6 @@ function comingSoon(service){
 }
 
 async function loadDashboard(){
-
  const {data:{user},error} = await client.auth.getUser();
 
  if(error || !user){
@@ -708,31 +319,20 @@ async function loadDashboard(){
   .maybeSingle();
 
  const customerName = profile?.full_name || name;
+ const phone = profile?.phone_number || metadata.phone_number || "Not provided";
 
- const phone =
-  profile?.phone_number ||
-  metadata.phone_number ||
-  "Not provided";
-
- customerDetails = {
-  name:customerName,
-  email:email,
-  phone:phone
- };
+ customerDetails = {name:customerName,email:email,phone:phone};
 
  document.getElementById("receiveName").textContent = customerName;
  document.getElementById("receiveEmail").textContent = email;
  document.getElementById("receivePhone").textContent = phone;
 
  document.getElementById("accountStatus").textContent =
-  profile?.account_status ||
-  (profileError ? "Unable to load" : "Not available");
+  profile?.account_status || (profileError ? "Unable to load" : "Not available");
 
  document.getElementById("verificationStatus").textContent =
-  profile?.verification_status ||
-  (profileError ? "Unable to load" : "Not available");
+  profile?.verification_status || (profileError ? "Unable to load" : "Not available");
 
- // LOAD DEMO TRANSACTION RECORDS
  const key = "beeperpay_demo_transactions_" + user.id;
  let records = [];
 
@@ -743,20 +343,13 @@ async function loadDashboard(){
   records = [];
  }
 
- // DISPLAY LATEST TRANSACTION
  const latestBox = document.getElementById("latestTransaction");
  latestBox.replaceChildren();
-
  const latest = records.slice().reverse()[0];
 
  if(!latest){
-  latestBox.innerHTML = `
-   <div class="history-icon">📄</div>
-   <div class="history-info">
-    <strong>No transactions yet</strong>
-    <p>Your recent activity will appear here.</p>
-   </div>
-  `;
+  latestBox.innerHTML =
+   '<div class="history-icon">📄</div><div class="history-info"><strong>No transactions yet</strong><p>Your recent activity will appear here.</p></div>';
  }else{
   const icon = document.createElement("div");
   icon.className = "history-icon";
@@ -769,9 +362,7 @@ async function loadDashboard(){
   title.textContent = latest.type || "Transaction";
 
   const date = document.createElement("p");
-  date.textContent = latest.date
-   ? latest.date
-   : "Date unavailable";
+  date.textContent = latest.date || "Date unavailable";
 
   const amount = document.createElement("div");
   amount.className = "history-amount";
@@ -782,33 +373,24 @@ async function loadDashboard(){
  }
 }
 
-// COPY CUSTOMER INFORMATION
-document.getElementById("copyDetails")
- .addEventListener("click",async()=>{
+document.getElementById("copyDetails").addEventListener("click",async()=>{
+ const text =
+  "BEEPERPAY DEMO CUSTOMER DETAILS\n" +
+  "Account Name: " + customerDetails.name + "\n" +
+  "Email: " + customerDetails.email + "\n" +
+  "Phone: " + customerDetails.phone + "\n" +
+  "Account Number: Not yet assigned\n" +
+  "Demo only - no real payments enabled.";
 
-  const text =
-   "BEEPERPAY DEMO CUSTOMER DETAILS\n" +
-   "Account Name: " + customerDetails.name + "\n" +
-   "Email: " + customerDetails.email + "\n" +
-   "Phone: " + customerDetails.phone + "\n" +
-   "Account Number: Not yet assigned\n" +
-   "Demo only - no real payments enabled.";
-
-  try{
-   await navigator.clipboard.writeText(text);
-   document.getElementById("copyMessage").textContent =
-    "Customer details copied successfully.";
-  }catch(error){
-   document.getElementById("copyMessage").textContent =
-    "Copy unavailable. Please copy the details manually.";
-  }
- });
+ try{
+  await navigator.clipboard.writeText(text);
+  document.getElementById("copyMessage").textContent = "Customer details copied successfully.";
+ }catch(error){
+  document.getElementById("copyMessage").textContent = "Copy unavailable. Please copy the details manually.";
+ }
+});
 
 loadDashboard();
 </script>
-
 </body>
 </html>
-
-
-     
