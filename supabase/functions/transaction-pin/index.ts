@@ -1,86 +1,49 @@
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 
-const corsHeaders = {
+const cors = {
   "Access-Control-Allow-Origin": "*",
   "Access-Control-Allow-Headers":
     "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
 };
 
+const URL = Deno.env.get("SUPABASE_URL")!;
+const ANON = Deno.env.get("SUPABASE_ANON_KEY")!;
+const SERVICE = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
+const PEPPER = Deno.env.get("BEEPERPAY_PIN_PEPPER");
 const ITERATIONS = 310000;
-const MAX_ATTEMPTS = 5;
-const LOCK_MINUTES = 15;
 
-const supabaseUrl = Deno.env.get("SUPABASE_URL")!;
-const anonKey = Deno.env.get("SUPABASE_ANON_KEY")!;
-const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
-const pepper = Deno.env.get("BEEPERPAY_PIN_PEPPER");
-
-function response(data: unknown, status = 200) {
+function reply(data: unknown, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
     headers: {
-      ...corsHeaders,
+      ...cors,
       "Content-Type": "application/json",
+      "Cache-Control": "no-store",
     },
   });
 }
 
-function toBase64(bytes: Uint8Array): string {
-  let binary = "";
-  for (const byte of bytes) binary += String.fromCharCode(byte);
-  return btoa(binary);
+function encode(bytes: Uint8Array) {
+  return btoa(String.fromCharCode(...bytes));
 }
 
-function fromBase64(value: string): Uint8Array {
-  return Uint8Array.from(atob(value), (c) => c.charCodeAt(0));
+function decode(value: string) {
+  return Uint8Array.from(atob(value), c => c.charCodeAt(0));
 }
 
-async function hashPin(pin: string): Promise<string> {
-  const salt = crypto.getRandomValues(new Uint8Array(16));
-
+async function derive(
+  pin: string,
+  salt: Uint8Array,
+  iterations: number
+) {
   const key = await crypto.subtle.importKey(
     "raw",
-    new TextEncoder().encode(pin + pepper),
+    new TextEncoder().encode(pin + PEPPER),
     "PBKDF2",
     false,
-    ["deriveBits"],
-  );
-
-  const bits = await crypto.subtle.deriveBits(
-    {
-      name: "PBKDF2",
-      salt,
-      iterations: ITERATIONS,
-      hash: "SHA-256",
-    },
-    key,
-    256,
-  );
-
-  return `pbkdf2$${ITERATIONS}$${toBase64(salt)}$${toBase64(
-    new Uint8Array(bits),
-  )}`;
-}
-
-async function verifyHash(pin: string, stored: string): Promise<boolean> {
-  const parts = stored.split("$");
-  if (parts.length !== 4 || parts[0] !== "pbkdf2") return false;
-
-  const iterations = Number(parts[1]);
-  if (!Number.isInteger(iterations) || iterations < 100000 ||
-      iterations > 1000000) return false;
-
-  const salt = fromBase64(parts[2]);
-  const expected = fromBase64(parts[3]);
-
-  const key = await crypto.subtle.importKey(
-    "raw",
-    new TextEncoder().encode(pin + pepper),
-    "PBKDF2",
-    false,
-    ["deriveBits"],
+    ["deriveBits"]
   );
 
   const bits = await crypto.subtle.deriveBits(
@@ -91,13 +54,59 @@ async function verifyHash(pin: string, stored: string): Promise<boolean> {
       hash: "SHA-256",
     },
     key,
-    256,
+    256
   );
 
-  const actual = new Uint8Array(bits);
-  if (actual.length !== expected.length) return false;
+  return new Uint8Array(bits);
+}
+
+async function hashPin(pin: string) {
+  const salt = crypto.getRandomValues(
+    new Uint8Array(16)
+  );
+
+  const hash = await derive(pin, salt, ITERATIONS);
+
+  return [
+    "pbkdf2",
+    ITERATIONS,
+    encode(salt),
+    encode(hash),
+  ].join("$");
+}
+
+async function checkPin(
+  pin: string,
+  stored: string
+) {
+  const parts = stored.split("$");
+
+  if (
+    parts.length !== 4 ||
+    parts[0] !== "pbkdf2"
+  ) return false;
+
+  const iterations = Number(parts[1]);
+
+  if (
+    !Number.isInteger(iterations) ||
+    iterations < 100000 ||
+    iterations > 1000000
+  ) return false;
+
+  const expected = decode(parts[3]);
+
+  const actual = await derive(
+    pin,
+    decode(parts[2]),
+    iterations
+  );
+
+  if (actual.length !== expected.length)
+    return false;
 
   let difference = 0;
+
   for (let i = 0; i < actual.length; i++) {
     difference |= actual[i] ^ expected[i];
   }
@@ -105,175 +114,266 @@ async function verifyHash(pin: string, stored: string): Promise<boolean> {
   return difference === 0;
 }
 
+function validPin(pin: unknown): pin is string {
+  return typeof pin === "string" &&
+    /^\d{4}$/.test(pin);
+}
+
+function weakPin(pin: string) {
+  return /^(\d)\1{3}$/.test(pin) ||
+    [
+      "1234", "4321", "0123",
+      "9876", "1212", "1122",
+      "2580", "1230"
+    ].includes(pin);
+}
+
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
-    return new Response("ok", { headers: corsHeaders });
+    return new Response("ok", {
+      headers: cors,
+    });
   }
 
   if (req.method !== "POST") {
-    return response({ error: "POST requests only." }, 405);
+    return reply({
+      error: "Method not allowed."
+    }, 405);
   }
 
-  if (!pepper || !supabaseUrl || !anonKey || !serviceKey) {
-    return response({ error: "Server security configuration is incomplete." }, 500);
+  if (
+    !PEPPER ||
+    PEPPER.length < 64 ||
+    !URL ||
+    !ANON ||
+    !SERVICE
+  ) {
+    return reply({
+      error: "Server configuration incomplete."
+    }, 500);
   }
 
   try {
-    const authHeader = req.headers.get("Authorization");
+    const authorization =
+      req.headers.get("Authorization");
 
-    if (!authHeader?.startsWith("Bearer ")) {
-      return response({ error: "Please sign in first." }, 401);
+    if (!authorization?.startsWith("Bearer ")) {
+      return reply({
+        error: "Please sign in."
+      }, 401);
     }
 
-    const token = authHeader.slice(7);
+    const token = authorization.slice(7);
 
-    const authClient = createClient(supabaseUrl, anonKey);
-    const { data: authData, error: authError } =
-      await authClient.auth.getUser(token);
+    const auth = createClient(URL, ANON, {
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+      },
+    });
+
+    const {
+      data: authData,
+      error: authError
+    } = await auth.auth.getUser(token);
 
     if (authError || !authData.user) {
-      return response({ error: "Your session is invalid. Please sign in again." }, 401);
+      return reply({
+        error: "Invalid session."
+      }, 401);
     }
 
     const userId = authData.user.id;
 
-    const admin = createClient(supabaseUrl, serviceKey, {
+    const admin = createClient(URL, SERVICE, {
       auth: {
-        autoRefreshToken: false,
         persistSession: false,
+        autoRefreshToken: false,
       },
     });
 
     const body = await req.json();
+
     const action = body.action;
-    const pin = String(body.pin ?? "");
-    const currentPin = String(body.currentPin ?? "");
+    const pin = body.pin;
+    const currentPin = body.currentPin;
 
-    if (!["set", "verify", "change"].includes(action)) {
-      return response({ error: "Invalid PIN action." }, 400);
+    if (
+      !["status", "set", "verify", "change"]
+        .includes(action)
+    ) {
+      return reply({
+        error: "Invalid action."
+      }, 400);
     }
 
-    if (action === "set" || action === "change") {
-      if (!/^\d{4}$/.test(pin)) {
-        return response({ error: "Your new PIN must contain exactly four digits." }, 400);
-      }
-
-      if (/^(\d)\1{3}$/.test(pin)) {
-        return response({ error: "Please choose a less predictable PIN." }, 400);
-      }
-
-      if (action === "change" && !/^\d{4}$/.test(currentPin)) {
-        return response({ error: "Enter your current four-digit PIN." }, 400);
-      }
-    }
-
-    if (action === "verify" && !/^\d{4}$/.test(pin)) {
-      return response({ error: "Enter your four-digit PIN." }, 400);
-    }
-
-    const { data: record, error: readError } = await admin
-      .schema("private")
-      .from("transaction_pins")
-      .select("pin_hash, failed_attempts, locked_until")
-      .eq("user_id", userId)
-      .maybeSingle();
+    const {
+      data: record,
+      error: readError
+    } = await admin.rpc("bp_pin_read", {
+      p_user_id: userId,
+    });
 
     if (readError) {
-      return response({ error: "Could not access PIN settings." }, 500);
+      return reply({
+        error: "Unable to access PIN settings."
+      }, 500);
+    }
+
+    const locked = Boolean(
+      record?.locked_until &&
+      new Date(record.locked_until).getTime()
+        > Date.now()
+    );
+
+    if (action === "status") {
+      return reply({
+        success: true,
+        hasPin: Boolean(record),
+        locked,
+      });
+    }
+
+    if (!validPin(pin)) {
+      return reply({
+        error: "Enter exactly four digits."
+      }, 400);
+    }
+
+    if (
+      ["set", "change"].includes(action) &&
+      weakPin(pin)
+    ) {
+      return reply({
+        error: "Choose a less predictable PIN."
+      }, 400);
     }
 
     if (action === "set") {
       if (record) {
-        return response({ error: "A transaction PIN already exists. Use change instead." }, 409);
+        return reply({
+          error: "Transaction PIN already exists."
+        }, 409);
       }
 
       const pinHash = await hashPin(pin);
 
-      const { error } = await admin
-        .schema("private")
-        .from("transaction_pins")
-        .insert({ user_id: userId, pin_hash: pinHash });
+      const {
+        data: created,
+        error
+      } = await admin.rpc("bp_pin_create", {
+        p_user_id: userId,
+        p_pin_hash: pinHash,
+      });
 
       if (error) {
-        return response({ error: "Could not create your PIN. Please try again." }, 500);
+        return reply({
+          error: "Unable to create PIN."
+        }, 500);
       }
 
-      return response({ success: true, message: "Transaction PIN created successfully." });
+      if (!created) {
+        return reply({
+          error: "PIN already exists."
+        }, 409);
+      }
+
+      return reply({
+        success: true,
+        message: "Transaction PIN created."
+      });
     }
 
     if (!record) {
-      return response({ error: "You have not created a transaction PIN yet." }, 404);
+      return reply({
+        error: "Create your transaction PIN first."
+      }, 404);
     }
 
-    if (record.locked_until &&
-        new Date(record.locked_until).getTime() > Date.now()) {
-      return response({
-        error: "PIN verification is temporarily locked. Please try again later.",
+    if (locked) {
+      return reply({
+        error: "PIN temporarily locked."
       }, 423);
     }
 
-    const suppliedPin = action === "change" ? currentPin : pin;
-    const correct = await verifyHash(suppliedPin, record.pin_hash);
+    if (
+      action === "change" &&
+      !validPin(currentPin)
+    ) {
+      return reply({
+        error: "Enter your current PIN."
+      }, 400);
+    }
 
-    if (!correct) {
-      const attempts = Number(record.failed_attempts || 0) + 1;
-      const lockedUntil = attempts >= MAX_ATTEMPTS
-        ? new Date(Date.now() + LOCK_MINUTES * 60 * 1000).toISOString()
+    const suppliedPin =
+      action === "change" ? currentPin : pin;
+
+    const correct = await checkPin(
+      suppliedPin,
+      record.pin_hash
+    );
+
+    const newHash =
+      correct && action === "change"
+        ? await hashPin(pin)
         : null;
 
-      await admin
-        .schema("private")
-        .from("transaction_pins")
-        .update({
-          failed_attempts: attempts,
-          locked_until: lockedUntil,
-          updated_at: new Date().toISOString(),
-        })
-        .eq("user_id", userId);
+    const {
+      data: result,
+      error: attemptError
+    } = await admin.rpc("bp_pin_attempt", {
+      p_user_id: userId,
+      p_expected_hash: record.pin_hash,
+      p_correct: correct,
+      p_new_hash: newHash,
+    });
 
-      if (lockedUntil) {
-        return response({
-          error: "Too many incorrect attempts. PIN verification is locked for 15 minutes.",
-        }, 423);
-      }
-
-      return response({ error: "Incorrect PIN." }, 401);
+    if (attemptError) {
+      return reply({
+        error: "PIN verification unavailable."
+      }, 500);
     }
 
-    if (action === "verify") {
-      await admin
-        .schema("private")
-        .from("transaction_pins")
-        .update({
-          failed_attempts: 0,
-          locked_until: null,
-          updated_at: new Date().toISOString(),
-        })
-        .eq("user_id", userId);
-
-      return response({ success: true, message: "PIN verified." });
+    if (result === "LOCKED") {
+      return reply({
+        error: "Too many attempts. Try again later."
+      }, 423);
     }
 
-    const newHash = await hashPin(pin);
-
-    const { error: updateError } = await admin
-      .schema("private")
-      .from("transaction_pins")
-      .update({
-        pin_hash: newHash,
-        failed_attempts: 0,
-        locked_until: null,
-        updated_at: new Date().toISOString(),
-      })
-      .eq("user_id", userId);
-
-    if (updateError) {
-      return response({ error: "Could not change your PIN." }, 500);
+    if (result === "INCORRECT") {
+      return reply({
+        error: "Incorrect transaction PIN."
+      }, 403);
     }
 
-    return response({ success: true, message: "Transaction PIN changed successfully." });
+    if (result === "RETRY") {
+      return reply({
+        error: "PIN settings changed. Try again."
+      }, 409);
+    }
 
-  } catch (_error) {
-    return response({ error: "Something went wrong. Please try again." }, 500);
+    if (result === "NOT_FOUND") {
+      return reply({
+        error: "Transaction PIN not found."
+      }, 404);
+    }
+
+    if (result !== "VERIFIED") {
+      return reply({
+        error: "Verification unsuccessful."
+      }, 500);
+    }
+
+    return reply({
+      success: true,
+      message: action === "change"
+        ? "Transaction PIN changed successfully."
+        : "Transaction PIN verified."
+    });
+
+  } catch {
+    return reply({
+      error: "Unable to process request."
+    }, 500);
   }
 });
