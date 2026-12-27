@@ -4,417 +4,460 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050e20">
 <title>Add Money - Beeperpay</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-*{box-sizing:border-box}
-
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+ --navy:#050e20;
+ --navy2:#102746;
+ --gold:#d8b568;
+ --gold2:#f8e5b2;
+ --text:#edf1f8;
+ --muted:#aab7c9;
+}
 body{
-font-family:Arial,sans-serif;
-background:#f3f5f9;
-color:#07152e;
-padding:20px;
+ margin:0;min-height:100vh;padding-bottom:35px;
+ color:var(--text);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ background:
+ radial-gradient(ellipse at 10% 0%,#1a3a60 0%,transparent 40%),
+ radial-gradient(ellipse at 100% 50%,#172943 0%,transparent 38%),
+ linear-gradient(145deg,#050c19,#0a1930 60%,#071020);
 }
-
-.container{
-max-width:450px;
-margin:30px auto;
-background:white;
-padding:25px;
-border-radius:12px;
-box-shadow:0 4px 15px rgba(0,0,0,.05);
+.header{
+ padding:24px 20px 28px;
+ border-radius:0 0 30px 30px;
+ background:linear-gradient(140deg,#19385c,#071326 80%);
+ border-bottom:1px solid #d8b56860;
+ box-shadow:0 15px 40px #0007;
 }
-
-h2{text-align:center;letter-spacing:2px}
-.brand{text-align:center;color:#b58a2b;font-size:12px}
-.tagline{text-align:center;font-size:11px;color:#687386;margin-top:7px}
-
-label{display:block;margin-top:18px;font-weight:bold}
-
+.top{display:flex;align-items:center;justify-content:space-between}
+.brand{
+ font-size:20px;letter-spacing:2px;
+ font-weight:900;color:var(--gold2)
+}
+.back{
+ color:var(--gold2);text-decoration:none;font-size:13px;
+ border:1px solid #d8b56855;padding:9px 14px;border-radius:20px
+}
+.header h1{font-size:27px;margin:27px 0 7px}
+.header p{color:#bdc9d9;font-size:13px;margin:0}
+.container{max-width:520px;margin:22px auto;padding:0 17px}
+.card{
+ padding:23px 20px;border-radius:25px;
+ background:linear-gradient(145deg,#ffffff16,#ffffff05);
+ border:1px solid #ffffff20;
+ box-shadow:0 16px 40px #0005,inset 0 1px 2px #ffffff25;
+ backdrop-filter:blur(22px);
+ -webkit-backdrop-filter:blur(22px);
+}
+.balance-card{
+ padding:20px;border-radius:20px;margin-bottom:20px;
+ background:linear-gradient(130deg,#23466c,#0b1a31 75%);
+ border:1px solid #d8b56855;
+ box-shadow:inset 0 1px 2px #ffffff35,0 10px 25px #0004;
+}
+.balance-card span{font-size:12px;color:#d2dbea}
+.balance-card strong{
+ display:block;font-size:25px;color:var(--gold2);
+ margin-top:9px
+}
+label{
+ display:block;margin:19px 0 8px;
+ font-size:12px;font-weight:750;color:#e8d4a5
+}
 input,select{
-width:100%;
-padding:13px;
-margin-top:8px;
-border:1px solid #ccc;
-border-radius:7px;
-font-size:16px;
+ width:100%;padding:15px 14px;border-radius:13px;
+ border:1px solid #ffffff27;background:#09182b;
+ color:white;font-size:15px;outline:none;font-family:inherit
 }
-
-button{
-width:100%;
-padding:14px;
-margin-top:22px;
-background:#07152e;
-color:white;
-border:0;
-border-radius:7px;
-font-weight:bold;
-cursor:pointer;
+input:focus,select:focus{
+ border-color:var(--gold);
+ box-shadow:0 0 0 3px #d8b56818
 }
-
-button:disabled{opacity:.6}
-
-#message{
-margin-top:18px;
-line-height:1.6;
-overflow-wrap:anywhere;
-font-size:14px;
+input::placeholder{color:#8493a8}
+select option{background:#0b1c36;color:white}
+.amount-wrap{position:relative}
+.currency{
+ position:absolute;left:14px;top:50%;
+ transform:translateY(-50%);
+ color:var(--gold2);font-weight:800
 }
-
-.success{color:#16803c}
-.error{color:#b42318}
-
-.payment-box{
-display:none;
-margin-top:20px;
-padding:18px;
-background:#f3f5f9;
-border-radius:10px;
-line-height:1.8;
+.amount-wrap input{
+ padding-left:43px;font-size:25px;font-weight:800
 }
-
-.payment-box h3{text-align:center}
-
-.account-number{
-font-size:27px;
-font-weight:bold;
-letter-spacing:2px;
-text-align:center;
-color:#07152e;
+.helper{font-size:10px;color:var(--muted);margin-top:7px;line-height:1.6}
+.method{
+ display:flex;align-items:center;gap:13px;
+ padding:15px;margin-top:11px;border-radius:15px;
+ background:#ffffff09;border:1px solid #ffffff20;
 }
-
-.detail{
-border-bottom:1px solid #ddd;
-padding:9px 0;
+.method-icon{
+ display:grid;place-items:center;width:43px;height:43px;
+ flex-shrink:0;border-radius:13px;
+ background:linear-gradient(145deg,#29496e,#0a1930);
+ border:1px solid #d8b56845;font-size:21px
 }
-
-.detail span{
-float:right;
-font-weight:bold;
+.method-info{flex:1}
+.method-info strong{font-size:12px;color:white}
+.method-info p{font-size:10px;color:var(--muted);margin:5px 0 0}
+.tag{
+ font-size:9px;color:var(--gold2);
+ border:1px solid #d8b56860;
+ padding:6px 8px;border-radius:15px
 }
-
-.copy-button{
-background:#b58a2b;
-color:#07152e;
-margin-top:12px;
+.primary,.secondary{
+ width:100%;padding:16px;border-radius:14px;
+ margin-top:22px;font-size:13px;font-weight:900;
+ letter-spacing:1px;cursor:pointer
 }
-
+.primary{
+ border:1px solid #fff0bd;color:#172238;
+ background:linear-gradient(135deg,#fff0bd,#c49a4c);
+ box-shadow:0 9px 22px #0004
+}
+.secondary{
+ color:var(--gold2);background:#ffffff0b;
+ border:1px solid #d8b56860
+}
+button:disabled{opacity:.55;cursor:not-allowed}
 .notice{
-font-size:12px;
-color:#666;
-margin-top:20px;
-line-height:1.6;
+ padding:14px;margin-top:17px;border-radius:14px;
+ color:#f0dcae;background:#d8b56812;
+ border:1px solid #d8b56840;
+ font-size:11px;line-height:1.7
+}
+.hidden{display:none}
+#message{
+ margin-top:16px;font-size:12px;line-height:1.7;
+ overflow-wrap:anywhere
+}
+.success{
+ padding:16px;border-radius:14px;
+ background:#d8b56816;color:#f8e5b2;
+ border:1px solid #d8b56870
+}
+.error{
+ padding:13px;border-radius:12px;
+ background:#7e202033;color:#ffbcbc;border:1px solid #e66
+}
+.reference{
+ margin-top:14px;padding:15px;
+ border-radius:13px;background:#ffffff0a;
+ border:1px solid #ffffff20
+}
+.reference strong{
+ display:block;color:var(--gold2);
+ font-size:15px;margin-top:7px;overflow-wrap:anywhere
+}
+.history-item{
+ padding:15px;margin-top:11px;border-radius:14px;
+ background:#ffffff09;border:1px solid #ffffff18;
+ display:flex;justify-content:space-between;gap:10px
+}
+.history-item strong{font-size:12px}
+.history-item small{display:block;color:var(--muted);margin-top:6px;font-size:10px}
+.history-item .amount{color:var(--gold2);font-weight:800;font-size:12px}
+footer{
+ text-align:center;color:#8190a6;
+ font-size:10px;padding:25px 12px;line-height:1.8
 }
 </style>
 </head>
 
 <body>
 
-<div class="container">
+<header class="header">
+ <div class="top">
+  <div class="brand">BEEPERPAY</div>
+  <a class="back" href="dashboard.html">← Dashboard</a>
+ </div>
+ <h1>Add Money</h1>
+ <p>Fund your Beeperpay account with ease.</p>
+</header>
 
-<h2>BEEPERPAY</h2>
-<div class="brand">MICROFINANCE BANK</div>
-<div class="tagline">Your money. Your future. Our priority.</div>
+<main class="container">
 
-<h3>Add Money</h3>
+ <div class="balance-card">
+  <span>Wallet Balance</span>
+  <strong>₦0.00</strong>
+  <div class="helper">Demo balance. No real funds are currently available.</div>
+ </div>
 
-<form id="addMoneyForm">
+ <section class="card" id="formSection">
+  <h3>Fund Your Account</h3>
+  <p class="helper">Enter the amount you would like to add.</p>
 
-<label for="amount">Amount (₦)</label>
+  <form id="fundingForm">
 
-<input
-type="number"
-id="amount"
-min="100"
-step="1"
-required
-placeholder="Enter amount"
->
+   <label for="amount">Funding Amount</label>
+   <div class="amount-wrap">
+    <span class="currency">₦</span>
+    <input id="amount" type="number"
+     min="100" max="100000000" step="1"
+     placeholder="0.00" required>
+   </div>
+   <div class="helper">Minimum demo request: ₦100.</div>
 
-<label for="method">Payment Method</label>
+   <label>Choose Payment Method</label>
 
-<select id="method" required>
-<option value="">Select payment method</option>
-<option value="BANK_TRANSFER">Bank Transfer (Paga)</option>
-<option value="DEMO">Debit Card (Demo)</option>
-</select>
+   <div class="method">
+    <div class="method-icon">🏦</div>
+    <div class="method-info">
+     <strong>Bank Transfer</strong>
+     <p>Bank funding integration not yet enabled.</p>
+    </div>
+    <span class="tag">COMING SOON</span>
+   </div>
 
-<button type="submit" id="submitButton">
-CONTINUE
-</button>
+   <div class="method">
+    <div class="method-icon">💳</div>
+    <div class="method-info">
+     <strong>Card Payment</strong>
+     <p>Secure card payment integration pending.</p>
+    </div>
+    <span class="tag">COMING SOON</span>
+   </div>
 
-</form>
+   <div class="method">
+    <div class="method-icon">🟡</div>
+    <div class="method-info">
+     <strong>Paga Funding</strong>
+     <p>Partner connection and payment confirmation pending.</p>
+    </div>
+    <span class="tag">COMING SOON</span>
+   </div>
 
-<div id="message"></div>
+   <label for="method">Select Preferred Method</label>
+   <select id="method" required>
+    <option value="">Select a method</option>
+    <option value="Bank Transfer">Bank Transfer</option>
+    <option value="Card Payment">Card Payment</option>
+    <option value="Paga Funding">Paga Funding</option>
+   </select>
 
-<div class="payment-box" id="paymentBox">
+   <button class="primary" type="submit">
+    CREATE FUNDING REQUEST →
+   </button>
+  </form>
 
-<h3>Complete Your Payment</h3>
+  <div class="notice">
+   <strong>Important:</strong> This page currently creates demonstration requests only. It does not provide bank details, process card payments, receive funds or increase your wallet balance.
+  </div>
+ </section>
 
-<div class="detail">
-Bank <span id="bankName">Paga</span>
-</div>
+ <section class="card hidden" id="resultSection">
+  <h3>Funding Request</h3>
+  <div class="success">
+   Your demonstration funding request has been created.
+   No payment has been received.
+  </div>
 
-<div class="detail">
-Account name <span id="accountName">-</span>
-</div>
+  <div class="reference">
+   <span class="helper">Demo Reference Number</span>
+   <strong id="referenceNumber"></strong>
+  </div>
 
-<p style="text-align:center;margin-bottom:5px">
-ACCOUNT NUMBER
-</p>
+  <div class="reference">
+   <span class="helper">Requested Amount</span>
+   <strong id="resultAmount"></strong>
+  </div>
 
-<div class="account-number" id="accountNumber">-</div>
+  <div class="reference">
+   <span class="helper">Payment Method</span>
+   <strong id="resultMethod"></strong>
+  </div>
 
-<button
-type="button"
-class="copy-button"
-id="copyButton">
-COPY ACCOUNT NUMBER
-</button>
+  <div class="reference">
+   <span class="helper">Request Status</span>
+   <strong>DEMO ONLY - NOT PAID</strong>
+  </div>
 
-<div class="detail">
-Amount to pay <span id="paymentAmount">-</span>
-</div>
+  <button class="secondary" id="newRequest">
+   CREATE ANOTHER REQUEST
+  </button>
+  <a href="dashboard.html" class="primary"
+   style="display:block;text-align:center;text-decoration:none;color:#172238">
+   RETURN TO DASHBOARD
+  </a>
+ </section>
 
-<div class="detail">
-Reference <span id="paymentReference">-</span>
-</div>
+ <section class="card" style="margin-top:20px">
+  <h3>Recent Funding Requests</h3>
+  <p class="helper">Your demonstration requests on this device.</p>
+  <div id="history">
+   <p class="helper">No funding requests yet.</p>
+  </div>
+ </section>
 
-<div class="detail">
-Expires <span id="expiryTime">-</span>
-</div>
+ <div id="message" role="status" aria-live="polite"></div>
 
-<p class="notice">
-Transfer the exact amount displayed above.
-Your account will be credited only after Paga confirms
-the payment and Beeperpay verifies the notification.
-</p>
+</main>
 
-</div>
-
-<p><a href="dashboard.html">Back to Dashboard</a></p>
-
-<p><a href="transactions.html">View Transaction History</a></p>
-
-<p class="notice">
-Beeperpay Sandbox testing. Do not use this page to make
-real customer deposits until Live integration is approved.
-</p>
-
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<footer>
+ BEEPERPAY<br>
+ Your money. Your future. Our priority.<br>
+ © 2026 Beeperpay. All rights reserved.
+</footer>
 
 <script>
+const SUPABASE_URL = "https://wrjvcvxswdojpxzcwyqw.supabase.co";
+const SUPABASE_KEY = "sb_publishable_zTksapAhIoJp_0-9w1twlQ_j7WECGcv";
 
 const client = window.supabase.createClient(
-"https://wrjvcvxswdojpxzcwyqw.supabase.co",
-"sb_publishable_zTksapAhIoJp_0-9w1twlQ_j7WECGcv"
+ SUPABASE_URL,
+ SUPABASE_KEY
 );
 
-const form = document.getElementById("addMoneyForm");
+let currentUser = null;
+
+const amountInput = document.getElementById("amount");
+const methodInput = document.getElementById("method");
+const form = document.getElementById("fundingForm");
+const formSection = document.getElementById("formSection");
+const resultSection = document.getElementById("resultSection");
 const message = document.getElementById("message");
-const button = document.getElementById("submitButton");
-const paymentBox = document.getElementById("paymentBox");
 
-function showMessage(text,type){
-message.textContent = text;
-message.className = type || "";
+function formatMoney(amount){
+ return "₦" + Number(amount).toLocaleString("en-NG",{
+  minimumFractionDigits:2,
+  maximumFractionDigits:2
+ });
 }
 
-function money(value){
-return "₦" + Number(value).toLocaleString("en-NG",{
-minimumFractionDigits:2,
-maximumFractionDigits:2
-});
+async function initialize(){
+ const {data,error} = await client.auth.getUser();
+
+ if(error || !data.user){
+  window.location.href = "login.html";
+  return;
+ }
+
+ currentUser = data.user;
+ showHistory();
 }
 
-function formatExpiry(value){
-if(!value) return "Not provided";
-
-const date = new Date(value.endsWith("Z") ? value : value + "Z");
-
-if(isNaN(date.getTime())) return value;
-
-return date.toLocaleString("en-NG",{
-timeZone:"Africa/Lagos",
-dateStyle:"medium",
-timeStyle:"short"
-});
+function getStorageKey(){
+ return "beeperpay_demo_funding_" + currentUser.id;
 }
 
-async function getUser(){
-
-const {data,error} = await client.auth.getUser();
-
-if(error || !data.user){
-window.location.href = "login.html";
-return null;
+function getRequests(){
+ try{
+  const records = JSON.parse(
+   localStorage.getItem(getStorageKey()) || "[]"
+  );
+  return Array.isArray(records) ? records : [];
+ }catch(error){
+  return [];
+ }
 }
 
-return data.user;
+function saveRequests(records){
+ localStorage.setItem(getStorageKey(),JSON.stringify(records));
 }
 
-// CREATE PAYMENT
+function showHistory(){
+ const history = document.getElementById("history");
+ const records = getRequests().slice().reverse();
 
-form.addEventListener("submit",async function(e){
+ history.replaceChildren();
 
-e.preventDefault();
+ if(records.length === 0){
+  history.textContent = "No funding requests yet.";
+  history.className = "helper";
+  return;
+ }
 
-paymentBox.style.display = "none";
+ history.className = "";
 
-button.disabled = true;
-button.textContent = "PROCESSING...";
+ records.slice(0,10).forEach(record=>{
+  const item = document.createElement("div");
+  item.className = "history-item";
 
-showMessage("Preparing your payment request...","");
+  const details = document.createElement("div");
+  const title = document.createElement("strong");
+  title.textContent = record.method;
 
-try{
+  const date = document.createElement("small");
+  date.textContent = record.date;
 
-const user = await getUser();
+  const status = document.createElement("small");
+  status.textContent = "Demo only - not paid";
 
-if(!user){
-throw new Error("Please sign in to continue.");
+  details.append(title,date,status);
+
+  const amount = document.createElement("div");
+  amount.className = "amount";
+  amount.textContent = formatMoney(record.amount);
+
+  item.append(details,amount);
+  history.appendChild(item);
+ });
 }
 
-const amount = Number(
-document.getElementById("amount").value
-);
+form.addEventListener("submit",function(event){
+ event.preventDefault();
+ message.textContent = "";
+ message.className = "";
 
-const method = document.getElementById("method").value;
+ const amount = Number(amountInput.value);
+ const method = methodInput.value;
 
-if(!Number.isFinite(amount) || amount < 100){
-throw new Error("Minimum deposit is ₦100.");
-}
+ if(!Number.isFinite(amount) || amount < 100 || amount > 100000000){
+  message.className = "error";
+  message.textContent = "Please enter a valid amount between ₦100 and ₦100,000,000.";
+  return;
+ }
 
-if(!Number.isInteger(amount)){
-throw new Error("Enter a whole number amount.");
-}
+ if(!method){
+  message.className = "error";
+  message.textContent = "Please select a payment method.";
+  return;
+ }
 
-if(method === "DEMO"){
+ if(!currentUser){
+  message.className = "error";
+  message.textContent = "Please sign in again.";
+  return;
+ }
 
-showMessage(
-"Demo card payment selected. No money will be transferred. Please use Bank Transfer for Paga testing.",
-"success"
-);
+ const reference = "BPF" + Date.now();
 
-return;
-}
+ const request = {
+  reference:reference,
+  amount:amount,
+  method:method,
+  status:"DEMO ONLY - NOT PAID",
+  date:new Date().toLocaleString("en-NG")
+ };
 
-if(method !== "BANK_TRANSFER"){
-throw new Error("Please select a payment method.");
-}
+ const records = getRequests();
+ records.push(request);
+ saveRequests(records);
 
-// CALL SECURE SUPABASE EDGE FUNCTION
+ document.getElementById("referenceNumber").textContent = reference;
+ document.getElementById("resultAmount").textContent = formatMoney(amount);
+ document.getElementById("resultMethod").textContent = method;
 
-const {data,error} = await client.functions.invoke(
-"paga-create-payment",
-{
-body:{
-amount:amount
-}
-}
-);
+ formSection.classList.add("hidden");
+ resultSection.classList.remove("hidden");
 
-if(error){
-throw error;
-}
+ showHistory();
 
-if(!data || !data.success || !data.payment){
-throw new Error(
-data?.message || "Unable to create Paga payment request."
-);
-}
-
-const payment = data.payment;
-
-// DISPLAY VIRTUAL ACCOUNT
-
-if(!payment.accountNumber){
-throw new Error(
-"Paga did not return an account number. Please contact support."
-);
-}
-
-document.getElementById("bankName").textContent =
-payment.bankName || "Paga";
-
-document.getElementById("accountName").textContent =
-payment.accountName || "Beeperpay";
-
-document.getElementById("accountNumber").textContent =
-payment.accountNumber;
-
-document.getElementById("paymentAmount").textContent =
-money(payment.totalPaymentAmount ?? amount);
-
-document.getElementById("paymentReference").textContent =
-payment.referenceNumber || "-";
-
-document.getElementById("expiryTime").textContent =
-formatExpiry(payment.expiryDateTimeUTC);
-
-paymentBox.style.display = "block";
-
-showMessage(
-"Your Paga payment account has been created. Transfer the displayed amount to complete your deposit.",
-"success"
-);
-
-form.reset();
-
-}catch(error){
-
-console.error("Paga Payment Error:",error);
-
-showMessage(
-"Unable to create payment: " + error.message,
-"error"
-);
-
-}finally{
-
-button.disabled = false;
-button.textContent = "CONTINUE";
-
-}
-
+ window.scrollTo({top:0,behavior:"smooth"});
 });
 
-// COPY ACCOUNT NUMBER
+document.getElementById("newRequest").addEventListener("click",function(){
+ resultSection.classList.add("hidden");
+ formSection.classList.remove("hidden");
+ form.reset();
+ window.scrollTo({top:0,behavior:"smooth"});
+});
 
-document.getElementById("copyButton").addEventListener(
-"click",
-async function(){
-
-const account =
-document.getElementById("accountNumber").textContent;
-
-try{
-
-await navigator.clipboard.writeText(account);
-
-this.textContent = "COPIED!";
-
-setTimeout(()=>{
-this.textContent = "COPY ACCOUNT NUMBER";
-},2000);
-
-}catch(error){
-
-showMessage(
-"Unable to copy account number. Please copy it manually.",
-"error"
-);
-
-}
-
-}
-);
-
-// CHECK CUSTOMER SESSION
-
-getUser();
-
+initialize();
 </script>
 
 </body>
