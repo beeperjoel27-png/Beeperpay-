@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beeperpay - Transaction Receipt</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ padding:22px 15px;
+ min-height:100vh;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ background:linear-gradient(145deg,#030b19,#102747,#061329);
+ color:#fff;
+}
+
+.container{
+ max-width:440px;
+ margin:25px auto;
+}
+
+.receipt{
+ background:linear-gradient(145deg,#142c4c,#09182d);
+ border:1px solid rgba(232,199,125,.4);
+ border-radius:25px;
+ padding:25px 21px;
+ box-shadow:0 20px 60px rgba(0,0,0,.4);
+}
+
+.brand{
+ text-align:center;
+ color:#e9c779;
+ font-size:25px;
+ font-weight:900;
+ letter-spacing:3px;
+}
+
+.subtitle{
+ text-align:center;
+ color:#aab8ca;
+ font-size:12px;
+ margin-top:5px;
+ letter-spacing:2px;
+}
+
+.success{
+ text-align:center;
+ margin:28px 0;
+}
+
+.check{
+ width:65px;
+ height:65px;
+ border-radius:50%;
+ margin:auto;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ background:rgba(55,190,125,.15);
+ border:1px solid #39c78a;
+ color:#58e0a1;
+ font-size:35px;
+}
+
+.success h2{
+ margin:13px 0 5px;
+ font-size:21px;
+}
+
+.success p{
+ color:#9eafc3;
+ font-size:13px;
+}
+
+.amount{
+ text-align:center;
+ margin:25px 0;
+}
+
+.amount small{
+ color:#aab8ca;
+}
+
+.amount h1{
+ color:#f0d28d;
+ font-size:36px;
+ margin:8px 0;
+}
+
+.line{
+ border-top:1px dashed rgba(255,255,255,.2);
+ margin:22px 0;
+}
+
+.row{
+ display:flex;
+ justify-content:space-between;
+ gap:12px;
+ margin:17px 0;
+ font-size:13px;
+}
+
+.row span:first-child{
+ color:#9eafc3;
+}
+
+.row span:last-child{
+ text-align:right;
+ font-weight:600;
+ overflow-wrap:anywhere;
+}
+
+.reference{
+ color:#f0d28d;
+}
+
+.notice{
+ background:rgba(233,199,121,.09);
+ border:1px solid rgba(233,199,121,.3);
+ border-radius:13px;
+ padding:13px;
+ color:#e8d5a8;
+ font-size:12px;
+ line-height:1.6;
+ margin-top:24px;
+ text-align:center;
+}
+
+.actions{
+ display:flex;
+ flex-direction:column;
+ gap:12px;
+ margin-top:20px;
+}
+
+button{
+ width:100%;
+ border:0;
+ border-radius:13px;
+ padding:16px;
+ font-size:14px;
+ font-weight:800;
+ cursor:pointer;
+}
+
+.print{
+ background:linear-gradient(100deg,#c49a4b,#f6df9f);
+ color:#101b2d;
+}
+
+.home{
+ background:#203b5c;
+ color:white;
+ border:1px solid rgba(255,255,255,.15);
+}
+
+.footer{
+ text-align:center;
+ color:#7f91a9;
+ font-size:11px;
+ margin-top:22px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+ <div class="receipt">
+
+  <div class="brand">BEEPERPAY</div>
+  <div class="subtitle">YOUR MONEY. YOUR FUTURE.</div>
+
+  <div class="success">
+   <div class="check">✓</div>
+   <h2>Demo Request Created</h2>
+   <p>Your transaction request has been recorded in demo mode.</p>
+  </div>
+
+  <div class="amount">
+   <small>Transaction Amount</small>
+   <h1 id="amount">₦0.00</h1>
+  </div>
+
+  <div class="line"></div>
+
+  <div class="row">
+   <span>Transaction Reference</span>
+   <span class="reference" id="reference">DEMO-REFERENCE</span>
+  </div>
+
+  <div class="row">
+   <span>Recipient</span>
+   <span id="recipient">Not provided</span>
+  </div>
+
+  <div class="row">
+   <span>Bank</span>
+   <span id="bank">Not provided</span>
+  </div>
+
+  <div class="row">
+   <span>Account Number</span>
+   <span id="account">Not provided</span>
+  </div>
+
+  <div class="row">
+   <span>Description</span>
+   <span id="description">Transfer</span>
+  </div>
+
+  <div class="row">
+   <span>Date</span>
+   <span id="date"></span>
+  </div>
+
+  <div class="row">
+   <span>Status</span>
+   <span style="color:#e9c779">Demo request created</span>
+  </div>
+
+  <div class="line"></div>
+
+  <div class="notice">
+   <strong>DEMO TRANSACTION NOTICE</strong><br>
+   This is a demonstration receipt for the Beeperpay prototype.
+   No real money has been transferred and this is not proof of a completed bank transfer.
+  </div>
+
+ </div>
+
+ <div class="actions">
+  <button class="print" onclick="window.print()">PRINT / SAVE RECEIPT</button>
+  <button class="home" onclick="location.href='dashboard.html'">BACK TO DASHBOARD</button>
+ </div>
+
+ <div class="footer">
+  BEEPERPAY LIMITED · DEMO ENVIRONMENT
+ </div>
+</div>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+
+function getValue(name, fallback){
+ const value = params.get(name);
+ return value && value.trim() ? value.trim() : fallback;
+}
+
+const amountValue = Number(getValue("amount","0"));
+
+document.getElementById("amount").textContent =
+ "₦" + amountValue.toLocaleString("en-NG",{
+ minimumFractionDigits:2,
+ maximumFractionDigits:2
+ });
+
+document.getElementById("reference").textContent =
+ getValue("reference","DEMO-"+Date.now());
+
+document.getElementById("recipient").textContent =
+ getValue("recipient","Not provided");
+
+document.getElementById("bank").textContent =
+ getValue("bank","Not provided");
+
+document.getElementById("account").textContent =
+ getValue("account","Not provided");
+
+document.getElementById("description").textContent =
+ getValue("description","Transfer");
+
+document.getElementById("date").textContent =
+ getValue("date",new Date().toLocaleString("en-NG",{
+ dateStyle:"medium",
+ timeStyle:"short"
+ }));
+</script>
+
+</body>
+</html>
