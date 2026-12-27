@@ -1,0 +1,511 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beeperpay - Transaction PIN</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+*{box-sizing:border-box}
+
+:root{
+--navy:#06152f;
+--navy2:#102b50;
+--gold:#e9c36a;
+--gold2:#fff0bd;
+--text:#f5f7fb;
+--muted:#aab7ca;
+--glass:rgba(255,255,255,.09);
+}
+
+body{
+margin:0;
+min-height:100vh;
+font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+background:
+radial-gradient(circle at 20% 10%,#24446c 0,transparent 35%),
+radial-gradient(circle at 90% 90%,#192e4c 0,transparent 35%),
+linear-gradient(145deg,#030b19,#102849,#050e20);
+color:var(--text);
+padding:24px 16px;
+}
+
+.container{
+width:100%;
+max-width:440px;
+margin:25px auto;
+}
+
+.back{
+color:var(--gold2);
+text-decoration:none;
+display:inline-block;
+margin-bottom:25px;
+font-weight:600;
+}
+
+.brand{
+text-align:center;
+margin-bottom:30px;
+}
+
+.logo{
+width:68px;
+height:68px;
+margin:auto;
+border-radius:22px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:38px;
+font-weight:900;
+color:var(--gold);
+background:linear-gradient(145deg,#193b65,#061329);
+border:1px solid rgba(233,195,106,.6);
+box-shadow:0 10px 35px #0008,inset 0 1px 12px #ffffff25;
+}
+
+.brand h1{
+font-size:23px;
+letter-spacing:3px;
+margin:14px 0 5px;
+}
+
+.brand p{
+color:var(--gold);
+font-size:11px;
+letter-spacing:3px;
+margin:0;
+}
+
+.card{
+background:linear-gradient(145deg,rgba(255,255,255,.15),rgba(255,255,255,.045));
+border:1px solid rgba(255,255,255,.2);
+border-radius:27px;
+padding:27px 22px;
+box-shadow:0 20px 55px #0006,inset 0 1px 1px #ffffff30;
+backdrop-filter:blur(22px);
+}
+
+.security{
+width:64px;
+height:64px;
+margin:0 auto 17px;
+border-radius:20px;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:29px;
+color:var(--gold2);
+background:linear-gradient(145deg,#27466a,#0b1b32);
+border:1px solid #d8b56870;
+}
+
+h2{
+text-align:center;
+font-size:23px;
+margin:0 0 9px;
+}
+
+.subtitle{
+text-align:center;
+color:var(--muted);
+font-size:13px;
+line-height:1.6;
+margin:0 0 25px;
+}
+
+label{
+display:block;
+font-size:13px;
+color:var(--gold2);
+margin:17px 0 9px;
+font-weight:600;
+}
+
+input{
+width:100%;
+height:57px;
+border:1px solid #ffffff35;
+border-radius:15px;
+background:rgba(2,10,24,.55);
+color:white;
+padding:0 17px;
+font-size:23px;
+letter-spacing:12px;
+text-align:center;
+outline:none;
+}
+
+input:focus{
+border-color:var(--gold);
+box-shadow:0 0 0 3px #e9c36a20;
+}
+
+button{
+width:100%;
+height:55px;
+border:0;
+border-radius:15px;
+margin-top:23px;
+background:linear-gradient(110deg,#c49b48,#fff0bd,#d4ad60);
+color:#15233a;
+font-size:15px;
+font-weight:800;
+cursor:pointer;
+box-shadow:0 8px 25px #d4ad6035;
+}
+
+button:disabled{
+opacity:.6;
+cursor:not-allowed;
+}
+
+.secondary{
+background:transparent;
+color:var(--gold2);
+border:1px solid #d8b56870;
+box-shadow:none;
+margin-top:12px;
+}
+
+.message{
+display:none;
+margin-top:17px;
+padding:13px;
+border-radius:12px;
+font-size:13px;
+line-height:1.5;
+}
+
+.success{
+display:block;
+background:#123d2d;
+border:1px solid #43b581;
+color:#b9f5d7;
+}
+
+.error{
+display:block;
+background:#491d27;
+border:1px solid #d65d70;
+color:#ffd2d9;
+}
+
+.note{
+margin-top:22px;
+padding:14px;
+border-radius:14px;
+background:#ffffff09;
+border:1px solid #ffffff18;
+font-size:12px;
+line-height:1.7;
+color:var(--muted);
+}
+
+.hidden{display:none!important}
+
+.footer{
+text-align:center;
+font-size:11px;
+color:#8292a9;
+margin:23px 0;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<a href="dashboard.html" class="back">← Back to Dashboard</a>
+
+<div class="brand">
+<div class="logo">B</div>
+<h1>BEEPERPAY</h1>
+<p>YOUR MONEY. YOUR FUTURE.</p>
+</div>
+
+<div class="card">
+
+<div class="security">🔐</div>
+
+<h2 id="heading">Transaction PIN</h2>
+
+<p class="subtitle" id="subtitle">
+Create a separate four-digit PIN to protect your transfers.
+</p>
+
+<div id="loading" class="subtitle">
+Checking your account...
+</div>
+
+<div id="setup" class="hidden">
+
+<label for="pin">Create four-digit PIN</label>
+<input id="pin" type="password"
+inputmode="numeric" maxlength="4"
+autocomplete="new-password"
+placeholder="••••">
+
+<label for="confirmPin">Confirm four-digit PIN</label>
+<input id="confirmPin" type="password"
+inputmode="numeric" maxlength="4"
+autocomplete="new-password"
+placeholder="••••">
+
+<button id="saveButton" onclick="savePin()">
+CREATE TRANSACTION PIN
+</button>
+
+</div>
+
+<div id="change" class="hidden">
+
+<label for="currentPin">Current transaction PIN</label>
+<input id="currentPin" type="password"
+inputmode="numeric" maxlength="4"
+autocomplete="current-password"
+placeholder="••••">
+
+<label for="newPin">New four-digit PIN</label>
+<input id="newPin" type="password"
+inputmode="numeric" maxlength="4"
+autocomplete="new-password"
+placeholder="••••">
+
+<label for="confirmNewPin">Confirm new PIN</label>
+<input id="confirmNewPin" type="password"
+inputmode="numeric" maxlength="4"
+autocomplete="new-password"
+placeholder="••••">
+
+<button id="changeButton" onclick="changePin()">
+CHANGE TRANSACTION PIN
+</button>
+
+</div>
+
+<div id="message" class="message"></div>
+
+<div class="note">
+🔒 Your transaction PIN is different from your login password.
+
+Never share your PIN with anyone, including Beeperpay staff.
+</div>
+
+</div>
+
+<div class="footer">
+Beeperpay Security Centre<br>
+Protected account access
+</div>
+
+</div>
+
+<script>
+const SUPABASE_URL =
+"https://wrjvcvxswdojpxzcwyqw.supabase.co";
+
+const SUPABASE_KEY =
+"sb_publishable_zTksapAhIoJp_0-9w1twlQ_j7WECGcv";
+
+const client = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
+);
+
+let accessToken = null;
+let hasPin = false;
+
+const $ = id => document.getElementById(id);
+
+function showMessage(message,type){
+const box=$("message");
+box.className="message "+type;
+box.textContent=message;
+box.style.display="block";
+}
+
+function clearMessage(){
+$("message").style.display="none";
+}
+
+function onlyDigits(input){
+input.addEventListener("input",()=>{
+input.value=input.value.replace(/\D/g,"").slice(0,4);
+});
+}
+
+[
+"pin","confirmPin","currentPin",
+"newPin","confirmNewPin"
+].forEach(id=>onlyDigits($(id)));
+
+async function callPin(action,data={}){
+const {data:result,error}=await client.functions.invoke(
+"transaction-pin",
+{
+body:{action,...data},
+headers:{
+Authorization:"Bearer "+accessToken
+}
+}
+);
+
+if(error){
+let message=error.message||"Request failed.";
+
+if(error.context && typeof error.context.json==="function"){
+try{
+const details=await error.context.json();
+message=details.error||message;
+}catch(e){}
+}
+
+throw new Error(message);
+}
+
+if(result && result.error){
+throw new Error(result.error);
+}
+
+return result;
+}
+
+async function initialize(){
+try{
+const {data,error}=await client.auth.getSession();
+
+if(error) throw error;
+
+if(!data.session){
+$("loading").classList.add("hidden");
+$("heading").textContent="Sign in required";
+$("subtitle").textContent=
+"Please sign in before setting your transaction PIN.";
+showMessage("Your Beeperpay session has expired. Please sign in.","error");
+return;
+}
+
+accessToken=data.session.access_token;
+
+const status=await callPin("status");
+
+hasPin=status.hasPin;
+
+$("loading").classList.add("hidden");
+
+if(hasPin){
+$("heading").textContent="Manage Transaction PIN";
+$("subtitle").textContent=
+"Your transaction PIN is already configured. You can change it securely.";
+$("change").classList.remove("hidden");
+}else{
+$("heading").textContent="Create Transaction PIN";
+$("subtitle").textContent=
+"Create a separate four-digit PIN to protect your transfers.";
+$("setup").classList.remove("hidden");
+}
+
+}catch(error){
+$("loading").classList.add("hidden");
+showMessage(error.message,"error");
+}
+}
+
+async function savePin(){
+clearMessage();
+
+const pin=$("pin").value;
+const confirm=$("confirmPin").value;
+
+if(!/^\d{4}$/.test(pin)){
+showMessage("Enter a valid four-digit PIN.","error");
+return;
+}
+
+if(pin!==confirm){
+showMessage("Your PIN entries do not match.","error");
+return;
+}
+
+const button=$("saveButton");
+button.disabled=true;
+button.textContent="CREATING PIN...";
+
+try{
+await callPin("set",{pin});
+
+$("pin").value="";
+$("confirmPin").value="";
+
+showMessage(
+"Your transaction PIN has been created successfully.",
+"success"
+);
+
+$("setup").classList.add("hidden");
+$("heading").textContent="PIN Created";
+$("subtitle").textContent=
+"Your separate Beeperpay transaction PIN is ready.";
+
+}catch(error){
+showMessage(error.message,"error");
+}finally{
+button.disabled=false;
+button.textContent="CREATE TRANSACTION PIN";
+}
+}
+
+async function changePin(){
+clearMessage();
+
+const currentPin=$("currentPin").value;
+const pin=$("newPin").value;
+const confirm=$("confirmNewPin").value;
+
+if(!/^\d{4}$/.test(currentPin)||
+!/^\d{4}$/.test(pin)){
+showMessage("Enter valid four-digit PINs.","error");
+return;
+}
+
+if(pin!==confirm){
+showMessage("Your new PIN entries do not match.","error");
+return;
+}
+
+const button=$("changeButton");
+button.disabled=true;
+button.textContent="UPDATING PIN...";
+
+try{
+await callPin("change",{currentPin,pin});
+
+$("currentPin").value="";
+$("newPin").value="";
+$("confirmNewPin").value="";
+
+showMessage(
+"Your transaction PIN has been changed successfully.",
+"success"
+);
+
+}catch(error){
+showMessage(error.message,"error");
+}finally{
+button.disabled=false;
+button.textContent="CHANGE TRANSACTION PIN";
+}
+}
+
+initialize();
+</script>
+
+</body>
+</html>
