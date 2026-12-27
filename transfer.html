@@ -1,309 +1,412 @@
+
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
 <meta charset="UTF-8">
-
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+<meta name="theme-color" content="#050e20">
 <title>Transfer Money - Beeperpay</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-
-*{box-sizing:border-box}
-
-body{font-family:Arial,sans-serif;background:#f3f5f9;color:#07152e;padding:20px;margin:0}
-
-.container{max-width:480px;margin:30px auto;background:white;padding:25px;border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.07)}
-
-.brand{text-align:center}
-
-.brand h2{letter-spacing:2px;margin-bottom:5px}
-
-.brand p{color:#b58a2b;font-size:12px;margin-top:0}
-
-h3{margin-top:28px}
-
-label{display:block;font-weight:bold;margin-top:16px}
-
-input,select,textarea{width:100%;padding:13px;margin-top:7px;border:1px solid #ccd2dc;border-radius:7px;font-size:15px;background:white}
-
-textarea{resize:vertical}
-
-button{width:100%;padding:14px;margin-top:22px;background:#07152e;color:white;border:0;border-radius:7px;font-weight:bold;font-size:15px}
-
-button:disabled{opacity:.6}
-
-#message{margin-top:18px;line-height:1.6;overflow-wrap:anywhere}
-
-.success{background:#e8f6ed;color:#176534;padding:12px;border-radius:7px}
-
-.error{background:#fdecec;color:#a32020;padding:12px;border-radius:7px}
-
-.links{text-align:center;margin-top:22px;line-height:2}
-
-a{color:#07152e}
-
-.notice{font-size:12px;color:#666;line-height:1.5;margin-top:20px}
-
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{
+ --navy:#050e20;--navy2:#102746;--gold:#d8b568;
+ --gold2:#f8e5b2;--text:#edf1f8;--muted:#aab7c9;
+ --line:#ffffff20
+}
+body{
+ margin:0;min-height:100vh;padding:0 0 35px;
+ color:var(--text);
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ background:
+ radial-gradient(ellipse at 10% 0%,#1a3a60 0%,transparent 40%),
+ radial-gradient(ellipse at 100% 50%,#172943 0%,transparent 38%),
+ linear-gradient(145deg,#050c19,#0a1930 60%,#071020)
+}
+.header{
+ padding:24px 20px 27px;border-radius:0 0 30px 30px;
+ background:linear-gradient(140deg,#19385c,#071326 80%);
+ border-bottom:1px solid #d8b56860;
+ box-shadow:0 15px 40px #0007
+}
+.top{display:flex;align-items:center;justify-content:space-between}
+.brand{font-size:20px;letter-spacing:2px;font-weight:900;color:var(--gold2)}
+.back{
+ color:var(--gold2);text-decoration:none;font-size:13px;
+ border:1px solid #d8b56855;padding:9px 14px;border-radius:20px
+}
+.header h1{font-size:27px;margin:27px 0 7px}
+.header p{color:#bdc9d9;font-size:13px;margin:0}
+.container{max-width:520px;margin:22px auto;padding:0 17px}
+.card{
+ padding:23px 20px;border-radius:25px;
+ background:linear-gradient(145deg,#ffffff16,#ffffff05);
+ border:1px solid #ffffff20;
+ box-shadow:0 16px 40px #0005,inset 0 1px 2px #ffffff25;
+ backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)
+}
+.steps{display:flex;gap:8px;margin-bottom:22px}
+.step{
+ flex:1;height:4px;border-radius:10px;background:#ffffff20
+}
+.step.active{background:linear-gradient(90deg,#c49a4c,#fff0bd)}
+label{
+ display:block;margin:18px 0 8px;
+ font-size:12px;font-weight:750;color:#e8d4a5
+}
+input,select,textarea{
+ width:100%;padding:15px 14px;border-radius:13px;
+ border:1px solid #ffffff27;background:#09182b;
+ color:white;font-size:15px;outline:none;
+ font-family:inherit
+}
+input:focus,select:focus,textarea:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d8b56818}
+input::placeholder,textarea::placeholder{color:#8493a8}
+select option{background:#0b1c36;color:white}
+textarea{resize:vertical;min-height:75px}
+.amount-wrap{position:relative}
+.currency{
+ position:absolute;left:14px;top:50%;transform:translateY(-50%);
+ color:var(--gold2);font-weight:800
+}
+.amount-wrap input{padding-left:43px;font-size:23px;font-weight:800}
+.helper{font-size:10px;color:var(--muted);margin-top:7px;line-height:1.5}
+.primary,.secondary{
+ width:100%;padding:16px;border-radius:14px;margin-top:22px;
+ font-size:13px;font-weight:900;letter-spacing:1px;cursor:pointer
+}
+.primary{
+ border:1px solid #fff0bd;
+ color:#172238;
+ background:linear-gradient(135deg,#fff0bd,#c49a4c);
+ box-shadow:0 9px 22px #0004
+}
+.secondary{
+ color:var(--gold2);background:#ffffff0b;
+ border:1px solid #d8b56860
+}
+button:disabled{opacity:.55;cursor:not-allowed}
+.notice{
+ padding:14px;margin-top:17px;border-radius:14px;
+ color:#f0dcae;background:#d8b56812;
+ border:1px solid #d8b56840;font-size:11px;line-height:1.7
+}
+#message{margin-top:16px;font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.error{padding:13px;border-radius:12px;background:#7e202033;color:#ffbcbc;border:1px solid #e66}
+.success{padding:13px;border-radius:12px;background:#d8b56816;color:#f8e5b2;border:1px solid #d8b56870}
+.review-row{
+ display:flex;justify-content:space-between;gap:12px;
+ padding:14px 0;border-bottom:1px solid #ffffff16;
+ font-size:12px
+}
+.review-row span:first-child{color:var(--muted)}
+.review-row strong{text-align:right;overflow-wrap:anywhere}
+.total{
+ margin-top:18px;padding:18px;border-radius:15px;
+ background:#d8b56814;border:1px solid #d8b56845
+}
+.total span{color:var(--muted);font-size:11px}
+.total strong{display:block;color:var(--gold2);font-size:26px;margin-top:8px}
+.hidden{display:none}
+footer{text-align:center;color:#8190a6;font-size:10px;padding:25px 12px;line-height:1.8}
 </style>
-
 </head>
 
 <body>
 
-<div class="container">
+<header class="header">
+ <div class="top">
+  <div class="brand">BEEPERPAY</div>
+  <a class="back" href="dashboard.html">← Dashboard</a>
+ </div>
+ <h1>Send Money</h1>
+ <p>Simple, secure and convenient transfers.</p>
+</header>
 
-<div class="brand">
+<main class="container">
+ <section class="card">
 
-<h2>BEEPERPAY</h2>
+  <div class="steps">
+   <div class="step active" id="stepOne"></div>
+   <div class="step" id="stepTwo"></div>
+  </div>
 
-<p>MICROFINANCE BANK</p>
+  <section id="formSection">
+   <h3>Recipient Details</h3>
+   <p class="helper">Enter the details of the person receiving the money.</p>
 
-</div>
+   <form id="transferForm">
+    <label for="bank">Select Recipient Bank</label>
+    <select id="bank" required>
+     <option value="">Choose a bank</option>
+     <option>Access Bank</option>
+     <option>Citibank Nigeria</option>
+     <option>Ecobank Nigeria</option>
+     <option>Fidelity Bank</option>
+     <option>First Bank of Nigeria</option>
+     <option>First City Monument Bank (FCMB)</option>
+     <option>Globus Bank</option>
+     <option>Guaranty Trust Bank (GTBank)</option>
+     <option>Keystone Bank</option>
+     <option>Kuda Microfinance Bank</option>
+     <option>Moniepoint Microfinance Bank</option>
+     <option>OPay Digital Services</option>
+     <option>Polaris Bank</option>
+     <option>PremiumTrust Bank</option>
+     <option>Providus Bank</option>
+     <option>Stanbic IBTC Bank</option>
+     <option>Standard Chartered Bank</option>
+     <option>Sterling Bank</option>
+     <option>SunTrust Bank</option>
+     <option>Union Bank</option>
+     <option>United Bank for Africa (UBA)</option>
+     <option>Unity Bank</option>
+     <option>Wema Bank</option>
+     <option>Zenith Bank</option>
+     <option>Other</option>
+    </select>
 
-<h3>Transfer Money</h3>
+    <label for="account">Recipient Account Number</label>
+    <input id="account" type="text" inputmode="numeric"
+     maxlength="10" minlength="10" pattern="[0-9]{10}"
+     placeholder="Enter 10-digit account number" required>
+    <div class="helper">Enter the recipient's 10-digit account number.</div>
 
-<form id="transferForm">
+    <label for="recipient">Recipient Full Name</label>
+    <input id="recipient" type="text" maxlength="100"
+     placeholder="Enter account holder's name" required>
+    <div class="helper">Name is entered manually. Automatic bank name verification is not connected yet.</div>
 
-<label for="recipient">Recipient Full Name</label>
+    <label for="amount">Transfer Amount</label>
+    <div class="amount-wrap">
+     <span class="currency">₦</span>
+     <input id="amount" type="number" min="100" step="1"
+      placeholder="0.00" required>
+    </div>
+    <div class="helper">Minimum demo transfer amount: ₦100.</div>
 
-<input type="text" id="recipient" required placeholder="Enter recipient name">
+    <label for="description">Description (Optional)</label>
+    <textarea id="description" maxlength="150"
+     placeholder="What is this transfer for?"></textarea>
 
-<label for="account">Recipient Account Number</label>
+    <button class="primary" type="submit" id="continueButton">
+     REVIEW TRANSFER →
+    </button>
+   </form>
+  </section>
 
-<input type="text" id="account" inputmode="numeric" maxlength="10" required placeholder="10-digit account number">
+  <section id="reviewSection" class="hidden">
+   <h3>Review Transfer</h3>
+   <p class="helper">Check the details carefully before continuing.</p>
 
-<label for="bank">Recipient Bank</label>
+   <div class="review-row"><span>Recipient</span><strong id="reviewName"></strong></div>
+   <div class="review-row"><span>Bank</span><strong id="reviewBank"></strong></div>
+   <div class="review-row"><span>Account Number</span><strong id="reviewAccount"></strong></div>
+   <div class="review-row"><span>Description</span><strong id="reviewDescription"></strong></div>
 
-<select id="bank" required>
+   <div class="total">
+    <span>Transfer amount</span>
+    <strong id="reviewAmount">₦0.00</strong>
+   </div>
 
-<option value="">Select Bank</option>
+   <div class="notice">
+    This is a demonstration only. No bank verification, payment processing or real transfer will occur.
+   </div>
 
-<option>Access Bank</option>
+   <button class="primary" id="confirmButton" type="button">
+    CREATE DEMO REQUEST
+   </button>
+   <button class="secondary" id="backButton" type="button">
+    ← EDIT DETAILS
+   </button>
+  </section>
 
-<option>First Bank</option>
+  <div id="message" role="status" aria-live="polite"></div>
+ </section>
 
-<option>GTBank</option>
+ <div class="notice">
+  <strong>Security notice</strong><br>
+  Beeperpay is currently a demonstration platform. No money will be deducted, no real bank transfer will be made, and this page does not verify recipient account names.
+ </div>
+</main>
 
-<option>UBA</option>
-
-<option>Zenith Bank</option>
-
-<option>Fidelity Bank</option>
-
-<option>FCMB</option>
-
-<option>Wema Bank</option>
-
-<option>Stanbic IBTC</option>
-
-<option>Union Bank</option>
-
-<option>OPay</option>
-
-<option>Moniepoint</option>
-
-<option>Kuda Bank</option>
-
-<option>Other</option>
-
-</select>
-
-<label for="amount">Transfer Amount (₦)</label>
-
-<input type="number" id="amount" min="100" step="1" required placeholder="Enter amount">
-
-<label for="description">Description (Optional)</label>
-
-<textarea id="description" rows="3" placeholder="Enter description"></textarea>
-
-<button type="submit" id="submitButton">CONTINUE</button>
-
-</form>
-
-<div id="message" role="status"></div>
-
-<div class="links">
-
-<a href="dashboard.html">Back to Dashboard</a><br>
-
-<a href="transactions.html">View Transaction History</a>
-
-</div>
-
-<p class="notice">
-
-Demonstration only. No real bank transfer will take place.
-
-No money will be deducted from any account.
-
-</p>
-
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<footer>
+ BEEPERPAY<br>
+ Your money. Your future. Our priority.<br>
+ © 2026 Beeperpay. All rights reserved.
+</footer>
 
 <script>
-
-const client = window.supabase.createClient(
-
-"https://wrjvcvxswdojpxzcwyqw.supabase.co",
-
-"sb_publishable_zTksapAhIoJp_0-9w1twlQ_j7WECGcv"
-
-);
+const SUPABASE_URL = "https://wrjvcvxswdojpxzcwyqw.supabase.co";
+const SUPABASE_KEY = "sb_publishable_zTksapAhIoJp_0-9w1twlQ_j7WECGcv";
+const client = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 const form = document.getElementById("transferForm");
-
 const message = document.getElementById("message");
+const formSection = document.getElementById("formSection");
+const reviewSection = document.getElementById("reviewSection");
 
-const button = document.getElementById("submitButton");
+let currentUser = null;
+let transferDetails = null;
 
-async function getUser(){
+const formatMoney = amount =>
+ "₦" + Number(amount).toLocaleString("en-NG",{
+  minimumFractionDigits:2,
+  maximumFractionDigits:2
+ });
 
-  const {data,error}=await client.auth.getUser();
-
-  if(error || !data.user){
-
-    window.location.href="login.html";
-
-    return null;
-
-  }
-
-  return data.user;
-
+function showMessage(text,type){
+ message.className = type;
+ message.textContent = text;
 }
 
-form.addEventListener("submit",async function(event){
+async function getUser(){
+ const {data,error} = await client.auth.getUser();
+ if(error || !data.user){
+  window.location.href = "login.html";
+  return null;
+ }
+ return data.user;
+}
 
-  event.preventDefault();
+async function initialize(){
+ currentUser = await getUser();
+}
 
-  message.className="";
+form.addEventListener("submit",function(event){
+ event.preventDefault();
+ message.textContent = "";
+ message.className = "";
 
-  message.textContent="";
+ const bank = document.getElementById("bank").value;
+ const account = document.getElementById("account").value.trim();
+ const recipient = document.getElementById("recipient").value.trim();
+ const amount = Number(document.getElementById("amount").value);
+ const description = document.getElementById("description").value.trim();
 
-  button.disabled=true;
+ if(!bank){
+  showMessage("Please select the recipient's bank.","error");
+  return;
+ }
 
-  button.textContent="SAVING...";
+ if(!/^\d{10}$/.test(account)){
+  showMessage("Please enter a valid 10-digit account number.","error");
+  return;
+ }
 
-  try{
+ if(!recipient){
+  showMessage("Please enter the recipient's full name.","error");
+  return;
+ }
 
-    const user=await getUser();
+ if(!Number.isFinite(amount) || amount < 100){
+  showMessage("Enter an amount of at least ₦100.","error");
+  return;
+ }
 
-    if(!user)return;
+ if(amount > 100000000){
+  showMessage("The demo amount is above the allowed limit.","error");
+  return;
+ }
 
-    const recipient=document.getElementById("recipient").value.trim();
+ transferDetails = {bank,account,recipient,amount,description};
 
-    const account=document.getElementById("account").value.trim();
+ document.getElementById("reviewName").textContent = recipient;
+ document.getElementById("reviewBank").textContent = bank;
+ document.getElementById("reviewAccount").textContent = account;
+ document.getElementById("reviewDescription").textContent = description || "Not provided";
+ document.getElementById("reviewAmount").textContent = formatMoney(amount);
 
-    const bank=document.getElementById("bank").value;
-
-    const amount=Number(document.getElementById("amount").value);
-
-    const description=document.getElementById("description").value.trim();
-
-    if(!recipient){
-
-      throw new Error("Enter the recipient's full name.");
-
-    }
-
-    if(!/^\d{10}$/.test(account)){
-
-      throw new Error("Enter a valid 10-digit account number.");
-
-    }
-
-    if(!bank){
-
-      throw new Error("Please select the recipient's bank.");
-
-    }
-
-    if(!Number.isFinite(amount)||amount<100){
-
-      throw new Error("Enter a transfer amount of at least ₦100.");
-
-    }
-
-    const storageKey="beeperpay_demo_transactions_"+user.id;
-
-    let records=[];
-
-    try{
-
-      records=JSON.parse(localStorage.getItem(storageKey)||"[]");
-
-      if(!Array.isArray(records))records=[];
-
-    }catch(parseError){
-
-      records=[];
-
-    }
-
-    const reference="BEEPER"+Date.now();
-
-    const record={
-
-      type:"Transfer",
-
-      amount:amount,
-
-      reference:reference,
-
-      date:new Date().toLocaleString("en-NG"),
-
-      bank:bank,
-
-      status:"Demo request only"
-
-    };
-
-    records.push(record);
-
-    localStorage.setItem(storageKey,JSON.stringify(records));
-
-    message.textContent=
-
-      "Demo Transfer Request Created. Amount: ₦"+
-
-      amount.toLocaleString("en-NG")+
-
-      ". Bank: "+bank+
-
-      ". Reference: "+reference+
-
-      ". No money was transferred.";
-
-    message.className="success";
-
-    form.reset();
-
-  }catch(error){
-
-    message.textContent=error.message||"Unable to save demo request.";
-
-    message.className="error";
-
-  }finally{
-
-    button.disabled=false;
-
-    button.textContent="CONTINUE";
-
-  }
-
+ formSection.classList.add("hidden");
+ reviewSection.classList.remove("hidden");
+ document.getElementById("stepTwo").classList.add("active");
 });
 
-getUser();
+document.getElementById("backButton").addEventListener("click",function(){
+ reviewSection.classList.add("hidden");
+ formSection.classList.remove("hidden");
+ document.getElementById("stepTwo").classList.remove("active");
+ message.textContent = "";
+ message.className = "";
+});
 
+document.getElementById("confirmButton").addEventListener("click",async function(){
+ const button = this;
+ button.disabled = true;
+ button.textContent = "CREATING DEMO REQUEST...";
+ message.textContent = "";
+ message.className = "";
+
+ try{
+  if(!currentUser){
+   currentUser = await getUser();
+  }
+  if(!currentUser) return;
+
+  const storageKey = "beeperpay_demo_transactions_" + currentUser.id;
+  let records = [];
+
+  try{
+   records = JSON.parse(localStorage.getItem(storageKey) || "[]");
+   if(!Array.isArray(records)) records = [];
+  }catch(error){
+   records = [];
+  }
+
+  const reference = "BEEPER" + Date.now();
+
+  const record = {
+   type:"Transfer",
+   amount:transferDetails.amount,
+   reference:reference,
+   date:new Date().toLocaleString("en-NG"),
+   bank:transferDetails.bank,
+   recipient:transferDetails.recipient,
+   account:transferDetails.account,
+   description:transferDetails.description,
+   status:"Demo request only"
+  };
+
+  records.push(record);
+  localStorage.setItem(storageKey,JSON.stringify(records));
+
+  reviewSection.classList.add("hidden");
+  document.getElementById("stepOne").classList.remove("active");
+  document.getElementById("stepTwo").classList.remove("active");
+
+  showMessage(
+   "DEMO REQUEST CREATED\n\nAmount: " + formatMoney(record.amount) +
+   "\nRecipient: " + record.recipient +
+   "\nBank: " + record.bank +
+   "\nReference: " + reference +
+   "\n\nNo money was transferred or deducted.",
+   "success"
+  );
+
+  form.reset();
+  transferDetails = null;
+
+  const restart = document.createElement("button");
+  restart.className = "secondary";
+  restart.textContent = "MAKE ANOTHER DEMO REQUEST";
+  restart.onclick = function(){
+   message.textContent = "";
+   message.className = "";
+   formSection.classList.remove("hidden");
+   document.getElementById("stepOne").classList.add("active");
+  };
+  message.appendChild(restart);
+
+ }catch(error){
+  showMessage(error.message || "Unable to create demo request.","error");
+ }finally{
+  button.disabled = false;
+  button.textContent = "CREATE DEMO REQUEST";
+ }
+});
+
+initialize();
 </script>
-
 </body>
-
 </html>
