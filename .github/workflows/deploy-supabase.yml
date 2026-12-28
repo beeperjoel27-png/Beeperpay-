@@ -1,4 +1,3 @@
-
 name: Deploy Beeperpay Edge Functions
 
 'on':
@@ -19,6 +18,12 @@ jobs:
 
       - name: Deploy transaction PIN function
         run: supabase functions deploy transaction-pin --project-ref "$SUPABASE_PROJECT_ID" --yes
+        env:
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
+
+      - name: Deploy Paga webhook function
+        run: supabase functions deploy paga-webhook --project-ref "$SUPABASE_PROJECT_ID" --yes
         env:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
