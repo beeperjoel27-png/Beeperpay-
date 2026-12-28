@@ -1,11 +1,14 @@
 
 import { createClient } from "npm:@supabase/supabase-js@2";
 
+const SITE_ORIGIN = "https://beeperjoel27-png.github.io";
+
 const cors = {
-  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Origin": SITE_ORIGIN,
   "Access-Control-Allow-Headers":
     "authorization, x-client-info, apikey, content-type",
   "Access-Control-Allow-Methods": "POST, OPTIONS",
+  "Vary": "Origin",
 };
 
 const URL = Deno.env.get("SUPABASE_URL")!;
@@ -61,10 +64,7 @@ async function derive(
 }
 
 async function hashPin(pin: string) {
-  const salt = crypto.getRandomValues(
-    new Uint8Array(16)
-  );
-
+  const salt = crypto.getRandomValues(new Uint8Array(16));
   const hash = await derive(pin, salt, ITERATIONS);
 
   return [
@@ -75,16 +75,12 @@ async function hashPin(pin: string) {
   ].join("$");
 }
 
-async function checkPin(
-  pin: string,
-  stored: string
-) {
+async function checkPin(pin: string, stored: string) {
   const parts = stored.split("$");
 
-  if (
-    parts.length !== 4 ||
-    parts[0] !== "pbkdf2"
-  ) return false;
+  if (parts.length !== 4 || parts[0] !== "pbkdf2") {
+    return false;
+  }
 
   const iterations = Number(parts[1]);
 
@@ -92,18 +88,14 @@ async function checkPin(
     !Number.isInteger(iterations) ||
     iterations < 100000 ||
     iterations > 1000000
-  ) return false;
+  ) {
+    return false;
+  }
 
   const expected = decode(parts[3]);
+  const actual = await derive(pin, decode(parts[2]), iterations);
 
-  const actual = await derive(
-    pin,
-    decode(parts[2]),
-    iterations
-  );
-
-  if (actual.length !== expected.length)
-    return false;
+  if (actual.length !== expected.length) return false;
 
   let difference = 0;
 
@@ -115,8 +107,7 @@ async function checkPin(
 }
 
 function validPin(pin: unknown): pin is string {
-  return typeof pin === "string" &&
-    /^\d{4}$/.test(pin);
+  return typeof pin === "string" && /^\d{4}$/.test(pin);
 }
 
 function weakPin(pin: string) {
@@ -124,21 +115,29 @@ function weakPin(pin: string) {
     [
       "1234", "4321", "0123",
       "9876", "1212", "1122",
-      "2580", "1230"
+      "2580", "1230",
     ].includes(pin);
+}
+
+function validUuid(value: unknown): value is string {
+  return typeof value === "string" &&
+    /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+      .test(value);
 }
 
 Deno.serve(async (req) => {
   if (req.method === "OPTIONS") {
-    return new Response("ok", {
-      headers: cors,
-    });
+    return new Response("ok", { headers: cors });
   }
 
   if (req.method !== "POST") {
-    return reply({
-      error: "Method not allowed."
-    }, 405);
+    return reply({ error: "Method not allowed." }, 405);
+  }
+
+  const origin = req.headers.get("Origin");
+
+  if (origin && origin !== SITE_ORIGIN) {
+    return reply({ error: "Origin not allowed." }, 403);
   }
 
   if (
@@ -149,18 +148,15 @@ Deno.serve(async (req) => {
     !SERVICE
   ) {
     return reply({
-      error: "Server configuration incomplete."
+      error: "Server configuration incomplete.",
     }, 500);
   }
 
   try {
-    const authorization =
-      req.headers.get("Authorization");
+    const authorization = req.headers.get("Authorization");
 
     if (!authorization?.startsWith("Bearer ")) {
-      return reply({
-        error: "Please sign in."
-      }, 401);
+      return reply({ error: "Please sign in." }, 401);
     }
 
     const token = authorization.slice(7);
@@ -174,15 +170,14 @@ Deno.serve(async (req) => {
 
     const {
       data: authData,
-      error: authError
+      error: authError,
     } = await auth.auth.getUser(token);
 
     if (authError || !authData.user) {
-      return reply({
-        error: "Invalid session."
-      }, 401);
+      return reply({ error: "Invalid session." }, 401);
     }
 
+    // Always derive the customer ID from the verified session.
     const userId = authData.user.id;
 
     const admin = createClient(URL, SERVICE, {
@@ -194,36 +189,46 @@ Deno.serve(async (req) => {
 
     const body = await req.json();
 
+    if (!body || typeof body !== "object") {
+      return reply({ error: "Invalid request." }, 400);
+    }
+
     const action = body.action;
     const pin = body.pin;
     const currentPin = body.currentPin;
 
     if (
-      !["status", "set", "verify", "change"]
+      !["status", "set", "verify", "change", "authorize-transfer"]
         .includes(action)
     ) {
-      return reply({
-        error: "Invalid action."
-      }, 400);
+      return reply({ error: "Invalid action." }, 400);
+    }
+
+    // A transfer authorization must identify an existing database
+    // transaction. Never trust amount or recipient details from the browser.
+    if (
+      action === "authorize-transfer" &&
+      !validUuid(body.transaction_id)
+    ) {
+      return reply({ error: "Invalid transfer reference." }, 400);
     }
 
     const {
       data: record,
-      error: readError
+      error: readError,
     } = await admin.rpc("bp_pin_read", {
       p_user_id: userId,
     });
 
     if (readError) {
       return reply({
-        error: "Unable to access PIN settings."
+        error: "Unable to access PIN settings.",
       }, 500);
     }
 
     const locked = Boolean(
       record?.locked_until &&
-      new Date(record.locked_until).getTime()
-        > Date.now()
+      new Date(record.locked_until).getTime() > Date.now()
     );
 
     if (action === "status") {
@@ -236,7 +241,7 @@ Deno.serve(async (req) => {
 
     if (!validPin(pin)) {
       return reply({
-        error: "Enter exactly four digits."
+        error: "Enter exactly four digits.",
       }, 400);
     }
 
@@ -245,14 +250,14 @@ Deno.serve(async (req) => {
       weakPin(pin)
     ) {
       return reply({
-        error: "Choose a less predictable PIN."
+        error: "Choose a less predictable PIN.",
       }, 400);
     }
 
     if (action === "set") {
       if (record) {
         return reply({
-          error: "Transaction PIN already exists."
+          error: "Transaction PIN already exists.",
         }, 409);
       }
 
@@ -260,40 +265,34 @@ Deno.serve(async (req) => {
 
       const {
         data: created,
-        error
+        error,
       } = await admin.rpc("bp_pin_create", {
         p_user_id: userId,
         p_pin_hash: pinHash,
       });
 
       if (error) {
-        return reply({
-          error: "Unable to create PIN."
-        }, 500);
+        return reply({ error: "Unable to create PIN." }, 500);
       }
 
       if (!created) {
-        return reply({
-          error: "PIN already exists."
-        }, 409);
+        return reply({ error: "PIN already exists." }, 409);
       }
 
       return reply({
         success: true,
-        message: "Transaction PIN created."
+        message: "Transaction PIN created.",
       });
     }
 
     if (!record) {
       return reply({
-        error: "Create your transaction PIN first."
+        error: "Create your transaction PIN first.",
       }, 404);
     }
 
     if (locked) {
-      return reply({
-        error: "PIN temporarily locked."
-      }, 423);
+      return reply({ error: "PIN temporarily locked." }, 423);
     }
 
     if (
@@ -301,7 +300,7 @@ Deno.serve(async (req) => {
       !validPin(currentPin)
     ) {
       return reply({
-        error: "Enter your current PIN."
+        error: "Enter your current PIN.",
       }, 400);
     }
 
@@ -320,7 +319,7 @@ Deno.serve(async (req) => {
 
     const {
       data: result,
-      error: attemptError
+      error: attemptError,
     } = await admin.rpc("bp_pin_attempt", {
       p_user_id: userId,
       p_expected_hash: record.pin_hash,
@@ -330,50 +329,79 @@ Deno.serve(async (req) => {
 
     if (attemptError) {
       return reply({
-        error: "PIN verification unavailable."
+        error: "PIN verification unavailable.",
       }, 500);
     }
 
     if (result === "LOCKED") {
       return reply({
-        error: "Too many attempts. Try again later."
+        error: "Too many attempts. Try again later.",
       }, 423);
     }
 
     if (result === "INCORRECT") {
       return reply({
-        error: "Incorrect transaction PIN."
+        error: "Incorrect transaction PIN.",
       }, 403);
     }
 
     if (result === "RETRY") {
       return reply({
-        error: "PIN settings changed. Try again."
+        error: "PIN settings changed. Try again.",
       }, 409);
     }
 
     if (result === "NOT_FOUND") {
       return reply({
-        error: "Transaction PIN not found."
+        error: "Transaction PIN not found.",
       }, 404);
     }
 
     if (result !== "VERIFIED") {
       return reply({
-        error: "Verification unsuccessful."
+        error: "Verification unsuccessful.",
       }, 500);
+    }
+
+    // Only a successfully verified PIN can reach this section.
+    // The database function obtains the transfer details from
+    // transaction_requests using the authenticated user's ID.
+    if (action === "authorize-transfer") {
+      const {
+        data: approval,
+        error: approvalError,
+      } = await admin.rpc("bp_create_transfer_auth_approval", {
+        p_user_id: userId,
+        p_transaction_id: body.transaction_id,
+        p_authentication_method: "pin",
+      });
+
+      if (approvalError || !approval?.success || !approval?.approval_id) {
+        return reply({
+          error: "PIN verified, but transfer authorization could not be created. Please check the transfer status.",
+        }, 409);
+      }
+
+      return reply({
+        success: true,
+        authorized: true,
+        approval_id: approval.approval_id,
+        transaction_id: approval.transaction_id,
+        authentication_method: "pin",
+        message: "Transfer authorization recorded.",
+      });
     }
 
     return reply({
       success: true,
       message: action === "change"
         ? "Transaction PIN changed successfully."
-        : "Transaction PIN verified."
+        : "Transaction PIN verified.",
     });
 
   } catch {
     return reply({
-      error: "Unable to process request."
+      error: "Unable to process request.",
     }, 500);
   }
 });
