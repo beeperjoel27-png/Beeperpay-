@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>Beeperpay Virtual Card</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:#071426;
+ color:#fff;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+ padding:22px 17px 40px;
+}
+.container{max-width:480px;margin:auto}
+.header{
+ display:flex;align-items:center;justify-content:space-between;
+ margin-bottom:27px
+}
+.brand{font-size:23px;font-weight:800;letter-spacing:1px}
+.brand span{color:#d9b66d}
+.back{
+ color:#e4c783;text-decoration:none;font-size:14px
+}
+.subtitle{color:#9baabd;font-size:14px;margin-top:5px}
+h2{font-size:21px;margin:0 0 5px}
+.card{
+ margin:26px 0 22px;
+ min-height:220px;
+ padding:23px;
+ border-radius:22px;
+ background:linear-gradient(135deg,#172d49,#081323 65%,#263b55);
+ border:1px solid rgba(226,192,119,.65);
+ box-shadow:0 18px 40px #0007;
+ position:relative;overflow:hidden;
+}
+.card:before{
+ content:"";position:absolute;width:230px;height:230px;
+ border:1px solid #d7b66c33;border-radius:50%;
+ right:-95px;top:-110px;
+}
+.card:after{
+ content:"";position:absolute;width:190px;height:190px;
+ border:1px solid #d7b66c22;border-radius:50%;
+ right:-65px;top:-80px;
+}
+.card-top,.card-number,.card-bottom,.card-logo{
+ position:relative;z-index:1
+}
+.card-top{display:flex;justify-content:space-between;align-items:center}
+.card-label{font-size:10px;letter-spacing:2px;color:#dfc58e}
+.chip{
+ width:39px;height:29px;border-radius:6px;
+ background:linear-gradient(135deg,#f1dca7,#a77b35);
+ margin-top:22px;
+}
+.card-number{
+ font-size:20px;letter-spacing:2px;margin-top:20px;
+ font-weight:600
+}
+.card-bottom{
+ display:flex;justify-content:space-between;
+ align-items:end;margin-top:22px
+}
+.small{font-size:9px;color:#b6c0ce;letter-spacing:1px}
+.cardholder{font-size:13px;margin-top:5px;font-weight:600}
+.card-logo{
+ display:flex;align-items:center;font-weight:800;
+ font-size:12px;font-style:italic
+}
+.circles{display:flex;margin-right:5px}
+.circle{width:23px;height:23px;border-radius:50%;opacity:.9}
+.red{background:#e52d38}
+.orange{background:#f2a13a;margin-left:-9px;mix-blend-mode:screen}
+.demo{
+ display:inline-block;margin-top:13px;padding:6px 10px;
+ border-radius:20px;background:#493b20;color:#f2d38e;
+ font-size:10px;letter-spacing:1px;font-weight:700
+}
+.section{
+ background:#10223a;border:1px solid #243b56;
+ border-radius:17px;padding:18px;margin:17px 0
+}
+.section h3{margin:0 0 15px;font-size:16px}
+.row{
+ display:flex;justify-content:space-between;
+ align-items:center;padding:11px 0;
+ border-bottom:1px solid #263a51;font-size:13px
+}
+.row:last-child{border:0}
+.muted{color:#9aabc0}
+.value{font-weight:600}
+button{
+ border:0;border-radius:12px;padding:13px 15px;
+ font-size:14px;font-weight:700;cursor:pointer
+}
+.primary{
+ background:linear-gradient(135deg,#f1d99f,#c49a4b);
+ color:#142238;width:100%;margin-top:13px
+}
+.secondary{
+ background:#203650;color:#fff;width:100%;margin-top:10px;
+ border:1px solid #405775
+}
+.status{
+ color:#77d6a1;font-weight:700
+}
+.status.frozen{color:#ffbd72}
+.notice{
+ font-size:12px;line-height:1.6;color:#aebdd0;
+ text-align:center;margin:20px 5px
+}
+.transaction{
+ display:flex;justify-content:space-between;
+ padding:12px 0;border-bottom:1px solid #263a51;
+ font-size:13px
+}
+.transaction:last-child{border:0}
+.footer{text-align:center;color:#6f829b;font-size:11px;margin-top:25px}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+ <div class="header">
+  <div class="brand">BEEPER<span>PAY</span></div>
+  <a class="back" href="javascript:history.back()">← Back</a>
+ </div>
+
+ <h2>My Virtual Card</h2>
+ <div class="subtitle">Your money. Your future. Our priority.</div>
+
+ <div class="card">
+  <div class="card-top">
+   <div class="card-label">BEEPERPAY • VIRTUAL</div>
+   <div style="color:#e5cb91;font-size:12px;font-weight:800">B</div>
+  </div>
+
+  <div class="chip"></div>
+
+  <div class="card-number" id="cardNumber">
+   •••• •••• •••• 4821
+  </div>
+
+  <div class="card-bottom">
+   <div>
+    <div class="small">CARDHOLDER</div>
+    <div class="cardholder">BEEPERPAY CUSTOMER</div>
+    <div class="small" style="margin-top:9px">EXPIRY: ••/••</div>
+   </div>
+
+   <div class="card-logo">
+    <div class="circles">
+     <div class="circle red"></div>
+     <div class="circle orange"></div>
+    </div>
+    <span>STYLE</span>
+   </div>
+  </div>
+
+  <div class="demo">DEMO — NOT ACTIVE</div>
+ </div>
+
+ <div class="section">
+  <h3>Card controls</h3>
+
+  <div class="row">
+   <span class="muted">Card status</span>
+   <span class="status" id="status">Demo active</span>
+  </div>
+
+  <div class="row">
+   <span class="muted">Online payments</span>
+   <span class="value">Demo only</span>
+  </div>
+
+  <button class="primary" id="freezeButton" onclick="toggleFreeze()">
+   Freeze demo card
+  </button>
+
+  <button class="secondary" onclick="showDetails()">
+   Show card information
+  </button>
+
+  <div id="details" style="display:none;margin-top:15px">
+   <div class="row">
+    <span class="muted">Demo card number</span>
+    <span class="value">0000 0000 0000 4821</span>
+   </div>
+   <div class="row">
+    <span class="muted">Expiry</span>
+    <span class="value">MM/YY</span>
+   </div>
+   <div class="row">
+    <span class="muted">Security code</span>
+    <span class="value">Not issued</span>
+   </div>
+  </div>
+ </div>
+
+ <div class="section">
+  <h3>Payment features</h3>
+  <div class="row">
+   <span class="muted">Online shopping</span>
+   <span class="value">Coming soon</span>
+  </div>
+  <div class="row">
+   <span class="muted">International payments</span>
+   <span class="value">Coming soon</span>
+  </div>
+  <div class="row">
+   <span class="muted">Subscriptions</span>
+   <span class="value">Coming soon</span>
+  </div>
+  <div class="row">
+   <span class="muted">ATM withdrawals</span>
+   <span class="value">Coming soon</span>
+  </div>
+ </div>
+
+ <div class="section">
+  <h3>Recent card activity</h3>
+  <div class="transaction">
+   <span class="muted">No card transactions yet</span>
+   <span>₦0.00</span>
+  </div>
+ </div>
+
+ <div class="notice">
+  This is a demonstration card interface. It is not an issued
+  Mastercard and cannot make real purchases or receive funds.
+  Real card services require an approved card-issuing partner.
+ </div>
+
+ <div class="footer">BEEPERPAY TECHNOLOGIES LLP</div>
+</div>
+
+<script>
+let frozen=false;
+let detailsVisible=false;
+
+function toggleFreeze(){
+ frozen=!frozen;
+ document.getElementById("status").textContent=
+  frozen?"Frozen":"Demo active";
+ document.getElementById("status").className=
+  frozen?"status frozen":"status";
+ document.getElementById("freezeButton").textContent=
+  frozen?"Unfreeze demo card":"Freeze demo card";
+}
+
+function showDetails(){
+ detailsVisible=!detailsVisible;
+ document.getElementById("details").style.display=
+  detailsVisible?"block":"none";
+}
+</script>
+</body>
+</html>
