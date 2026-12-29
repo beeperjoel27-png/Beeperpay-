@@ -4,261 +4,483 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#071426">
-<title>Beeperpay Virtual Card</title>
+<title>Beeperpay - Cards</title>
 
 <style>
-*{box-sizing:border-box}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+
+:root{
+ --navy:#050e20;
+ --navy2:#102744;
+ --gold:#d8b568;
+ --gold2:#f8e5b2;
+ --text:#edf1f8;
+ --muted:#a9b5c7;
+}
+
 body{
  margin:0;
- background:#071426;
- color:#fff;
- font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- padding:22px 17px 40px;
+ padding-bottom:35px;
+ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+ color:var(--text);
+ background:
+ radial-gradient(ellipse at 15% 5%,#17365d 0%,transparent 38%),
+ linear-gradient(145deg,#050c19,#0a1930 55%,#071020);
 }
-.container{max-width:480px;margin:auto}
-.header{
- display:flex;align-items:center;justify-content:space-between;
- margin-bottom:27px
+
+header{
+ padding:25px 20px 28px;
+ background:linear-gradient(140deg,#183657,#071326);
+ border-bottom:1px solid #d8b56855;
+ border-radius:0 0 30px 30px;
+ box-shadow:0 15px 40px #0007;
 }
-.brand{font-size:23px;font-weight:800;letter-spacing:1px}
-.brand span{color:#d9b66d}
+
+.top{
+ display:flex;
+ align-items:center;
+ gap:15px;
+}
+
 .back{
- color:#e4c783;text-decoration:none;font-size:14px
+ color:var(--gold2);
+ text-decoration:none;
+ font-size:25px;
 }
-.subtitle{color:#9baabd;font-size:14px;margin-top:5px}
-h2{font-size:21px;margin:0 0 5px}
-.card{
- margin:26px 0 22px;
- min-height:220px;
- padding:23px;
- border-radius:22px;
- background:linear-gradient(135deg,#172d49,#081323 65%,#263b55);
- border:1px solid rgba(226,192,119,.65);
- box-shadow:0 18px 40px #0007;
- position:relative;overflow:hidden;
+
+.brand{
+ color:var(--gold2);
+ font-size:19px;
+ font-weight:900;
+ letter-spacing:2px;
 }
-.card:before{
- content:"";position:absolute;width:230px;height:230px;
- border:1px solid #d7b66c33;border-radius:50%;
- right:-95px;top:-110px;
+
+.header-title{
+ margin-top:28px;
 }
-.card:after{
- content:"";position:absolute;width:190px;height:190px;
- border:1px solid #d7b66c22;border-radius:50%;
- right:-65px;top:-80px;
+
+.header-title h1{
+ margin:0 0 8px;
+ font-size:27px;
 }
-.card-top,.card-number,.card-bottom,.card-logo{
- position:relative;z-index:1
+
+.header-title p{
+ margin:0;
+ color:#c4d0df;
+ font-size:12px;
+ line-height:1.7;
 }
-.card-top{display:flex;justify-content:space-between;align-items:center}
-.card-label{font-size:10px;letter-spacing:2px;color:#dfc58e}
+
+main{
+ max-width:650px;
+ margin:auto;
+ padding:22px 17px;
+}
+
+.intro{
+ color:var(--muted);
+ font-size:12px;
+ line-height:1.8;
+ margin-bottom:22px;
+}
+
+.card-section{
+ margin-bottom:25px;
+ padding:19px;
+ border-radius:23px;
+ border:1px solid #ffffff20;
+ background:linear-gradient(145deg,#ffffff13,#ffffff05);
+ box-shadow:0 12px 30px #0004;
+}
+
+.card-heading{
+ display:flex;
+ align-items:center;
+ gap:13px;
+ margin-bottom:17px;
+}
+
+.card-icon{
+ display:grid;
+ place-items:center;
+ width:49px;
+ height:49px;
+ flex-shrink:0;
+ border-radius:16px;
+ background:linear-gradient(145deg,#29496e,#0a1930);
+ border:1px solid #d8b56865;
+ font-size:23px;
+}
+
+.card-heading h2{
+ margin:0 0 5px;
+ font-size:17px;
+ color:var(--gold2);
+}
+
+.card-heading p{
+ margin:0;
+ font-size:10px;
+ color:var(--muted);
+}
+
+.demo-card{
+ position:relative;
+ overflow:hidden;
+ min-height:180px;
+ padding:21px;
+ margin-bottom:18px;
+ border-radius:19px;
+ border:1px solid #e5cc8c80;
+ background:
+ linear-gradient(120deg,#ffffff20,transparent 45%),
+ linear-gradient(140deg,#294c70,#0b1930 75%);
+ box-shadow:0 13px 28px #0006;
+}
+
+.demo-card:after{
+ content:"";
+ position:absolute;
+ width:170px;
+ height:170px;
+ right:-65px;
+ top:-80px;
+ border-radius:50%;
+ border:1px solid #f8e5b245;
+ box-shadow:0 0 30px #d8b56825;
+}
+
+.card-brand{
+ font-weight:900;
+ letter-spacing:2px;
+ color:var(--gold2);
+ font-size:14px;
+}
+
+.card-network{
+ margin-top:7px;
+ font-size:9px;
+ color:#d4dbea;
+ letter-spacing:1px;
+}
+
 .chip{
- width:39px;height:29px;border-radius:6px;
- background:linear-gradient(135deg,#f1dca7,#a77b35);
- margin-top:22px;
+ margin-top:24px;
+ width:39px;
+ height:29px;
+ border-radius:7px;
+ background:linear-gradient(135deg,#fff0bd,#bd9650);
+ border:1px solid #fff5d8;
 }
+
 .card-number{
- font-size:20px;letter-spacing:2px;margin-top:20px;
- font-weight:600
+ margin-top:17px;
+ font-size:16px;
+ letter-spacing:2px;
+ color:white;
 }
+
 .card-bottom{
- display:flex;justify-content:space-between;
- align-items:end;margin-top:22px
+ display:flex;
+ justify-content:space-between;
+ align-items:end;
+ margin-top:15px;
+ font-size:9px;
+ color:#dce3ee;
 }
-.small{font-size:9px;color:#b6c0ce;letter-spacing:1px}
-.cardholder{font-size:13px;margin-top:5px;font-weight:600}
-.card-logo{
- display:flex;align-items:center;font-weight:800;
- font-size:12px;font-style:italic
+
+.demo-watermark{
+ position:absolute;
+ right:15px;
+ bottom:14px;
+ font-size:9px;
+ color:#f8e5b2;
+ letter-spacing:1px;
 }
-.circles{display:flex;margin-right:5px}
-.circle{width:23px;height:23px;border-radius:50%;opacity:.9}
-.red{background:#e52d38}
-.orange{background:#f2a13a;margin-left:-9px;mix-blend-mode:screen}
-.demo{
- display:inline-block;margin-top:13px;padding:6px 10px;
- border-radius:20px;background:#493b20;color:#f2d38e;
- font-size:10px;letter-spacing:1px;font-weight:700
+
+.feature-title{
+ font-size:12px;
+ font-weight:800;
+ color:var(--gold2);
+ margin:18px 0 10px;
 }
-.section{
- background:#10223a;border:1px solid #243b56;
- border-radius:17px;padding:18px;margin:17px 0
+
+.feature{
+ display:flex;
+ align-items:flex-start;
+ gap:10px;
+ padding:10px 0;
+ border-bottom:1px solid #ffffff12;
+ font-size:11px;
+ line-height:1.6;
+ color:#dce4ef;
 }
-.section h3{margin:0 0 15px;font-size:16px}
-.row{
- display:flex;justify-content:space-between;
- align-items:center;padding:11px 0;
- border-bottom:1px solid #263a51;font-size:13px
+
+.feature:last-child{
+ border-bottom:0;
 }
-.row:last-child{border:0}
-.muted{color:#9aabc0}
-.value{font-weight:600}
-button{
- border:0;border-radius:12px;padding:13px 15px;
- font-size:14px;font-weight:700;cursor:pointer
+
+.feature-icon{
+ color:var(--gold);
+ font-size:15px;
 }
-.primary{
- background:linear-gradient(135deg,#f1d99f,#c49a4b);
- color:#142238;width:100%;margin-top:13px
-}
-.secondary{
- background:#203650;color:#fff;width:100%;margin-top:10px;
- border:1px solid #405775
-}
+
 .status{
- color:#77d6a1;font-weight:700
+ display:inline-block;
+ margin-top:13px;
+ padding:7px 11px;
+ border-radius:20px;
+ color:#f8e5b2;
+ background:#d8b56817;
+ border:1px solid #d8b56855;
+ font-size:9px;
+ font-weight:800;
+ letter-spacing:.5px;
 }
-.status.frozen{color:#ffbd72}
+
+.request-btn{
+ display:block;
+ width:100%;
+ margin-top:17px;
+ padding:15px;
+ border:1px solid #fff0bd80;
+ border-radius:14px;
+ background:linear-gradient(135deg,#fff0bd,#c49a4c);
+ color:#172238;
+ font-size:12px;
+ font-weight:900;
+ letter-spacing:.5px;
+ cursor:pointer;
+}
+
+.request-btn:active{
+ transform:scale(.98);
+}
+
 .notice{
- font-size:12px;line-height:1.6;color:#aebdd0;
- text-align:center;margin:20px 5px
+ margin-top:20px;
+ padding:15px;
+ border-radius:15px;
+ background:#d8b56812;
+ border:1px solid #d8b56840;
+ color:#f3dba5;
+ font-size:11px;
+ line-height:1.8;
 }
-.transaction{
- display:flex;justify-content:space-between;
- padding:12px 0;border-bottom:1px solid #263a51;
- font-size:13px
+
+footer{
+ text-align:center;
+ padding:20px;
+ color:#8f9db1;
+ font-size:10px;
+ line-height:1.8;
 }
-.transaction:last-child{border:0}
-.footer{text-align:center;color:#6f829b;font-size:11px;margin-top:25px}
 </style>
 </head>
 
 <body>
-<div class="container">
 
- <div class="header">
-  <div class="brand">BEEPER<span>PAY</span></div>
-  <a class="back" href="javascript:history.back()">← Back</a>
+<header>
+ <div class="top">
+  <a class="back" href="dashboard.html">‹</a>
+  <div class="brand">BEEPERPAY</div>
  </div>
 
- <h2>My Virtual Card</h2>
- <div class="subtitle">Your money. Your future. Our priority.</div>
+ <div class="header-title">
+  <h1>My Cards</h1>
+  <p>Your Beeperpay cards. One place for virtual and physical card services.</p>
+ </div>
+</header>
 
- <div class="card">
-  <div class="card-top">
-   <div class="card-label">BEEPERPAY • VIRTUAL</div>
-   <div style="color:#e5cb91;font-size:12px;font-weight:800">B</div>
-  </div>
+<main>
 
-  <div class="chip"></div>
+ <div class="intro">
+  Choose the card that suits your lifestyle. Explore the features and learn how to request your Beeperpay card.
+ </div>
 
-  <div class="card-number" id="cardNumber">
-   •••• •••• •••• 4821
-  </div>
+ <!-- VIRTUAL CARD -->
 
-  <div class="card-bottom">
+ <section class="card-section">
+
+  <div class="card-heading">
+   <div class="card-icon">💳</div>
    <div>
-    <div class="small">CARDHOLDER</div>
-    <div class="cardholder">BEEPERPAY CUSTOMER</div>
-    <div class="small" style="margin-top:9px">EXPIRY: ••/••</div>
+    <h2>Virtual Card</h2>
+    <p>For online and digital payments</p>
    </div>
+  </div>
 
-   <div class="card-logo">
-    <div class="circles">
-     <div class="circle red"></div>
-     <div class="circle orange"></div>
+  <div class="demo-card">
+   <div class="card-brand">BEEPERPAY</div>
+   <div class="card-network">VIRTUAL PAYMENT CARD</div>
+
+   <div class="chip"></div>
+
+   <div class="card-number">•••• •••• •••• ••••</div>
+
+   <div class="card-bottom">
+    <div>
+     CARDHOLDER<br>
+     BEEPERPAY CUSTOMER
     </div>
-    <span>STYLE</span>
+    <div>
+     EXPIRY<br>
+     NOT ISSUED
+    </div>
    </div>
+
+   <div class="demo-watermark">CARD PREVIEW</div>
   </div>
 
-  <div class="demo">DEMO — NOT ACTIVE</div>
- </div>
+  <div class="feature-title">Virtual Card Benefits</div>
 
- <div class="section">
-  <h3>Card controls</h3>
-
-  <div class="row">
-   <span class="muted">Card status</span>
-   <span class="status" id="status">Demo active</span>
+  <div class="feature">
+   <span class="feature-icon">✓</span>
+   <span>Pay for online shopping and eligible websites.</span>
   </div>
 
-  <div class="row">
-   <span class="muted">Online payments</span>
-   <span class="value">Demo only</span>
+  <div class="feature">
+   <span class="feature-icon">✓</span>
+   <span>Pay for eligible subscriptions and digital services.</span>
   </div>
 
-  <button class="primary" id="freezeButton" onclick="toggleFreeze()">
-   Freeze demo card
+  <div class="feature">
+   <span class="feature-icon">✓</span>
+   <span>Access supported international online payment services.</span>
+  </div>
+
+  <div class="feature">
+   <span class="feature-icon">✓</span>
+   <span>Manage card access and security from your Beeperpay account.</span>
+  </div>
+
+  <div class="feature-title">How to Get Your Virtual Card</div>
+
+  <div class="feature">
+   <span class="feature-icon">1.</span>
+   <span>Create and verify your Beeperpay account.</span>
+  </div>
+
+  <div class="feature">
+   <span class="feature-icon">2.</span>
+   <span>Open Cards and select Virtual Card.</span>
+  </div>
+
+  <div class="feature">
+   <span class="feature-icon">3.</span>
+   <span>Submit your request when card issuance becomes available.</span>
+  </div>
+
+  <div class="status">COMING SOON · NOT ISSUED</div>
+
+  <button class="request-btn" onclick="cardMessage('Virtual Card')">
+   REQUEST VIRTUAL CARD
   </button>
 
-  <button class="secondary" onclick="showDetails()">
-   Show card information
+ </section>
+
+ <!-- PHYSICAL CARD -->
+
+ <section class="card-section">
+
+  <div class="card-heading">
+   <div class="card-icon">💳</div>
+   <div>
+    <h2>Physical Card</h2>
+    <p>Your card for everyday purchases</p>
+   </div>
+  </div>
+
+  <div class="demo-card">
+   <div class="card-brand">BEEPERPAY</div>
+   <div class="card-network">PHYSICAL PAYMENT CARD</div>
+
+   <div class="chip"></div>
+
+   <div class="card-number">•••• •••• •••• ••••</div>
+
+   <div class="card-bottom">
+    <div>
+     CARDHOLDER<br>
+     BEEPERPAY CUSTOMER
+    </div>
+    <div>
+     EXPIRY<br>
+     NOT ISSUED
+    </div>
+   </div>
+
+   <div class="demo-watermark">CARD PREVIEW</div>
+  </div>
+
+  <div class="feature-title">Physical Card Benefits</div>
+
+  <div class="feature">
+   <span class="feature-icon">✓</span>
+   <span>Pay at supported shops and POS terminals.</span>
+  </div>
+
+  <div class="feature">
+   <span class="feature-icon">✓</span>
+   <span>Withdraw cash at supported ATMs.</span>
+  </div>
+
+  <div class="feature">
+   <span class="feature-icon">✓</span>
+   <span>Make eligible in-store purchases.</span>
+  </div>
+
+  <div class="feature">
+   <span class="feature-icon">✓</span>
+   <span>Request card delivery to an eligible address when available.</span>
+  </div>
+
+  <div class="feature-title">How to Get Your Physical Card</div>
+
+  <div class="feature">
+   <span class="feature-icon">1.</span>
+   <span>Create and verify your Beeperpay account.</span>
+  </div>
+
+  <div class="feature">
+   <span class="feature-icon">2.</span>
+   <span>Open Cards and select Physical Card.</span>
+  </div>
+
+  <div class="feature">
+   <span class="feature-icon">3.</span>
+   <span>Submit your delivery details and request when issuance becomes available.</span>
+  </div>
+
+  <div class="status">COMING SOON · NOT ISSUED</div>
+
+  <button class="request-btn" onclick="cardMessage('Physical Card')">
+   REQUEST PHYSICAL CARD
   </button>
 
-  <div id="details" style="display:none;margin-top:15px">
-   <div class="row">
-    <span class="muted">Demo card number</span>
-    <span class="value">0000 0000 0000 4821</span>
-   </div>
-   <div class="row">
-    <span class="muted">Expiry</span>
-    <span class="value">MM/YY</span>
-   </div>
-   <div class="row">
-    <span class="muted">Security code</span>
-    <span class="value">Not issued</span>
-   </div>
-  </div>
- </div>
-
- <div class="section">
-  <h3>Payment features</h3>
-  <div class="row">
-   <span class="muted">Online shopping</span>
-   <span class="value">Coming soon</span>
-  </div>
-  <div class="row">
-   <span class="muted">International payments</span>
-   <span class="value">Coming soon</span>
-  </div>
-  <div class="row">
-   <span class="muted">Subscriptions</span>
-   <span class="value">Coming soon</span>
-  </div>
-  <div class="row">
-   <span class="muted">ATM withdrawals</span>
-   <span class="value">Coming soon</span>
-  </div>
- </div>
-
- <div class="section">
-  <h3>Recent card activity</h3>
-  <div class="transaction">
-   <span class="muted">No card transactions yet</span>
-   <span>₦0.00</span>
-  </div>
- </div>
+ </section>
 
  <div class="notice">
-  This is a demonstration card interface. It is not an issued
-  Mastercard and cannot make real purchases or receive funds.
-  Real card services require an approved card-issuing partner.
+  <strong>Important information</strong><br>
+  These are card previews for demonstration purposes only. Beeperpay has not yet issued active payment cards. Real card issuance, online payments, ATM withdrawals and POS transactions will require an approved card-issuing partner and programme activation. Do not enter payment details or expect these previews to work as real cards.
  </div>
 
- <div class="footer">BEEPERPAY TECHNOLOGIES LLP</div>
-</div>
+</main>
+
+<footer>
+ BEEPERPAY<br>
+ Your money. Your future. Our priority.<br>
+ © 2026 Beeperpay. All rights reserved.
+</footer>
 
 <script>
-let frozen=false;
-let detailsVisible=false;
-
-function toggleFreeze(){
- frozen=!frozen;
- document.getElementById("status").textContent=
-  frozen?"Frozen":"Demo active";
- document.getElementById("status").className=
-  frozen?"status frozen":"status";
- document.getElementById("freezeButton").textContent=
-  frozen?"Unfreeze demo card":"Freeze demo card";
-}
-
-function showDetails(){
- detailsVisible=!detailsVisible;
- document.getElementById("details").style.display=
-  detailsVisible?"block":"none";
+function cardMessage(type){
+ alert(
+  type + " is not yet available.\n\n" +
+  "Beeperpay will announce card applications when its authorised card programme is ready."
+ );
 }
 </script>
+
 </body>
 </html>
