@@ -53,28 +53,44 @@ jobs:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
 
-      - name: Test private approval endpoint
+      - name: Test one-time approval consumption
         env:
           BEEPERPAY_INTERNAL_CONSUME_SECRET: ${{ secrets.BEEPERPAY_INTERNAL_CONSUME_SECRET }}
         run: |
           set -eu
 
+          URL="https://wrjvcvxswdojpxzcwyqw.supabase.co/functions/v1/consume-transfer-approval"
+          APPROVAL_ID="f129d156-5065-4306-85fe-269353d6c5b3"
           RESPONSE_FILE="$(mktemp)"
 
-          HTTP_CODE=$(curl -sS \
+          FIRST_CODE=$(curl -sS \
             -o "$RESPONSE_FILE" \
             -w "%{http_code}" \
-            -X POST \
-            "https://wrjvcvxswdojpxzcwyqw.supabase.co/functions/v1/consume-transfer-approval" \
+            -X POST "$URL" \
             -H "Authorization: Bearer ${BEEPERPAY_INTERNAL_CONSUME_SECRET}" \
             -H "Content-Type: application/json" \
-            --data '{"approval_id":"f86e01a1-b2bf-495a-a0ee-ba133dbb2f00"}')
+            --data "{\"approval_id\":\"$APPROVAL_ID\"}")
 
           cat "$RESPONSE_FILE"
 
-          if [ "$HTTP_CODE" != "409" ] || ! grep -q "APPROVAL_ALREADY_CONSUMED" "$RESPONSE_FILE"; then
-            echo "Private endpoint test failed."
+          if [ "$FIRST_CODE" != "200" ]; then
+            echo "First consumption failed."
             exit 1
           fi
 
-          echo "Private endpoint authentication test passed."
+          SECOND_CODE=$(curl -sS \
+            -o "$RESPONSE_FILE" \
+            -w "%{http_code}" \
+            -X POST "$URL" \
+            -H "Authorization: Bearer ${BEEPERPAY_INTERNAL_CONSUME_SECRET}" \
+            -H "Content-Type: application/json" \
+            --data "{\"approval_id\":\"$APPROVAL_ID\"}")
+
+          cat "$RESPONSE_FILE"
+
+          if [ "$SECOND_CODE" != "409" ] || ! grep -q "APPROVAL_ALREADY_CONSUMED" "$RESPONSE_FILE"; then
+            echo "Duplicate protection test failed."
+            exit 1
+          fi
+
+          echo "One-time approval test passed."
