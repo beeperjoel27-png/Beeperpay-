@@ -1,21 +1,607 @@
+
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101d3a"><title>Beeperpay Demo</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101d3a">
+<title>Beeperpay</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--navy:#101d3a;--navy2:#192b50;--gold:#d9ad48;--bg:#f4f6fa;--ink:#17233b;--muted:#718096;--white:#fff}*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}button,input{font:inherit}button{cursor:pointer}.app{max-width:520px;min-height:100vh;margin:auto;background:var(--bg);padding-bottom:82px}.top{background:var(--navy);color:white;padding:22px 20px 26px;border-radius:0 0 24px 24px}.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:1.4px}.logo{width:35px;height:35px;border:2px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:21px}.tag{font-size:10px;color:#d5dbea;letter-spacing:.3px;margin-top:3px}.topline{display:flex;justify-content:space-between;align-items:center}.welcome{margin-top:25px;color:#dbe3f1;font-size:13px}.balance{font-size:30px;font-weight:750;margin:8px 0}.small{font-size:12px;color:#d0d8e8}.content{padding:18px}.panel{background:white;border-radius:18px;padding:17px;margin-bottom:14px;box-shadow:0 3px 16px #1020440b}.sectionhead{display:flex;justify-content:space-between;align-items:center;font-weight:750;margin-bottom:14px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.tile{border:1px solid #e9edf4;background:#fff;border-radius:14px;padding:15px 6px;text-align:center;color:var(--ink);font-size:12px}.tile span{display:block;font-size:23px;margin-bottom:7px}.muted{color:var(--muted);font-size:12px}.row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-top:1px solid #edf0f5}.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:flex;justify-content:space-around;background:white;border-top:1px solid #e6eaf1;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:5}.nav button{border:0;background:none;color:#66738a;font-size:11px}.nav button b{display:block;font-size:20px;margin-bottom:3px}.nav button.active{color:var(--navy);font-weight:800}.primary{background:var(--navy);color:white;border:0;border-radius:12px;padding:13px 16px;width:100%;font-weight:700}.secondary{background:#f4f6fa;color:var(--navy);border:1px solid #e3e8f0;border-radius:12px;padding:12px;width:100%;font-weight:650}.field{display:block;width:100%;padding:13px;border:1px solid #dce2ec;border-radius:11px;margin:7px 0 14px;background:#fff}.label{font-size:12px;font-weight:700;color:#526078}.screen{display:none}.screen.active{display:block}.notice{background:#fff8e8;color:#805d15;border:1px solid #f2dfb3;border-radius:12px;padding:11px;font-size:12px;margin-top:12px}.login{padding:30px 22px}.login h1{color:var(--navy)}.pill{font-size:10px;color:#8a651a;background:#fff4d8;border-radius:20px;padding:5px 8px}.back{border:0;background:none;color:var(--navy);font-weight:700;padding:5px 0 15px}.amount{font-weight:750}.empty{text-align:center;padding:24px;color:var(--muted)}
-</style></head><body><main class="app">
-<section id="login" class="screen active"><div class="top"><div class="brand"><div class="logo">B</div><div>BEEPERPAY<div class="tag">YOUR MONEY. YOUR FUTURE. OUR PRIORITY.</div></div></div><div style="padding:42px 0 12px"><span class="pill">DEMO ENVIRONMENT</span><h1 style="color:white;margin-bottom:5px">Welcome back</h1><div class="small">Sign in to explore your Beeperpay demo.</div></div></div><div class="login"><label class="label">Email address</label><input class="field" id="email" type="email" placeholder="demo@beeperpay.test" value="demo@beeperpay.test"><label class="label">Password</label><input class="field" id="password" type="password" placeholder="Any demo password"><button class="primary" onclick="enterDemo()">Enter demo</button><button class="secondary" style="margin-top:10px" onclick="enterDemo()">Create demo profile</button><div class="notice">Demo only. Do not enter real passwords, BVN, NIN, card details or banking information. No real money moves.</div></div></section>
-<section id="home" class="screen"><div class="top"><div class="topline"><div class="brand"><div class="logo">B</div><div>BEEPERPAY<div class="tag">MICROFINANCE BANK · DEMO</div></div></div><button style="background:none;border:0;color:white;font-size:22px" onclick="show('activity')">♧</button></div><div class="welcome">Good day, Demo Customer</div><div class="small">Available demo balance</div><div class="balance" id="balance">₦25,000.00</div><div class="small">Demo account · •••• 0000</div></div><div class="content"><div class="panel"><div class="sectionhead">Quick services <span class="muted">Explore</span></div><div class="grid"><button class="tile" onclick="show('transfer')"><span>↗</span>Transfer</button><button class="tile" onclick="show('bills')"><span>▣</span>Pay bills</button><button class="tile" onclick="show('airtime')"><span>▤</span>Airtime & data</button><button class="tile" onclick="show('savings')"><span>◉</span>Savings</button><button class="tile" onclick="show('loans')"><span>♧</span>Loans</button><button class="tile" onclick="show('activity')"><span>↻</span>Activity</button></div></div><div class="panel"><div class="sectionhead">Recent activity <span class="muted">Demo</span></div><div class="empty">No demo transactions yet.</div></div><div class="notice">This is a simulated account. No real account number has been issued.</div></div></section>
-<section id="transfer" class="screen"><div class="content"><button class="back" onclick="show('home')">← Back to Home</button><div class="panel"><h2>Transfer</h2><div class="muted">Preview a simulated transfer. No money will be sent.</div><label class="label">Recipient account number</label><input class="field" placeholder="10-digit demo number" maxlength="10"><label class="label">Amount (₦)</label><input class="field" id="transferAmount" type="number" min="1" placeholder=" e.g. 1000"><label class="label">Description</label><input class="field" placeholder="What is this for?"><button class="primary" onclick="simulate('Transfer preview created. No money was sent.')">Preview transfer</button></div></div></section>
-<section id="bills" class="screen"><div class="content"><button class="back" onclick="show('home')">← Back to Home</button><div class="panel"><h2>Pay bills</h2><p class="muted">Choose a demo bill category.</p><div class="grid"><button class="tile" onclick="simulate('Electricity bill demo selected.')"><span>💡</span>Electricity</button><button class="tile" onclick="simulate('TV subscription demo selected.')"><span>📺</span>TV</button><button class="tile" onclick="simulate('Internet bill demo selected.')"><span>🌐</span>Internet</button></div></div></div></section>
-<section id="airtime" class="screen"><div class="content"><button class="back" onclick="show('home')">← Back to Home</button><div class="panel"><h2>Airtime & data</h2><label class="label">Phone number</label><input class="field" type="tel" placeholder="080..." maxlength="11"><label class="label">Amount (₦)</label><input class="field" type="number" placeholder="1000"><button class="primary" onclick="simulate('Airtime/data demo request saved. No purchase was made.')">Continue</button></div></div></section>
-<section id="savings" class="screen"><div class="content"><button class="back" onclick="show('home')">← Back to Home</button><div class="panel"><h2>Savings</h2><p>Explore planned savings features and goals.</p><div class="notice">Savings are for demonstration only. No deposits or interest are processed.</div></div></div></section>
-<section id="loans" class="screen"><div class="content"><button class="back" onclick="show('home')">← Back to Home</button><div class="panel"><h2>Loans</h2><p>Explore a sample loan application journey.</p><button class="primary" onclick="simulate('Demo loan enquiry recorded locally only.')">Explore loan application</button><div class="notice">No credit decision or loan disbursement takes place in this demo.</div></div></div></section>
-<section id="activity" class="screen"><div class="content"><button class="back" onclick="show('home')">← Back to Home</button><div class="panel"><h2>Activity</h2><div class="empty">No transactions to display.</div></div></div></section>
-<section id="more" class="screen"><div class="content"><div class="panel"><h2>More</h2><div class="row" onclick="show('activity')">Statements & activity <span>›</span></div><div class="row" onclick="simulate('Account limits are demo-only.')">Account limits <span>›</span></div><div class="row" onclick="simulate('Settings are not connected in this demo.')">Settings <span>›</span></div><div class="row" onclick="logout()">Log out <span>›</span></div></div><div class="panel"><h3>Management preview</h3><p class="muted">Staff and director access is not activated in this customer demo.</p><button class="secondary" onclick="simulate('Management portal will be added as a separately secured staff area.')">Management information</button></div></div></section>
-<nav class="nav" id="nav" style="display:none"><button class="active" data-screen="home" onclick="show('home')"><b>⌂</b>Home</button><button data-screen="loans" onclick="show('loans')"><b>♧</b>Loan</button><button data-screen="savings" onclick="show('savings')"><b>◉</b>Wealth</button><button data-screen="activity" onclick="show('activity')"><b>☆</b>Reward</button><button data-screen="more" onclick="show('more')"><b>☰</b>More</button></nav>
-</main><script>
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');document.getElementById('nav').style.display=id==='login'?'none':'flex';document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.screen===id));window.scrollTo(0,0)}
-function enterDemo(){const e=document.getElementById('email').value.trim();if(!e||!e.includes('@')){alert('Please enter a demo email address.');return}show('home')}
-function logout(){show('login')}
-function simulate(message){alert(message)}
-</script></body></html>
+:root{
+ --navy:#101d3a;--navy2:#192b50;--gold:#d9ad48;
+ --bg:#f4f6fa;--ink:#17233b;--muted:#718096;--white:#fff
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
+button,input{font:inherit}
+button{cursor:pointer}
+.app{max-width:520px;min-height:100vh;margin:auto;background:var(--bg);padding-bottom:82px}
+.top{background:var(--navy);color:white;padding:22px 20px 26px;border-radius:0 0 24px 24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:1.4px}
+.logo{width:35px;height:35px;border:2px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:21px}
+.tag{font-size:10px;color:#d5dbea;letter-spacing:.3px;margin-top:3px}
+.topline{display:flex;justify-content:space-between;align-items:center}
+.welcome{margin-top:25px;color:#dbe3f1;font-size:13px}
+.balance{font-size:30px;font-weight:750;margin:8px 0}
+.small{font-size:12px;color:#d0d8e8}
+.content{padding:18px}
+.panel{background:white;border-radius:18px;padding:17px;margin-bottom:14px;box-shadow:0 3px 16px #1020440b}
+.sectionhead{display:flex;justify-content:space-between;align-items:center;font-weight:750;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.tile{border:1px solid #e9edf4;background:#fff;border-radius:14px;padding:15px 6px;text-align:center;color:var(--ink);font-size:12px}
+.tile span{display:block;font-size:23px;margin-bottom:7px}
+.muted{color:var(--muted);font-size:12px}
+.row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-top:1px solid #edf0f5}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:flex;justify-content:space-around;background:white;border-top:1px solid #e6eaf1;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:5}
+.nav button{border:0;background:none;color:#66738a;font-size:11px}
+.nav button b{display:block;font-size:20px;margin-bottom:3px}
+.nav button.active{color:var(--navy);font-weight:800}
+.primary{background:var(--navy);color:white;border:0;border-radius:12px;padding:13px 16px;width:100%;font-weight:700}
+.secondary{background:#f4f6fa;color:var(--navy);border:1px solid #e3e8f0;border-radius:12px;padding:12px;width:100%;font-weight:650}
+.field{display:block;width:100%;padding:13px;border:1px solid #dce2ec;border-radius:11px;margin:7px 0 14px;background:#fff}
+.label{font-size:12px;font-weight:700;color:#526078}
+.screen{display:none}
+.screen.active{display:block}
+.notice{background:#fff8e8;color:#805d15;border:1px solid #f2dfb3;border-radius:12px;padding:11px;font-size:12px;margin-top:12px}
+.login{padding:24px 22px}
+.login h1{color:var(--navy)}
+.pill{font-size:10px;color:#8a651a;background:#fff4d8;border-radius:20px;padding:5px 8px}
+.back{border:0;background:none;color:var(--navy);font-weight:700;padding:5px 0 15px}
+.empty{text-align:center;padding:24px;color:var(--muted);font-size:13px}
+.status{display:none;border-radius:11px;padding:12px;margin:12px 0;font-size:13px;line-height:1.5}
+.status.show{display:block}
+.status.error{background:#fff0f0;color:#a12c2c;border:1px solid #f2caca}
+.status.info{background:#eef4ff;color:#294d82;border:1px solid #d3e1fa}
+.status.success{background:#effaf2;color:#24633a;border:1px solid #cdebd5}
+.activity-item{padding:13px 0;border-top:1px solid #edf0f5}
+.activity-top{display:flex;justify-content:space-between;gap:10px;font-weight:700;font-size:13px}
+.activity-bottom{font-size:11px;color:var(--muted);margin-top:5px;overflow-wrap:anywhere}
+.balance-actions{display:flex;gap:10px;margin-top:15px}
+.balance-actions button{flex:1}
+button:disabled{opacity:.6;cursor:not-allowed}
+</style>
+</head>
+
+<body>
+<main class="app">
+
+<!-- LOGIN AND REGISTRATION -->
+<section id="login" class="screen active">
+ <div class="top">
+  <div class="brand">
+   <div class="logo">B</div>
+   <div>BEEPERPAY<div class="tag">YOUR MONEY. YOUR FUTURE. OUR PRIORITY.</div></div>
+  </div>
+  <div style="padding:42px 0 12px">
+   <span class="pill">CUSTOMER ACCOUNT</span>
+   <h1 style="color:white;margin-bottom:5px">Welcome back</h1>
+   <div class="small">Sign in to your Beeperpay account.</div>
+  </div>
+ </div>
+
+ <div class="login">
+  <div id="authStatus" class="status"></div>
+
+  <div id="loginForm">
+   <label class="label">Email address</label>
+   <input class="field" id="email" type="email" autocomplete="email" placeholder="Enter your email">
+
+   <label class="label">Password</label>
+   <input class="field" id="password" type="password" autocomplete="current-password" placeholder="Enter your password">
+
+   <button class="primary" id="loginButton" onclick="signIn()">Sign in</button>
+   <button class="secondary" style="margin-top:10px" onclick="showRegister()">Create customer account</button>
+  </div>
+
+  <div id="registerForm" style="display:none">
+   <h2>Create your account</h2>
+
+   <label class="label">Full name</label>
+   <input class="field" id="fullName" autocomplete="name" placeholder="Your full name">
+
+   <label class="label">Phone number</label>
+   <input class="field" id="phoneNumber" type="tel" autocomplete="tel" placeholder="Your phone number">
+
+   <label class="label">Email address</label>
+   <input class="field" id="registerEmail" type="email" autocomplete="email" placeholder="Your email">
+
+   <label class="label">Create password</label>
+   <input class="field" id="registerPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters">
+
+   <button class="primary" id="registerButton" onclick="registerCustomer()">Create account</button>
+   <button class="secondary" style="margin-top:10px" onclick="showLogin()">Back to sign in</button>
+  </div>
+
+  <div class="notice">
+   Use your registered Beeperpay customer email and password.
+   Never share your password, transaction PIN, BVN or NIN.
+  </div>
+ </div>
+</section>
+
+<!-- HOME -->
+<section id="home" class="screen">
+ <div class="top">
+  <div class="topline">
+   <div class="brand">
+    <div class="logo">B</div>
+    <div>BEEPERPAY<div class="tag">CUSTOMER WALLET</div></div>
+   </div>
+   <button style="background:none;border:0;color:white;font-size:22px" onclick="show('activity')">♧</button>
+  </div>
+
+  <div class="welcome">Good day, <span id="customerName">Customer</span></div>
+  <div class="small">Available wallet balance</div>
+  <div class="balance" id="balance">Loading...</div>
+  <div class="small" id="walletStatus">Checking wallet...</div>
+
+  <div class="balance-actions">
+   <button class="secondary" onclick="refreshWallet()">↻ Refresh balance</button>
+   <button class="secondary" onclick="show('activity')">Activity</button>
+  </div>
+ </div>
+
+ <div class="content">
+  <div class="panel">
+   <div class="sectionhead">Quick services <span class="muted">Explore</span></div>
+   <div class="grid">
+    <button class="tile" onclick="show('transfer')"><span>↗</span>Transfer</button>
+    <button class="tile" onclick="show('bills')"><span>▣</span>Pay bills</button>
+    <button class="tile" onclick="show('airtime')"><span>▤</span>Airtime & data</button>
+    <button class="tile" onclick="show('savings')"><span>◉</span>Savings</button>
+    <button class="tile" onclick="show('loans')"><span>♧</span>Loans</button>
+    <button class="tile" onclick="show('activity')"><span>↻</span>Activity</button>
+   </div>
+  </div>
+
+  <div class="panel">
+   <div class="sectionhead">Recent activity <span class="muted">Wallet</span></div>
+   <div id="recentActivity" class="empty">Loading activity...</div>
+  </div>
+
+  <div class="notice">
+   Wallet balances are read from your Beeperpay database.
+   Transfers and bill payments are not enabled for real money.
+  </div>
+ </div>
+</section>
+
+<!-- TRANSFER -->
+<section id="transfer" class="screen">
+ <div class="content">
+  <button class="back" onclick="show('home')">← Back to Home</button>
+  <div class="panel">
+   <h2>Transfer</h2>
+   <div class="muted">Transfer preview only. No money will be sent.</div>
+   <label class="label">Recipient account number</label>
+   <input class="field" placeholder="10-digit account number" maxlength="10">
+   <label class="label">Amount (₦)</label>
+   <input class="field" id="transferAmount" type="number" min="1" placeholder="e.g. 1000">
+   <label class="label">Description</label>
+   <input class="field" placeholder="What is this for?">
+   <button class="primary" onclick="simulate('Transfer preview only. No money was sent.')">Preview transfer</button>
+   <div class="notice">Real payouts are disabled.</div>
+  </div>
+ </div>
+</section>
+
+<!-- BILLS -->
+<section id="bills" class="screen">
+ <div class="content">
+  <button class="back" onclick="show('home')">← Back to Home</button>
+  <div class="panel">
+   <h2>Pay bills</h2>
+   <p class="muted">Choose a demo bill category.</p>
+   <div class="grid">
+    <button class="tile" onclick="simulate('Electricity bill demo selected.')"><span>💡</span>Electricity</button>
+    <button class="tile" onclick="simulate('TV subscription demo selected.')"><span>📺</span>TV</button>
+    <button class="tile" onclick="simulate('Internet bill demo selected.')"><span>🌐</span>Internet</button>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- AIRTIME -->
+<section id="airtime" class="screen">
+ <div class="content">
+  <button class="back" onclick="show('home')">← Back to Home</button>
+  <div class="panel">
+   <h2>Airtime & data</h2>
+   <label class="label">Phone number</label>
+   <input class="field" type="tel" placeholder="080..." maxlength="11">
+   <label class="label">Amount (₦)</label>
+   <input class="field" type="number" placeholder="1000">
+   <button class="primary" onclick="simulate('Demo only. No airtime or data was purchased.')">Continue</button>
+  </div>
+ </div>
+</section>
+
+<!-- SAVINGS -->
+<section id="savings" class="screen">
+ <div class="content">
+  <button class="back" onclick="show('home')">← Back to Home</button>
+  <div class="panel">
+   <h2>Savings</h2>
+   <p>Explore planned savings features and goals.</p>
+   <div class="notice">Savings are not currently accepting deposits or paying interest.</div>
+  </div>
+ </div>
+</section>
+
+<!-- LOANS -->
+<section id="loans" class="screen">
+ <div class="content">
+  <button class="back" onclick="show('home')">← Back to Home</button>
+  <div class="panel">
+   <h2>Loans</h2>
+   <p>Explore a sample loan application journey.</p>
+   <button class="primary" onclick="simulate('Demo loan enquiry only. No loan application was submitted.')">Explore loan application</button>
+   <div class="notice">No credit decision or loan disbursement takes place here.</div>
+  </div>
+ </div>
+</section>
+
+<!-- ACTIVITY -->
+<section id="activity" class="screen">
+ <div class="content">
+  <button class="back" onclick="show('home')">← Back to Home</button>
+  <div class="panel">
+   <div class="sectionhead">Wallet activity <button class="secondary" style="width:auto;padding:7px 12px" onclick="loadLedger()">Refresh</button></div>
+   <div id="fullActivity" class="empty">Loading activity...</div>
+  </div>
+ </div>
+</section>
+
+<!-- MORE -->
+<section id="more" class="screen">
+ <div class="content">
+  <div class="panel">
+   <h2>More</h2>
+   <div class="row" onclick="show('activity')">Statements & activity <span>›</span></div>
+   <div class="row" onclick="simulate('Account limits are not yet activated.')">Account limits <span>›</span></div>
+   <div class="row" onclick="simulate('Settings are not yet connected.')">Settings <span>›</span></div>
+   <div class="row" onclick="logout()">Log out <span>›</span></div>
+  </div>
+  <div class="panel">
+   <h3>Management preview</h3>
+   <p class="muted">Staff and director access is managed separately.</p>
+  </div>
+ </div>
+</section>
+
+<nav class="nav" id="nav" style="display:none">
+ <button class="active" data-screen="home" onclick="show('home')"><b>⌂</b>Home</button>
+ <button data-screen="loans" onclick="show('loans')"><b>♧</b>Loan</button>
+ <button data-screen="savings" onclick="show('savings')"><b>◉</b>Wealth</button>
+ <button data-screen="activity" onclick="show('activity')"><b>☆</b>Activity</button>
+ <button data-screen="more" onclick="show('more')"><b>☰</b>More</button>
+</nav>
+
+</main>
+
+<script>
+const SUPABASE_URL = "https://wrjvcvxswdojpxzcwyqw.supabase.co";
+const SUPABASE_KEY = "sb_publishable_zTksapAhIoJp_0-9w1twlQ_j7WECGcv";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let currentUser = null;
+let currentWallet = null;
+
+function show(id){
+ document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.getElementById('nav').style.display=id==='login'?'none':'flex';
+ document.querySelectorAll('.nav button').forEach(b=>{
+  b.classList.toggle('active',b.dataset.screen===id);
+ });
+ window.scrollTo(0,0);
+}
+
+function setAuthMessage(message,type='info'){
+ const box=document.getElementById('authStatus');
+ box.textContent=message;
+ box.className='status show '+type;
+}
+
+function clearAuthMessage(){
+ const box=document.getElementById('authStatus');
+ box.textContent='';
+ box.className='status';
+}
+
+function showRegister(){
+ clearAuthMessage();
+ document.getElementById('loginForm').style.display='none';
+ document.getElementById('registerForm').style.display='block';
+}
+
+function showLogin(){
+ clearAuthMessage();
+ document.getElementById('registerForm').style.display='none';
+ document.getElementById('loginForm').style.display='block';
+}
+
+async function signIn(){
+ const email=document.getElementById('email').value.trim();
+ const password=document.getElementById('password').value;
+ const button=document.getElementById('loginButton');
+
+ if(!email||!password){
+  setAuthMessage('Enter your email address and password.','error');
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent='Signing in...';
+ clearAuthMessage();
+
+ try{
+  const {data,error}=await db.auth.signInWithPassword({email,password});
+  if(error) throw error;
+
+  if(!data.user) throw new Error('Login could not be completed.');
+
+  await loadDashboard(data.user);
+ }catch(error){
+  setAuthMessage(error.message||'Unable to sign in.','error');
+ }finally{
+  button.disabled=false;
+  button.textContent='Sign in';
+ }
+}
+
+async function registerCustomer(){
+ const fullName=document.getElementById('fullName').value.trim();
+ const phoneNumber=document.getElementById('phoneNumber').value.trim();
+ const email=document.getElementById('registerEmail').value.trim();
+ const password=document.getElementById('registerPassword').value;
+ const button=document.getElementById('registerButton');
+
+ if(!fullName||!phoneNumber||!email||!password){
+  setAuthMessage('Complete all registration fields.','error');
+  return;
+ }
+
+ if(password.length<8){
+  setAuthMessage('Your password must contain at least 8 characters.','error');
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent='Creating account...';
+ clearAuthMessage();
+
+ try{
+  const {data,error}=await db.auth.signUp({
+   email,
+   password,
+   options:{
+    data:{
+     full_name:fullName,
+     phone_number:phoneNumber
+    }
+   }
+  });
+
+  if(error) throw error;
+
+  if(data.session && data.user){
+   await loadDashboard(data.user);
+  }else{
+   showLogin();
+   setAuthMessage(
+    'Registration submitted. Check your email for the confirmation link, then sign in.',
+    'success'
+   );
+  }
+ }catch(error){
+  setAuthMessage(error.message||'Registration failed.','error');
+ }finally{
+  button.disabled=false;
+  button.textContent='Create account';
+ }
+}
+
+async function loadDashboard(user){
+ currentUser=user;
+
+ const {data:profile,error:profileError}=await db
+  .from('customer_profiles')
+  .select('full_name,email,phone_number')
+  .eq('id',user.id)
+  .maybeSingle();
+
+ if(profileError) throw profileError;
+
+ const displayName=
+  profile?.full_name ||
+  user.user_metadata?.full_name ||
+  user.email ||
+  'Customer';
+
+ document.getElementById('customerName').textContent=displayName;
+
+ const {data:wallet,error:walletError}=await db
+  .from('wallet_accounts')
+  .select('id,user_id,currency,balance_kobo,account_status')
+  .eq('user_id',user.id)
+  .maybeSingle();
+
+ if(walletError) throw walletError;
+
+ if(!wallet){
+  document.getElementById('balance').textContent='Unavailable';
+  document.getElementById('walletStatus').textContent='Wallet not found. Please contact support.';
+  show('home');
+  return;
+ }
+
+ currentWallet=wallet;
+ displayWallet(wallet);
+ show('home');
+
+ await loadLedger();
+}
+
+function displayWallet(wallet){
+ const amount=Number(wallet.balance_kobo)/100;
+
+ document.getElementById('balance').textContent=
+  new Intl.NumberFormat('en-NG',{
+   style:'currency',
+   currency:wallet.currency||'NGN'
+  }).format(amount);
+
+ document.getElementById('walletStatus').textContent=
+  'Wallet status: '+wallet.account_status;
+}
+
+async function refreshWallet(){
+ if(!currentUser) return;
+
+ document.getElementById('walletStatus').textContent='Refreshing wallet...';
+
+ try{
+  const {data:wallet,error}=await db
+   .from('wallet_accounts')
+   .select('id,user_id,currency,balance_kobo,account_status')
+   .eq('user_id',currentUser.id)
+   .maybeSingle();
+
+  if(error) throw error;
+  if(!wallet) throw new Error('Wallet not found.');
+
+  currentWallet=wallet;
+  displayWallet(wallet);
+ }catch(error){
+  document.getElementById('walletStatus').textContent=
+   'Could not refresh wallet: '+error.message;
+ }
+}
+
+function formatNaira(kobo){
+ return new Intl.NumberFormat('en-NG',{
+  style:'currency',
+  currency:'NGN'
+ }).format(Number(kobo)/100);
+}
+
+function renderLedger(entries,targetId){
+ const target=document.getElementById(targetId);
+ target.replaceChildren();
+
+ if(!entries||entries.length===0){
+  target.className='empty';
+  target.textContent='No wallet entries yet.';
+  return;
+ }
+
+ target.className='';
+
+ entries.forEach(entry=>{
+  const item=document.createElement('div');
+  item.className='activity-item';
+
+  const top=document.createElement('div');
+  top.className='activity-top';
+
+  const type=document.createElement('span');
+  type.textContent=entry.entry_type==='CREDIT'?'Wallet credit':'Wallet debit';
+
+  const amount=document.createElement('span');
+  amount.textContent=(entry.entry_type==='CREDIT'?'+':'-')+formatNaira(entry.amount_kobo);
+
+  top.append(type,amount);
+
+  const bottom=document.createElement('div');
+  bottom.className='activity-bottom';
+
+  const date=new Date(entry.created_at).toLocaleString('en-NG');
+  bottom.textContent=
+   date+' · '+entry.entry_status+' · '+(entry.description||entry.reference);
+
+  item.append(top,bottom);
+  target.append(item);
+ });
+}
+
+async function loadLedger(){
+ if(!currentUser) return;
+
+ const recent=document.getElementById('recentActivity');
+ const full=document.getElementById('fullActivity');
+
+ recent.textContent='Loading activity...';
+ full.textContent='Loading activity...';
+
+ try{
+  const {data:entries,error}=await db
+   .from('wallet_ledger')
+   .select('entry_type,amount_kobo,reference,description,entry_status,created_at')
+   .eq('user_id',currentUser.id)
+   .order('created_at',{ascending:false})
+   .limit(30);
+
+  if(error) throw error;
+
+  renderLedger(entries.slice(0,5),'recentActivity');
+  renderLedger(entries,'fullActivity');
+ }catch(error){
+  recent.textContent='Could not load wallet activity.';
+  full.textContent='Could not load wallet activity: '+error.message;
+ }
+}
+
+async function logout(){
+ await db.auth.signOut();
+ currentUser=null;
+ currentWallet=null;
+ document.getElementById('balance').textContent='Loading...';
+ showLogin();
+ show('login');
+}
+
+function simulate(message){
+ alert(message);
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==='SIGNED_OUT'){
+  currentUser=null;
+  currentWallet=null;
+  show('login');
+ }
+});
+
+(async function initialize(){
+ const {data,error}=await db.auth.getSession();
+
+ if(error){
+  setAuthMessage('Unable to check your session. Please sign in again.','error');
+  return;
+ }
+
+ if(data.session?.user){
+  try{
+   await loadDashboard(data.session.user);
+  }catch(error){
+   show('login');
+   setAuthMessage(
+    'Your login succeeded, but the wallet could not be loaded: '+error.message,
+    'error'
+   );
+  }
+ }else{
+  show('login');
+ }
+})();
+</script>
+</body>
+</html>
