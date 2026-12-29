@@ -34,7 +34,6 @@ button:disabled{opacity:.55;cursor:not-allowed}
 .footer{text-align:center;margin:22px 0 8px;color:#929bad;font-size:11px}
 </style>
 </head>
-
 <body>
 <main class="container">
 
@@ -92,7 +91,6 @@ This page records a demo transfer request, verifies PIN authorization and checks
 <div class="footer">
 Beeperpay Technologies · Your money. Your future. Our priority.
 </div>
-
 </main>
 
 <script>
@@ -312,7 +310,7 @@ pinForm.addEventListener("submit", async function(event) {
       throw new Error("Your login session has expired. Please log in again.");
     }
 
-    // Step 1: Verify PIN and create the server-side approval.
+    // Step 1: Verify PIN and create server-side approval.
     const { data, error } = await client.functions.invoke(
       "transaction-pin",
       {
@@ -343,8 +341,7 @@ pinForm.addEventListener("submit", async function(event) {
     addDetail("Approval ID", data.approval_id);
     addDetail("PIN authorization", "Verified");
 
-    // Step 2: Ask process-transfer to validate the approval.
-    // This function is deliberately configured to keep payouts disabled.
+    // Step 2: Validate approval. Payouts remain disabled.
     authorizeButton.textContent = "Checking authorization...";
 
     const { data: processingData, error: processingError } =
@@ -383,13 +380,23 @@ pinForm.addEventListener("submit", async function(event) {
         );
       }
     } else {
-      addDetail("Transfer checks", "Server responded");
-      addDetail("Payout status", "Not enabled");
+      // Never treat an arbitrary HTTP 200 as proof of authorization.
+      if (processingData && processingData.success === true) {
+        addDetail("Transfer checks", "Authorization validated");
+        addDetail("Payout status", "Disabled · Demo only");
 
-      showMessage(
-        "PIN authorization was recorded. The processing function responded, but this demo does not send money.",
-        "success"
-      );
+        showMessage(
+          "PIN verified and transfer authorization checked. Payouts remain disabled. No money was transferred.",
+          "success"
+        );
+      } else {
+        addDetail("Payout status", "Not processed");
+
+        showMessage(
+          "The processing function returned an unexpected response. No money was transferred.",
+          "error"
+        );
+      }
     }
 
     addDetail("Transfer result", "Demo only · No money sent");
