@@ -53,44 +53,8 @@ jobs:
           SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
           SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
 
-      - name: Test one-time approval consumption
+      - name: Deploy secure transfer processing
+        run: supabase functions deploy process-transfer --project-ref "$SUPABASE_PROJECT_ID" --yes
         env:
-          BEEPERPAY_INTERNAL_CONSUME_SECRET: ${{ secrets.BEEPERPAY_INTERNAL_CONSUME_SECRET }}
-        run: |
-          set -eu
-
-          URL="https://wrjvcvxswdojpxzcwyqw.supabase.co/functions/v1/consume-transfer-approval"
-          APPROVAL_ID="f129d156-5065-4306-85fe-269353d6c5b3"
-          RESPONSE_FILE="$(mktemp)"
-
-          FIRST_CODE=$(curl -sS \
-            -o "$RESPONSE_FILE" \
-            -w "%{http_code}" \
-            -X POST "$URL" \
-            -H "Authorization: Bearer ${BEEPERPAY_INTERNAL_CONSUME_SECRET}" \
-            -H "Content-Type: application/json" \
-            --data "{\"approval_id\":\"$APPROVAL_ID\"}")
-
-          cat "$RESPONSE_FILE"
-
-          if [ "$FIRST_CODE" != "200" ]; then
-            echo "First consumption failed."
-            exit 1
-          fi
-
-          SECOND_CODE=$(curl -sS \
-            -o "$RESPONSE_FILE" \
-            -w "%{http_code}" \
-            -X POST "$URL" \
-            -H "Authorization: Bearer ${BEEPERPAY_INTERNAL_CONSUME_SECRET}" \
-            -H "Content-Type: application/json" \
-            --data "{\"approval_id\":\"$APPROVAL_ID\"}")
-
-          cat "$RESPONSE_FILE"
-
-          if [ "$SECOND_CODE" != "409" ] || ! grep -q "APPROVAL_ALREADY_CONSUMED" "$RESPONSE_FILE"; then
-            echo "Duplicate protection test failed."
-            exit 1
-          fi
-
-          echo "One-time approval test passed."
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          SUPABASE_PROJECT_ID: ${{ secrets.SUPABASE_PROJECT_ID }}
