@@ -2,560 +2,441 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Beeperpay | Transfer</title>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <style>
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      padding: 22px 16px;
-      background: #f3f5f9;
-      color: #14213d;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 480px;
-      margin: 0 auto;
-    }
-
-    .top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 22px;
-    }
-
-    .brand {
-      font-size: 23px;
-      font-weight: 800;
-      color: #101d3a;
-      letter-spacing: -0.7px;
-    }
-
-    .brand span { color: #c49a43; }
-
-    .back {
-      color: #172747;
-      text-decoration: none;
-      font-size: 14px;
-      font-weight: 600;
-    }
-
-    .card {
-      background: #fff;
-      padding: 25px 21px;
-      border-radius: 20px;
-      box-shadow: 0 8px 30px rgba(15, 30, 60, .07);
-    }
-
-    h1 {
-      margin: 0 0 7px;
-      font-size: 25px;
-      color: #12203d;
-    }
-
-    .subtitle {
-      margin: 0 0 23px;
-      color: #778198;
-      font-size: 14px;
-      line-height: 1.5;
-    }
-
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      margin: 16px 0 8px;
-      color: #263653;
-    }
-
-    input {
-      width: 100%;
-      height: 51px;
-      border: 1px solid #dce2ec;
-      border-radius: 12px;
-      padding: 0 14px;
-      font-size: 16px;
-      color: #14213d;
-      background: #fff;
-      outline: none;
-    }
-
-    input:focus {
-      border-color: #c49a43;
-      box-shadow: 0 0 0 3px rgba(196,154,67,.12);
-    }
-
-    button {
-      width: 100%;
-      min-height: 52px;
-      margin-top: 22px;
-      border: 0;
-      border-radius: 13px;
-      background: #14213d;
-      color: white;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    button:disabled {
-      opacity: .55;
-      cursor: not-allowed;
-    }
-
-    .gold-button {
-      background: #c49a43;
-      color: #17213a;
-    }
-
-    .notice {
-      margin-top: 18px;
-      padding: 13px;
-      background: #fff8e8;
-      border: 1px solid #f1dfb8;
-      color: #74551b;
-      border-radius: 12px;
-      font-size: 12px;
-      line-height: 1.55;
-    }
-
-    .message {
-      display: none;
-      margin-top: 15px;
-      padding: 13px;
-      border-radius: 11px;
-      font-size: 13px;
-      line-height: 1.5;
-      overflow-wrap: anywhere;
-    }
-
-    .error {
-      display: block;
-      background: #fff0f0;
-      color: #a52c2c;
-    }
-
-    .success {
-      display: block;
-      background: #edf8f0;
-      color: #21653a;
-    }
-
-    .details {
-      margin-top: 17px;
-      padding: 15px;
-      background: #f6f7fa;
-      border-radius: 13px;
-      font-size: 13px;
-      line-height: 1.8;
-      overflow-wrap: anywhere;
-    }
-
-    .details strong { color: #14213d; }
-
-    .hidden { display: none !important; }
-
-    .pin-input {
-      text-align: center;
-      letter-spacing: 12px;
-      font-size: 24px;
-      font-weight: 800;
-    }
-
-    .footer {
-      text-align: center;
-      margin: 22px 0 8px;
-      color: #929bad;
-      font-size: 11px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beeperpay | Transfer</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:22px 16px;background:#f3f5f9;color:#14213d;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.container{width:100%;max-width:480px;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:22px}
+.brand{font-size:23px;font-weight:800;color:#101d3a;letter-spacing:-.7px}
+.brand span{color:#c49a43}
+.back{color:#172747;text-decoration:none;font-size:14px;font-weight:600}
+.card{background:#fff;padding:25px 21px;border-radius:20px;box-shadow:0 8px 30px rgba(15,30,60,.07)}
+h1{margin:0 0 7px;font-size:25px;color:#12203d}
+.subtitle{margin:0 0 23px;color:#778198;font-size:14px;line-height:1.5}
+label{display:block;font-size:13px;font-weight:700;margin:16px 0 8px;color:#263653}
+input{width:100%;height:51px;border:1px solid #dce2ec;border-radius:12px;padding:0 14px;font-size:16px;color:#14213d;background:#fff;outline:none}
+input:focus{border-color:#c49a43;box-shadow:0 0 0 3px rgba(196,154,67,.12)}
+button{width:100%;min-height:52px;margin-top:22px;border:0;border-radius:13px;background:#14213d;color:white;font-size:15px;font-weight:700;cursor:pointer}
+button:disabled{opacity:.55;cursor:not-allowed}
+.gold-button{background:#c49a43;color:#17213a}
+.notice{margin-top:18px;padding:13px;background:#fff8e8;border:1px solid #f1dfb8;color:#74551b;border-radius:12px;font-size:12px;line-height:1.55}
+.message{display:none;margin-top:15px;padding:13px;border-radius:11px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.error{display:block;background:#fff0f0;color:#a52c2c}
+.success{display:block;background:#edf8f0;color:#21653a}
+.details{margin-top:17px;padding:15px;background:#f6f7fa;border-radius:13px;font-size:13px;line-height:1.8;overflow-wrap:anywhere}
+.details strong{color:#14213d}
+.hidden{display:none!important}
+.pin-input{text-align:center;letter-spacing:12px;font-size:24px;font-weight:800}
+.footer{text-align:center;margin:22px 0 8px;color:#929bad;font-size:11px}
+</style>
 </head>
 
 <body>
-  <main class="container">
-    <header class="top">
-      <div class="brand">BEEPER<span>PAY</span></div>
-      <a class="back" href="index.html">← Dashboard</a>
-    </header>
+<main class="container">
 
-    <section class="card">
-      <div id="transferSection">
-        <h1>Send Money</h1>
-        <p class="subtitle">
-          Create a Beeperpay demo transfer request.
-        </p>
+<header class="top">
+<div class="brand">BEEPER<span>PAY</span></div>
+<a class="back" href="index.html">← Dashboard</a>
+</header>
 
-        <form id="transferForm">
-          <label for="recipientName">Recipient full name</label>
-          <input
-            id="recipientName"
-            type="text"
-            maxlength="100"
-            placeholder="Enter recipient name"
-            autocomplete="name"
-            required
-          >
+<section class="card">
 
-          <label for="accountNumber">Beeperpay account number</label>
-          <input
-            id="accountNumber"
-            type="text"
-            maxlength="20"
-            placeholder="Enter account number"
-            inputmode="numeric"
-            required
-          >
+<div id="transferSection">
+<h1>Send Money</h1>
+<p class="subtitle">Create a Beeperpay demo transfer request.</p>
 
-          <label for="amount">Amount (₦)</label>
-          <input
-            id="amount"
-            type="number"
-            min="100"
-            step="1"
-            placeholder="Enter amount"
-            required
-          >
+<form id="transferForm">
+<label for="recipientName">Recipient full name</label>
+<input id="recipientName" type="text" maxlength="100" placeholder="Enter recipient name" autocomplete="name" required>
 
-          <label for="description">Description</label>
-          <input
-            id="description"
-            type="text"
-            maxlength="150"
-            placeholder="What is this payment for?"
-          >
+<label for="accountNumber">Beeperpay account number</label>
+<input id="accountNumber" type="text" maxlength="20" placeholder="Enter account number" inputmode="numeric" required>
 
-          <button id="createButton" type="submit">
-            Continue to PIN
-          </button>
-        </form>
-      </div>
+<label for="amount">Amount (₦)</label>
+<input id="amount" type="number" min="100" step="1" placeholder="Enter amount" required>
 
-      <section id="pinSection" class="hidden">
-        <h1>Confirm Transfer</h1>
-        <p class="subtitle">
-          Enter your four-digit transaction PIN to authorize this demo request.
-        </p>
+<label for="description">Description</label>
+<input id="description" type="text" maxlength="150" placeholder="What is this payment for?">
 
-        <div class="details" id="transferDetails"></div>
+<button id="createButton" type="submit">Continue to PIN</button>
+</form>
+</div>
 
-        <form id="pinForm">
-          <label for="transactionPin">Transaction PIN</label>
-          <input
-            id="transactionPin"
-            class="pin-input"
-            type="password"
-            inputmode="numeric"
-            pattern="[0-9]{4}"
-            maxlength="4"
-            minlength="4"
-            autocomplete="off"
-            placeholder="••••"
-            required
-          >
+<section id="pinSection" class="hidden">
+<h1>Confirm Transfer</h1>
+<p class="subtitle">Enter your four-digit transaction PIN to authorize this demo request.</p>
 
-          <button id="authorizeButton" class="gold-button" type="submit">
-            Verify PIN
-          </button>
-        </form>
-      </section>
+<div class="details" id="transferDetails"></div>
 
-      <div id="message" class="message" role="status" aria-live="polite"></div>
+<form id="pinForm">
+<label for="transactionPin">Transaction PIN</label>
+<input id="transactionPin" class="pin-input" type="password" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" minlength="4" autocomplete="off" placeholder="••••" required>
 
-      <div class="notice">
-        <strong>Demo mode:</strong> This page records a demo transfer request
-        and PIN authorization only. No money is transferred, no recipient is
-        credited, and no real bank payment is made.
-      </div>
-    </section>
+<button id="authorizeButton" class="gold-button" type="submit">Verify PIN</button>
+</form>
+</section>
 
-    <div class="footer">
-      Beeperpay Technologies · Your money. Your future. Our priority.
-    </div>
-  </main>
+<div id="message" class="message" role="status" aria-live="polite"></div>
 
-  <script>
-    const SUPABASE_URL =
-      "https://wrjvcvxswdojpxzcwyqw.supabase.co";
+<div class="notice">
+<strong>Demo mode:</strong>
+This page records a demo transfer request, verifies PIN authorization and checks transfer approval. No money is transferred, no recipient is credited and no real bank payment is made.
+</div>
 
-    const SUPABASE_ANON_KEY =
-      "sb_publishable_zTksapAhIoJp_0-9w1twlQ_j7WECGcv";
+</section>
 
-    const client = window.supabase.createClient(
-      SUPABASE_URL,
-      SUPABASE_ANON_KEY
+<div class="footer">
+Beeperpay Technologies · Your money. Your future. Our priority.
+</div>
+
+</main>
+
+<script>
+const SUPABASE_URL = "https://wrjvcvxswdojpxzcwyqw.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_zTksapAhIoJp_0-9w1twlQ_j7WECGcv";
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_ANON_KEY
+);
+
+const transferForm = document.getElementById("transferForm");
+const pinForm = document.getElementById("pinForm");
+const createButton = document.getElementById("createButton");
+const authorizeButton = document.getElementById("authorizeButton");
+const transferSection = document.getElementById("transferSection");
+const pinSection = document.getElementById("pinSection");
+const message = document.getElementById("message");
+const transferDetails = document.getElementById("transferDetails");
+
+let currentUser = null;
+let pendingTransfer = null;
+let creatingTransfer = false;
+let authorizingTransfer = false;
+
+function showMessage(text, type) {
+  message.textContent = text;
+  message.className = "message " + type;
+}
+
+function hideMessage() {
+  message.textContent = "";
+  message.className = "message";
+}
+
+function formatNaira(value) {
+  return new Intl.NumberFormat("en-NG", {
+    style: "currency",
+    currency: "NGN",
+    maximumFractionDigits: 2
+  }).format(Number(value));
+}
+
+function makeReference() {
+  return "BEEPERPAY-" + Date.now().toString() + "-" +
+    Math.random().toString(36).slice(2, 8).toUpperCase();
+}
+
+async function loadUser() {
+  const { data, error } = await client.auth.getUser();
+
+  if (error || !data.user) {
+    window.location.href = "login.html";
+    return;
+  }
+
+  currentUser = data.user;
+}
+
+function displayTransferDetails(transfer) {
+  transferDetails.replaceChildren();
+
+  const rows = [
+    ["Recipient", transfer.recipient_name],
+    ["Account number", transfer.recipient_account_number],
+    ["Amount", formatNaira(transfer.amount)],
+    ["Reference", transfer.reference],
+    ["Status", transfer.status]
+  ];
+
+  rows.forEach(([label, value]) => {
+    const line = document.createElement("div");
+    const strong = document.createElement("strong");
+
+    strong.textContent = label + ": ";
+    line.appendChild(strong);
+    line.appendChild(document.createTextNode(String(value)));
+
+    transferDetails.appendChild(line);
+  });
+}
+
+function addDetail(label, value) {
+  const line = document.createElement("div");
+  const strong = document.createElement("strong");
+
+  strong.textContent = label + ": ";
+  line.appendChild(strong);
+  line.appendChild(document.createTextNode(String(value)));
+
+  transferDetails.appendChild(line);
+}
+
+async function readFunctionError(error) {
+  let result = {
+    message: error?.message || "The server request failed.",
+    code: null
+  };
+
+  try {
+    if (error?.context && typeof error.context.json === "function") {
+      const body = await error.context.json();
+
+      if (body?.error) result.message = body.error;
+      if (body?.code) result.code = body.code;
+    }
+  } catch (_) {}
+
+  return result;
+}
+
+transferForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+  hideMessage();
+
+  if (creatingTransfer || pendingTransfer) return;
+
+  if (!currentUser) {
+    showMessage("Your login session has expired. Please log in again.", "error");
+    return;
+  }
+
+  const recipientName = document.getElementById("recipientName").value.trim();
+  const accountNumber = document.getElementById("accountNumber").value.trim();
+  const amount = Number(document.getElementById("amount").value);
+  const description = document.getElementById("description").value.trim();
+
+  if (!recipientName || !accountNumber ||
+      !Number.isFinite(amount) || amount < 100) {
+    showMessage("Please enter valid recipient details and an amount of at least ₦100.", "error");
+    return;
+  }
+
+  creatingTransfer = true;
+  createButton.disabled = true;
+  createButton.textContent = "Creating request...";
+
+  try {
+    const reference = makeReference();
+
+    const { data, error } = await client
+      .from("transaction_requests")
+      .insert({
+        user_id: currentUser.id,
+        transaction_type: "Transfer",
+        amount: amount,
+        description: description || "Beeperpay demo transfer",
+        status: "Pending",
+        recipient_name: recipientName,
+        recipient_account_number: accountNumber,
+        recipient_bank: "Beeperpay",
+        reference: reference
+      })
+      .select("id, reference, amount, recipient_name, recipient_account_number, status")
+      .single();
+
+    if (error) throw error;
+
+    pendingTransfer = data;
+    displayTransferDetails(pendingTransfer);
+
+    transferSection.classList.add("hidden");
+    pinSection.classList.remove("hidden");
+
+    showMessage(
+      "Your demo request has been saved. Enter your transaction PIN to authorize it.",
+      "success"
     );
 
-    const transferForm = document.getElementById("transferForm");
-    const pinForm = document.getElementById("pinForm");
-    const createButton = document.getElementById("createButton");
-    const authorizeButton = document.getElementById("authorizeButton");
-    const transferSection = document.getElementById("transferSection");
-    const pinSection = document.getElementById("pinSection");
-    const message = document.getElementById("message");
-    const transferDetails = document.getElementById("transferDetails");
+    document.getElementById("transactionPin").focus();
 
-    let currentUser = null;
-    let pendingTransfer = null;
-    let creatingTransfer = false;
-    let authorizingTransfer = false;
+  } catch (error) {
+    console.error("Transfer request error:", error);
+    showMessage(
+      error.message || "Could not create your transfer request. Please try again.",
+      "error"
+    );
+  } finally {
+    creatingTransfer = false;
+    createButton.disabled = false;
+    createButton.textContent = "Continue to PIN";
+  }
+});
 
-    function showMessage(text, type) {
-      message.textContent = text;
-      message.className = "message " + type;
+pinForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+  hideMessage();
+
+  if (authorizingTransfer) return;
+
+  if (!pendingTransfer) {
+    showMessage("No pending transfer request was found.", "error");
+    return;
+  }
+
+  const pinInput = document.getElementById("transactionPin");
+  const pin = pinInput.value.trim();
+
+  if (!/^\d{4}$/.test(pin)) {
+    showMessage("Enter your four-digit transaction PIN.", "error");
+    return;
+  }
+
+  authorizingTransfer = true;
+  authorizeButton.disabled = true;
+  authorizeButton.textContent = "Verifying PIN...";
+
+  let authorizationRecorded = false;
+
+  try {
+    const { data: sessionData, error: sessionError } =
+      await client.auth.getSession();
+
+    if (sessionError) throw sessionError;
+
+    if (!sessionData.session) {
+      throw new Error("Your login session has expired. Please log in again.");
     }
 
-    function hideMessage() {
-      message.textContent = "";
-      message.className = "message";
-    }
-
-    function formatNaira(value) {
-      return new Intl.NumberFormat("en-NG", {
-        style: "currency",
-        currency: "NGN",
-        maximumFractionDigits: 2
-      }).format(Number(value));
-    }
-
-    function makeReference() {
-      return "BEEPERPAY-" +
-        Date.now().toString() + "-" +
-        Math.random().toString(36).slice(2, 8).toUpperCase();
-    }
-
-    async function loadUser() {
-      const { data, error } = await client.auth.getUser();
-
-      if (error || !data.user) {
-        window.location.href = "login.html";
-        return;
-      }
-
-      currentUser = data.user;
-    }
-
-    function displayTransferDetails(transfer) {
-      transferDetails.replaceChildren();
-
-      const rows = [
-        ["Recipient", transfer.recipient_name],
-        ["Account number", transfer.recipient_account_number],
-        ["Amount", formatNaira(transfer.amount)],
-        ["Reference", transfer.reference],
-        ["Status", transfer.status]
-      ];
-
-      rows.forEach(([label, value]) => {
-        const line = document.createElement("div");
-        const strong = document.createElement("strong");
-        strong.textContent = label + ": ";
-        line.appendChild(strong);
-        line.appendChild(document.createTextNode(String(value)));
-        transferDetails.appendChild(line);
-      });
-    }
-
-    transferForm.addEventListener("submit", async function(event) {
-      event.preventDefault();
-      hideMessage();
-
-      if (creatingTransfer || pendingTransfer) return;
-
-      if (!currentUser) {
-        showMessage("Your login session has expired. Please log in again.", "error");
-        return;
-      }
-
-      const recipientName =
-        document.getElementById("recipientName").value.trim();
-
-      const accountNumber =
-        document.getElementById("accountNumber").value.trim();
-
-      const amount =
-        Number(document.getElementById("amount").value);
-
-      const description =
-        document.getElementById("description").value.trim();
-
-      if (!recipientName || !accountNumber || !Number.isFinite(amount) || amount < 100) {
-        showMessage("Please enter valid recipient details and an amount of at least ₦100.", "error");
-        return;
-      }
-
-      creatingTransfer = true;
-      createButton.disabled = true;
-      createButton.textContent = "Creating request...";
-
-      try {
-        const reference = makeReference();
-
-        const { data, error } = await client
-          .from("transaction_requests")
-          .insert({
-            user_id: currentUser.id,
-            transaction_type: "Transfer",
-            amount: amount,
-            description: description || "Beeperpay demo transfer",
-            status: "Pending",
-            recipient_name: recipientName,
-            recipient_account_number: accountNumber,
-            recipient_bank: "Beeperpay",
-            reference: reference
-          })
-          .select(
-            "id, reference, amount, recipient_name, recipient_account_number, status"
-          )
-          .single();
-
-        if (error) throw error;
-
-        pendingTransfer = data;
-
-        displayTransferDetails(pendingTransfer);
-
-        transferSection.classList.add("hidden");
-        pinSection.classList.remove("hidden");
-
-        showMessage(
-          "Your demo request has been saved. Enter your transaction PIN to authorize it.",
-          "success"
-        );
-
-        document.getElementById("transactionPin").focus();
-
-      } catch (error) {
-        console.error("Transfer request error:", error);
-        showMessage(
-          error.message || "Could not create your transfer request. Please try again.",
-          "error"
-        );
-      } finally {
-        creatingTransfer = false;
-        createButton.disabled = false;
-        createButton.textContent = "Continue to PIN";
-      }
-    });
-
-    pinForm.addEventListener("submit", async function(event) {
-      event.preventDefault();
-      hideMessage();
-
-      if (authorizingTransfer) return;
-
-      if (!pendingTransfer) {
-        showMessage("No pending transfer request was found.", "error");
-        return;
-      }
-
-      const pinInput = document.getElementById("transactionPin");
-      const pin = pinInput.value.trim();
-
-      if (!/^\d{4}$/.test(pin)) {
-        showMessage("Enter your four-digit transaction PIN.", "error");
-        return;
-      }
-
-      authorizingTransfer = true;
-      authorizeButton.disabled = true;
-      authorizeButton.textContent = "Verifying PIN...";
-
-      try {
-        const { data: sessionData, error: sessionError } =
-          await client.auth.getSession();
-
-        if (sessionError) throw sessionError;
-
-        if (!sessionData.session) {
-          throw new Error("Your login session has expired. Please log in again.");
+    // Step 1: Verify PIN and create the server-side approval.
+    const { data, error } = await client.functions.invoke(
+      "transaction-pin",
+      {
+        body: {
+          action: "authorize-transfer",
+          transaction_id: pendingTransfer.id,
+          pin: pin
         }
+      }
+    );
 
-        const { data, error } = await client.functions.invoke(
-          "transaction-pin",
-          {
-            body: {
-              action: "authorize-transfer",
-              transaction_id: pendingTransfer.id,
-              pin: pin
-            }
+    if (error) {
+      const details = await readFunctionError(error);
+      throw new Error(details.message);
+    }
+
+    if (!data || data.authorized !== true || !data.approval_id) {
+      throw new Error(
+        data?.error || "The server did not confirm PIN authorization."
+      );
+    }
+
+    authorizationRecorded = true;
+
+    pinInput.value = "";
+    pinInput.disabled = true;
+
+    addDetail("Approval ID", data.approval_id);
+    addDetail("PIN authorization", "Verified");
+
+    // Step 2: Ask process-transfer to validate the approval.
+    // This function is deliberately configured to keep payouts disabled.
+    authorizeButton.textContent = "Checking authorization...";
+
+    const { data: processingData, error: processingError } =
+      await client.functions.invoke(
+        "process-transfer",
+        {
+          body: {
+            transaction_id: pendingTransfer.id
           }
-        );
-
-        if (error) {
-          let errorMessage = error.message || "PIN authorization failed.";
-
-          try {
-            const response = await error.context.json();
-            if (response && response.error) {
-              errorMessage = response.error;
-            }
-          } catch (_) {}
-
-          throw new Error(errorMessage);
         }
+      );
 
-        if (!data || data.authorized !== true) {
-          throw new Error(
-            data && data.error
-              ? data.error
-              : "The server did not confirm authorization."
-          );
-        }
+    if (processingError) {
+      const details = await readFunctionError(processingError);
 
-        pinInput.value = "";
-        pinInput.disabled = true;
-        authorizeButton.disabled = true;
-        authorizeButton.textContent = "Authorization recorded";
+      if (
+        processingError.context?.status === 423 ||
+        details.message === "PAYOUTS_DISABLED" ||
+        details.code === "PAYOUTS_DISABLED"
+      ) {
+        addDetail("Transfer checks", "Authorization validated");
+        addDetail("Payout status", "Disabled · Demo only");
 
         showMessage(
-          "PIN verified. Demo authorization recorded successfully. No money was transferred.",
+          "PIN verified and transfer authorization checked successfully. Payouts are disabled. No money was transferred.",
           "success"
         );
+      } else {
+        addDetail("Payout status", "Not processed");
 
-        const approvalLine = document.createElement("div");
-        const approvalLabel = document.createElement("strong");
-        approvalLabel.textContent = "Approval ID: ";
-        approvalLine.appendChild(approvalLabel);
-        approvalLine.appendChild(
-          document.createTextNode(String(data.approval_id || "Recorded"))
-        );
-        transferDetails.appendChild(approvalLine);
-
-        const statusLine = document.createElement("div");
-        const statusLabel = document.createElement("strong");
-        statusLabel.textContent = "Authorization: ";
-        statusLine.appendChild(statusLabel);
-        statusLine.appendChild(
-          document.createTextNode("Verified · Demo only")
-        );
-        transferDetails.appendChild(statusLine);
-
-      } catch (error) {
-        console.error("PIN authorization error:", error);
         showMessage(
-          error.message || "PIN authorization failed. Please try again.",
+          "PIN authorization was recorded, but the transfer-processing check returned an error: " +
+          details.message +
+          ". No money was transferred.",
           "error"
         );
-        pinInput.value = "";
-        pinInput.focus();
-
-      } finally {
-        authorizingTransfer = false;
-
-        if (!pinInput.disabled) {
-          authorizeButton.disabled = false;
-          authorizeButton.textContent = "Verify PIN";
-        }
       }
-    });
+    } else {
+      addDetail("Transfer checks", "Server responded");
+      addDetail("Payout status", "Not enabled");
 
-    loadUser();
-  </script>
+      showMessage(
+        "PIN authorization was recorded. The processing function responded, but this demo does not send money.",
+        "success"
+      );
+    }
+
+    addDetail("Transfer result", "Demo only · No money sent");
+
+    authorizeButton.disabled = true;
+    authorizeButton.textContent = "Authorization checked";
+
+  } catch (error) {
+    console.error("Transfer authorization error:", error);
+
+    if (authorizationRecorded) {
+      pinInput.value = "";
+      pinInput.disabled = true;
+
+      addDetail("PIN authorization", "Recorded");
+      addDetail("Transfer result", "Processing check incomplete");
+
+      showMessage(
+        "Your PIN authorization was recorded, but the processing check could not be completed: " +
+        (error.message || "Unknown error") +
+        ". No money was transferred.",
+        "error"
+      );
+
+      authorizeButton.disabled = true;
+      authorizeButton.textContent = "Authorization recorded";
+    } else {
+      showMessage(
+        error.message || "PIN authorization failed. Please try again.",
+        "error"
+      );
+
+      pinInput.value = "";
+      pinInput.focus();
+    }
+
+  } finally {
+    authorizingTransfer = false;
+
+    if (!pinInput.disabled && !authorizationRecorded) {
+      authorizeButton.disabled = false;
+      authorizeButton.textContent = "Verify PIN";
+    }
+  }
+});
+
+loadUser();
+</script>
 </body>
 </html>
