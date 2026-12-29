@@ -1,0 +1,2 @@
+[functions.consume-transfer-approval]
+verify_jwt = false
