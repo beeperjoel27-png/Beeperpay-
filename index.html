@@ -7,91 +7,45 @@
 <meta name="theme-color" content="#080a0e">
 <title>Beeperpay | Personal Banking</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 :root{
- --navy:#101d3a;
- --navy2:#192b50;
- --gold:#d9ad48;
- --gold2:#f2d68b;
- --bg:#f4f6fa;
- --ink:#17233b;
- --muted:#718096;
- --white:#fff;
+ --navy:#101d3a;--gold:#d9ad48;--gold2:#f2d68b;
+ --bg:#f4f6fa;--ink:#17233b;--muted:#718096;--white:#fff;
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{
- margin:0;background:var(--bg);
- font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
- color:var(--ink)
-}
+body{margin:0;background:var(--bg);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
 button,input{font:inherit}
 button{cursor:pointer}
-.app{
- max-width:520px;min-height:100vh;margin:auto;
- background:var(--bg);padding-bottom:85px
-}
-.top{
- background:var(--navy);color:white;
- padding:22px 20px 26px;border-radius:0 0 24px 24px
-}
+.app{max-width:520px;min-height:100vh;margin:auto;background:var(--bg);padding-bottom:85px}
+.top{background:var(--navy);color:white;padding:22px 20px 26px;border-radius:0 0 24px 24px}
 .brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:1.4px}
-.logo{
- width:35px;height:35px;border:2px solid var(--gold);
- border-radius:12px;display:grid;place-items:center;
- color:var(--gold);font-weight:900;font-size:21px
-}
+.logo{width:35px;height:35px;border:2px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-weight:900;font-size:21px}
 .tag{font-size:10px;color:#d5dbea;letter-spacing:.3px;margin-top:3px}
 .topline{display:flex;justify-content:space-between;align-items:center}
 .welcome{margin-top:25px;color:#dbe3f1;font-size:13px}
-.balance{font-size:30px;font-weight:750;margin:8px 0}
+.balance-line{display:flex;align-items:center;gap:12px;margin-top:8px}
+.balance{font-size:30px;font-weight:750;margin:0;overflow-wrap:anywhere}
+.balance-eye{background:transparent;border:1px solid var(--gold);color:var(--gold);border-radius:50%;width:37px;height:37px;flex-shrink:0;font-size:19px;display:grid;place-items:center}
 .small{font-size:12px;color:#d0d8e8}
 .content{padding:18px}
-.panel{
- background:white;border-radius:18px;padding:17px;
- margin-bottom:14px;box-shadow:0 3px 16px #1020440b
-}
+.panel{background:white;border-radius:18px;padding:17px;margin-bottom:14px;box-shadow:0 3px 16px #1020440b}
 .sectionhead{display:flex;justify-content:space-between;align-items:center;font-weight:750;margin-bottom:14px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.tile{
- border:1px solid #e9edf4;background:#fff;border-radius:14px;
- padding:15px 6px;text-align:center;color:var(--ink);font-size:12px
-}
+.tile{border:1px solid #e9edf4;background:#fff;border-radius:14px;padding:15px 6px;text-align:center;color:var(--ink);font-size:12px}
 .tile span{display:block;font-size:23px;margin-bottom:7px}
 .muted{color:var(--muted);font-size:12px}
-.row{
- display:flex;justify-content:space-between;align-items:center;
- padding:11px 0;border-top:1px solid #edf0f5
-}
-.nav{
- position:fixed;bottom:0;left:50%;transform:translateX(-50%);
- width:min(520px,100%);display:flex;justify-content:space-around;
- background:white;border-top:1px solid #e6eaf1;
- padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:5
-}
+.row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-top:1px solid #edf0f5}
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);display:flex;justify-content:space-around;background:white;border-top:1px solid #e6eaf1;padding:10px 4px calc(10px + env(safe-area-inset-bottom));z-index:5}
 .nav button{border:0;background:none;color:#66738a;font-size:11px}
 .nav button b{display:block;font-size:20px;margin-bottom:3px}
 .nav button.active{color:var(--navy);font-weight:800}
-.primary{
- background:var(--navy);color:white;border:0;
- border-radius:12px;padding:13px 16px;width:100%;font-weight:700
-}
-.secondary{
- background:#f4f6fa;color:var(--navy);
- border:1px solid #e3e8f0;border-radius:12px;
- padding:12px;width:100%;font-weight:650
-}
-.field{
- display:block;width:100%;padding:13px;border:1px solid #dce2ec;
- border-radius:11px;margin:7px 0 14px;background:#fff
-}
+.primary{background:var(--navy);color:white;border:0;border-radius:12px;padding:13px 16px;width:100%;font-weight:700}
+.secondary{background:#f4f6fa;color:var(--navy);border:1px solid #e3e8f0;border-radius:12px;padding:12px;width:100%;font-weight:650}
+.field{display:block;width:100%;padding:13px;border:1px solid #dce2ec;border-radius:11px;margin:7px 0 14px;background:#fff}
 .label{font-size:12px;font-weight:700;color:#526078}
 .screen{display:none}
 .screen.active{display:block}
-.notice{
- background:#fff8e8;color:#805d15;border:1px solid #f2dfb3;
- border-radius:12px;padding:11px;font-size:12px;margin-top:12px
-}
+.notice{background:#fff8e8;color:#805d15;border:1px solid #f2dfb3;border-radius:12px;padding:11px;font-size:12px;margin-top:12px}
 .login{padding:24px 22px}
 .login h1{color:var(--navy)}
 .pill{font-size:10px;color:#8a651a;background:#fff4d8;border-radius:20px;padding:5px 8px}
@@ -109,51 +63,28 @@ button{cursor:pointer}
 .balance-actions button{flex:1}
 button:disabled{opacity:.6;cursor:not-allowed}
 
-/* PRIVATE CEO IDENTITY - DISPLAY ONLY */
-.top.ceo-mode{
- background:#080a0e;
- border-bottom:1px solid #9b762b;
- box-shadow:0 5px 25px #0002
-}
+/* CEO identity */
+.top.ceo-mode{background:#080a0e;border-bottom:1px solid #9b762b;box-shadow:0 5px 25px #0002}
 .top.ceo-mode .logo{border-color:var(--gold);color:var(--gold)}
-.ceo-identity{
- display:none;align-items:center;gap:14px;
- margin-top:19px;padding:17px 15px;
- background:#050607;border:1px solid #b28a37;
- border-radius:17px;box-shadow:0 5px 20px #0005
-}
+.ceo-identity{display:none;align-items:center;gap:14px;margin-top:19px;padding:17px 15px;background:#050607;border:1px solid #b28a37;border-radius:17px;box-shadow:0 5px 20px #0005}
 .ceo-identity.visible{display:flex}
-.ceo-crown{
- width:48px;height:48px;flex-shrink:0;
- display:grid;place-items:center
-}
+.ceo-crown{width:48px;height:48px;flex-shrink:0;display:grid;place-items:center}
 .ceo-crown svg{width:44px;height:44px;fill:var(--gold)}
 .ceo-details{min-width:0}
 .ceo-name{color:#fff;font-size:19px;font-weight:850;margin-bottom:6px}
-.ceo-verified{
- display:flex;align-items:center;gap:6px;
- color:var(--gold);font-size:11px;font-weight:900;letter-spacing:.6px
-}
+.ceo-verified{display:flex;align-items:center;gap:6px;color:var(--gold);font-size:11px;font-weight:900;letter-spacing:.6px}
 .ceo-star{width:14px;height:14px;fill:var(--gold)}
 .ceo-role{color:var(--gold2);font-size:11px;font-weight:650;margin-top:6px}
-.ceo-label{
- display:none;color:var(--gold);font-size:9px;
- font-weight:800;letter-spacing:1.3px;margin-top:3px
-}
+.ceo-label{display:none;color:var(--gold);font-size:9px;font-weight:800;letter-spacing:1.3px;margin-top:3px}
 .ceo-label.visible{display:block}
 </style>
 </head>
-
 <body>
 <main class="app">
 
-<!-- LOGIN AND REGISTRATION -->
 <section id="login" class="screen active">
  <div class="top">
-  <div class="brand">
-   <div class="logo">B</div>
-   <div>BEEPERPAY<div class="tag">YOUR MONEY. YOUR FUTURE. OUR PRIORITY.</div></div>
-  </div>
+  <div class="brand"><div class="logo">B</div><div>BEEPERPAY<div class="tag">YOUR MONEY. YOUR FUTURE. OUR PRIORITY.</div></div></div>
   <div style="padding:42px 0 12px">
    <span class="pill">CUSTOMER ACCOUNT</span>
    <h1 style="color:white;margin-bottom:5px">Welcome back</h1>
@@ -183,31 +114,21 @@ button:disabled{opacity:.6;cursor:not-allowed}
    <button class="primary" id="registerButton" onclick="registerCustomer()">Create account</button>
    <button class="secondary" style="margin-top:10px" onclick="showLogin()">Back to sign in</button>
   </div>
-  <div class="notice">
-   Use your registered Beeperpay customer email and password.
-   Never share your password, transaction PIN, BVN or NIN.
-  </div>
+  <div class="notice">Use your registered Beeperpay customer email and password. Never share your password, transaction PIN, BVN or NIN.</div>
  </div>
 </section>
 
-<!-- PERSONAL HOME DASHBOARD -->
 <section id="home" class="screen">
  <div class="top" id="homeTop">
   <div class="topline">
    <div class="brand">
     <div class="logo">B</div>
-    <div>
-     BEEPERPAY
-     <div class="tag" id="accountType">CUSTOMER WALLET</div>
-     <div class="ceo-label" id="ceoLabel">PRIVATE CEO ACCOUNT</div>
-    </div>
+    <div>BEEPERPAY<div class="tag" id="accountType">CUSTOMER WALLET</div><div class="ceo-label" id="ceoLabel">PRIVATE CEO ACCOUNT</div></div>
    </div>
    <button style="background:none;border:0;color:white;font-size:22px" onclick="show('activity')">♧</button>
   </div>
-
   <div class="welcome">Good day, <span id="customerName">Customer</span></div>
 
-  <!-- CEO identity appears only for the confirmed CEO login -->
   <div id="ceoIdentity" class="ceo-identity">
    <div class="ceo-crown">
     <svg viewBox="0 0 64 64" aria-label="Gold crown">
@@ -216,25 +137,24 @@ button:disabled{opacity:.6;cursor:not-allowed}
    </div>
    <div class="ceo-details">
     <div class="ceo-name">Joel Solomon</div>
-    <div class="ceo-verified">
-     GOLD VERIFIED CEO
-     <svg class="ceo-star" viewBox="0 0 24 24">
-      <path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/>
-     </svg>
+    <div class="ceo-verified">GOLD VERIFIED CEO
+     <svg class="ceo-star" viewBox="0 0 24 24"><path d="M12 2.5l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3.1-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9z"/></svg>
     </div>
     <div class="ceo-role">Founder &amp; Chief Executive Officer</div>
    </div>
   </div>
 
   <div class="small" style="margin-top:22px">Available wallet balance</div>
-  <div class="balance" id="balance">Loading...</div>
+  <div class="balance-line">
+   <div class="balance" id="balance">Loading...</div>
+   <button class="balance-eye" id="balanceEye" onclick="toggleBalance()" aria-label="Hide balance" title="Hide or reveal balance">◎</button>
+  </div>
   <div class="small" id="walletStatus">Checking wallet...</div>
   <div class="balance-actions">
    <button class="secondary" onclick="refreshWallet()">↻ Refresh balance</button>
    <button class="secondary" onclick="show('activity')">Activity</button>
   </div>
  </div>
-
  <div class="content">
   <div class="panel">
    <div class="sectionhead">Quick services <span class="muted">Explore</span></div>
@@ -251,39 +171,26 @@ button:disabled{opacity:.6;cursor:not-allowed}
    <div class="sectionhead">Recent activity <span class="muted">Wallet</span></div>
    <div id="recentActivity" class="empty">Loading activity...</div>
   </div>
-  <div class="notice">
-   Wallet balances are read from your Beeperpay database.
-   Transfers and bill payments are not enabled for real money.
-  </div>
+  <div class="notice">Wallet balances are read from your Beeperpay database. Transfers and bill payments are not enabled for real money.</div>
  </div>
 </section>
 
-<!-- TRANSFER -->
 <section id="transfer" class="screen">
- <div class="content">
-  <button class="back" onclick="show('home')">← Back to Home</button>
+ <div class="content"><button class="back" onclick="show('home')">← Back to Home</button>
   <div class="panel">
-   <h2>Transfer</h2>
-   <div class="muted">Transfer preview only. No money will be sent.</div>
-   <label class="label">Recipient account number</label>
-   <input class="field" placeholder="10-digit account number" maxlength="10">
-   <label class="label">Amount (₦)</label>
-   <input class="field" id="transferAmount" type="number" min="1" placeholder="e.g. 1000">
-   <label class="label">Description</label>
-   <input class="field" placeholder="What is this for?">
+   <h2>Transfer</h2><div class="muted">Transfer preview only. No money will be sent.</div>
+   <label class="label">Recipient account number</label><input class="field" placeholder="10-digit account number" maxlength="10">
+   <label class="label">Amount (₦)</label><input class="field" id="transferAmount" type="number" min="1" placeholder="e.g. 1000">
+   <label class="label">Description</label><input class="field" placeholder="What is this for?">
    <button class="primary" onclick="simulate('Transfer preview only. No money was sent.')">Preview transfer</button>
    <div class="notice">Real payouts are disabled.</div>
   </div>
  </div>
 </section>
 
-<!-- BILLS -->
 <section id="bills" class="screen">
- <div class="content">
-  <button class="back" onclick="show('home')">← Back to Home</button>
-  <div class="panel">
-   <h2>Pay bills</h2>
-   <p class="muted">Choose a demo bill category.</p>
+ <div class="content"><button class="back" onclick="show('home')">← Back to Home</button>
+  <div class="panel"><h2>Pay bills</h2><p class="muted">Choose a demo bill category.</p>
    <div class="grid">
     <button class="tile" onclick="simulate('Electricity bill demo selected.')"><span>💡</span>Electricity</button>
     <button class="tile" onclick="simulate('TV subscription demo selected.')"><span>📺</span>TV</button>
@@ -293,71 +200,51 @@ button:disabled{opacity:.6;cursor:not-allowed}
  </div>
 </section>
 
-<!-- AIRTIME -->
 <section id="airtime" class="screen">
- <div class="content">
-  <button class="back" onclick="show('home')">← Back to Home</button>
-  <div class="panel">
-   <h2>Airtime &amp; data</h2>
-   <label class="label">Phone number</label>
-   <input class="field" type="tel" placeholder="080..." maxlength="11">
-   <label class="label">Amount (₦)</label>
-   <input class="field" type="number" placeholder="1000">
+ <div class="content"><button class="back" onclick="show('home')">← Back to Home</button>
+  <div class="panel"><h2>Airtime &amp; data</h2>
+   <label class="label">Phone number</label><input class="field" type="tel" placeholder="080..." maxlength="11">
+   <label class="label">Amount (₦)</label><input class="field" type="number" placeholder="1000">
    <button class="primary" onclick="simulate('Demo only. No airtime or data was purchased.')">Continue</button>
   </div>
  </div>
 </section>
 
-<!-- SAVINGS -->
 <section id="savings" class="screen">
- <div class="content">
-  <button class="back" onclick="show('home')">← Back to Home</button>
-  <div class="panel">
-   <h2>Savings</h2>
-   <p>Explore planned savings features and goals.</p>
+ <div class="content"><button class="back" onclick="show('home')">← Back to Home</button>
+  <div class="panel"><h2>Savings</h2><p>Explore planned savings features and goals.</p>
    <div class="notice">Savings are not currently accepting deposits or paying interest.</div>
   </div>
  </div>
 </section>
 
-<!-- LOANS -->
 <section id="loans" class="screen">
- <div class="content">
-  <button class="back" onclick="show('home')">← Back to Home</button>
-  <div class="panel">
-   <h2>Loans</h2>
-   <p>Explore a sample loan application journey.</p>
+ <div class="content"><button class="back" onclick="show('home')">← Back to Home</button>
+  <div class="panel"><h2>Loans</h2><p>Explore a sample loan application journey.</p>
    <button class="primary" onclick="simulate('Demo loan enquiry only. No loan application was submitted.')">Explore loan application</button>
    <div class="notice">No credit decision or loan disbursement takes place here.</div>
   </div>
  </div>
 </section>
 
-<!-- ACTIVITY -->
 <section id="activity" class="screen">
- <div class="content">
-  <button class="back" onclick="show('home')">← Back to Home</button>
+ <div class="content"><button class="back" onclick="show('home')">← Back to Home</button>
   <div class="panel">
-   <div class="sectionhead">Wallet activity
-    <button class="secondary" style="width:auto;padding:7px 12px" onclick="loadLedger()">Refresh</button>
-   </div>
+   <div class="sectionhead">Wallet activity<button class="secondary" style="width:auto;padding:7px 12px" onclick="loadLedger()">Refresh</button></div>
    <div id="fullActivity" class="empty">Loading activity...</div>
   </div>
  </div>
 </section>
 
-<!-- MORE -->
 <section id="more" class="screen">
  <div class="content">
-  <div class="panel">
-   <h2>More</h2>
+  <div class="panel"><h2>More</h2>
    <div class="row" onclick="show('activity')">Statements &amp; activity <span>›</span></div>
    <div class="row" onclick="simulate('Account limits are not yet activated.')">Account limits <span>›</span></div>
    <div class="row" onclick="simulate('Settings are not yet connected.')">Settings <span>›</span></div>
    <div class="row" onclick="logout()">Log out <span>›</span></div>
   </div>
-  <div class="panel">
-   <h3>Account information</h3>
+  <div class="panel"><h3>Account information</h3>
    <p class="muted">Your personal Beeperpay account and wallet.</p>
    <div id="accountEmail" class="muted"></div>
    <div id="accountRole" class="muted" style="margin-top:8px"></div>
@@ -375,52 +262,35 @@ button:disabled{opacity:.6;cursor:not-allowed}
 </main>
 
 <script>
-/* BEeperpay SUPABASE CONNECTION */
-const SUPABASE_URL = "https://wrjvcvxswdojpxzcwyqw.supabase.co";
-const SUPABASE_KEY = "sb_publishable_zTksapAhIoJp_0-9w1twlQ_j7WECGcv";
+const SUPABASE_URL="https://wrjvcvxswdojpxzcwyqw.supabase.co";
+const SUPABASE_KEY="sb_publishable_zTksapAhIoJp_0-9w1twlQ_j7WECGcv";
+const CEO_EMAIL="beeperjoel27@gmail.com";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-/* CEO DISPLAY IDENTITY */
-const CEO_EMAIL = "beeperjoel27@gmail.com";
-
-const db = window.supabase.createClient(
- SUPABASE_URL,
- SUPABASE_KEY
-);
-
-let currentUser = null;
-let currentWallet = null;
+let currentUser=null;
+let currentWallet=null;
+let balanceHidden=false;
+let actualBalanceText="";
 
 function isCEO(user){
- return (user?.email || "").trim().toLowerCase() === CEO_EMAIL;
+ return (user?.email||"").trim().toLowerCase()===CEO_EMAIL;
 }
 
 function updateAccountIdentity(user){
- const ceo = isCEO(user);
-
+ const ceo=isCEO(user);
  document.getElementById("ceoIdentity").classList.toggle("visible",ceo);
  document.getElementById("ceoLabel").classList.toggle("visible",ceo);
  document.getElementById("homeTop").classList.toggle("ceo-mode",ceo);
-
- document.getElementById("accountType").textContent =
-  ceo ? "PERSONAL CEO WALLET" : "CUSTOMER WALLET";
-
- document.getElementById("accountEmail").textContent =
-  user?.email || "";
-
- document.getElementById("accountRole").textContent =
-  ceo ? "Account display: Founder & Chief Executive Officer" :
-  "Account type: Customer";
+ document.getElementById("accountType").textContent=ceo?"PERSONAL CEO WALLET":"CUSTOMER WALLET";
+ document.getElementById("accountEmail").textContent=user?.email||"";
+ document.getElementById("accountRole").textContent=ceo?"Account display: Founder & Chief Executive Officer":"Account type: Customer";
 }
 
 function show(id){
  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
  document.getElementById(id).classList.add("active");
  document.getElementById("nav").style.display=id==="login"?"none":"flex";
-
- document.querySelectorAll(".nav button").forEach(b=>{
-  b.classList.toggle("active",b.dataset.screen===id);
- });
-
+ document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.screen===id));
  window.scrollTo(0,0);
 }
 
@@ -429,110 +299,84 @@ function setAuthMessage(message,type="info"){
  box.textContent=message;
  box.className="status show "+type;
 }
-
 function clearAuthMessage(){
  const box=document.getElementById("authStatus");
  box.textContent="";
  box.className="status";
 }
-
 function showRegister(){
  clearAuthMessage();
  document.getElementById("loginForm").style.display="none";
  document.getElementById("registerForm").style.display="block";
 }
-
 function showLogin(){
  clearAuthMessage();
  document.getElementById("registerForm").style.display="none";
  document.getElementById("loginForm").style.display="block";
 }
 
-/* SIGN IN */
 async function signIn(){
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("password").value;
  const button=document.getElementById("loginButton");
-
- if(!email||!password){
-  setAuthMessage("Enter your email address and password.","error");
-  return;
- }
-
- button.disabled=true;
- button.textContent="Signing in...";
- clearAuthMessage();
-
+ if(!email||!password){setAuthMessage("Enter your email address and password.","error");return}
+ button.disabled=true;button.textContent="Signing in...";clearAuthMessage();
  try{
   const {data,error}=await db.auth.signInWithPassword({email,password});
-  if(error) throw error;
-  if(!data.user) throw new Error("Login could not be completed.");
+  if(error)throw error;
+  if(!data.user)throw new Error("Login could not be completed.");
   await loadDashboard(data.user);
  }catch(error){
   setAuthMessage(error.message||"Unable to sign in.","error");
  }finally{
-  button.disabled=false;
-  button.textContent="Sign in";
+  button.disabled=false;button.textContent="Sign in";
  }
 }
 
-/* CUSTOMER REGISTRATION */
 async function registerCustomer(){
  const fullName=document.getElementById("fullName").value.trim();
  const phoneNumber=document.getElementById("phoneNumber").value.trim();
  const email=document.getElementById("registerEmail").value.trim();
  const password=document.getElementById("registerPassword").value;
  const button=document.getElementById("registerButton");
-
- if(!fullName||!phoneNumber||!email||!password){
-  setAuthMessage("Complete all registration fields.","error");
-  return;
- }
- if(password.length<8){
-  setAuthMessage("Your password must contain at least 8 characters.","error");
-  return;
- }
-
- button.disabled=true;
- button.textContent="Creating account...";
- clearAuthMessage();
-
+ if(!fullName||!phoneNumber||!email||!password){setAuthMessage("Complete all registration fields.","error");return}
+ if(password.length<8){setAuthMessage("Your password must contain at least 8 characters.","error");return}
+ button.disabled=true;button.textContent="Creating account...";clearAuthMessage();
  try{
   const {data,error}=await db.auth.signUp({
-   email,
-   password,
-   options:{
-    data:{
-     full_name:fullName,
-     phone_number:phoneNumber
-    }
-   }
+   email,password,
+   options:{data:{full_name:fullName,phone_number:phoneNumber}}
   });
-
-  if(error) throw error;
-
+  if(error)throw error;
   if(data.session&&data.user){
    await loadDashboard(data.user);
   }else{
    showLogin();
-   setAuthMessage(
-    "Registration submitted. Check your email for the confirmation link, then sign in.",
-    "success"
-   );
+   setAuthMessage("Registration submitted. Check your email for the confirmation link, then sign in.","success");
   }
  }catch(error){
   setAuthMessage(error.message||"Registration failed.","error");
  }finally{
-  button.disabled=false;
-  button.textContent="Create account";
+  button.disabled=false;button.textContent="Create account";
  }
 }
 
-/* LOAD PERSONAL DASHBOARD */
+/* HIDE AND REVEAL BALANCE */
+function toggleBalance(){
+ balanceHidden=!balanceHidden;
+ updateBalanceDisplay();
+}
+function updateBalanceDisplay(){
+ const balance=document.getElementById("balance");
+ const eye=document.getElementById("balanceEye");
+ balance.textContent=balanceHidden?"₦ ••••••••":actualBalanceText;
+ eye.textContent=balanceHidden?"◉":"◎";
+ eye.setAttribute("aria-label",balanceHidden?"Reveal balance":"Hide balance");
+ eye.title=balanceHidden?"Reveal balance":"Hide balance";
+}
+
 async function loadDashboard(user){
  currentUser=user;
-
- /* CEO identity is determined by the authenticated email */
  updateAccountIdentity(user);
 
  const {data:profile,error:profileError}=await db
@@ -540,16 +384,10 @@ async function loadDashboard(user){
   .select("full_name,email,phone_number")
   .eq("id",user.id)
   .maybeSingle();
+ if(profileError)throw profileError;
 
- if(profileError) throw profileError;
-
- const displayName =
-  isCEO(user) ? "Joel Solomon" :
-  profile?.full_name ||
-  user.user_metadata?.full_name ||
-  user.email ||
-  "Customer";
-
+ const displayName=isCEO(user)?"Joel Solomon":
+  profile?.full_name||user.user_metadata?.full_name||user.email||"Customer";
  document.getElementById("customerName").textContent=displayName;
 
  const {data:wallet,error:walletError}=await db
@@ -557,125 +395,78 @@ async function loadDashboard(user){
   .select("id,user_id,currency,balance_kobo,account_status")
   .eq("user_id",user.id)
   .maybeSingle();
-
- if(walletError) throw walletError;
+ if(walletError)throw walletError;
 
  if(!wallet){
   currentWallet=null;
-  document.getElementById("balance").textContent="Unavailable";
-  document.getElementById("walletStatus").textContent=
-   "Wallet not found. Please contact support.";
+  actualBalanceText="Unavailable";
+  updateBalanceDisplay();
+  document.getElementById("walletStatus").textContent="Wallet not found. Please contact support.";
   show("home");
   return;
  }
-
  currentWallet=wallet;
  displayWallet(wallet);
  show("home");
-
  await loadLedger();
 }
 
-/* DISPLAY WALLET */
 function displayWallet(wallet){
  const amount=Number(wallet.balance_kobo)/100;
-
- document.getElementById("balance").textContent=
-  new Intl.NumberFormat("en-NG",{
-   style:"currency",
-   currency:wallet.currency||"NGN"
-  }).format(amount);
-
- document.getElementById("walletStatus").textContent=
-  "Wallet status: "+wallet.account_status;
+ actualBalanceText=new Intl.NumberFormat("en-NG",{
+  style:"currency",currency:wallet.currency||"NGN"
+ }).format(amount);
+ updateBalanceDisplay();
+ document.getElementById("walletStatus").textContent="Wallet status: "+wallet.account_status;
 }
 
-/* REFRESH WALLET */
 async function refreshWallet(){
- if(!currentUser) return;
-
+ if(!currentUser)return;
  document.getElementById("walletStatus").textContent="Refreshing wallet...";
-
  try{
   const {data:wallet,error}=await db
    .from("wallet_accounts")
    .select("id,user_id,currency,balance_kobo,account_status")
    .eq("user_id",currentUser.id)
    .maybeSingle();
-
-  if(error) throw error;
-  if(!wallet) throw new Error("Wallet not found.");
-
+  if(error)throw error;
+  if(!wallet)throw new Error("Wallet not found.");
   currentWallet=wallet;
   displayWallet(wallet);
  }catch(error){
-  document.getElementById("walletStatus").textContent=
-   "Could not refresh wallet: "+error.message;
+  document.getElementById("walletStatus").textContent="Could not refresh wallet: "+error.message;
  }
 }
 
 function formatNaira(kobo){
- return new Intl.NumberFormat("en-NG",{
-  style:"currency",
-  currency:"NGN"
- }).format(Number(kobo)/100);
+ return new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN"}).format(Number(kobo)/100);
 }
 
-/* RENDER TRANSACTION HISTORY */
 function renderLedger(entries,targetId){
  const target=document.getElementById(targetId);
  target.replaceChildren();
-
  if(!entries||entries.length===0){
-  target.className="empty";
-  target.textContent="No wallet entries yet.";
-  return;
+  target.className="empty";target.textContent="No wallet entries yet.";return;
  }
-
  target.className="";
-
  entries.forEach(entry=>{
-  const item=document.createElement("div");
-  item.className="activity-item";
-
-  const top=document.createElement("div");
-  top.className="activity-top";
-
+  const item=document.createElement("div");item.className="activity-item";
+  const top=document.createElement("div");top.className="activity-top";
   const type=document.createElement("span");
-  type.textContent=entry.entry_type==="CREDIT"?
-   "Wallet credit":"Wallet debit";
-
+  type.textContent=entry.entry_type==="CREDIT"?"Wallet credit":"Wallet debit";
   const amount=document.createElement("span");
-  amount.textContent=
-   (entry.entry_type==="CREDIT"?"+":"-")+
-   formatNaira(entry.amount_kobo);
-
+  amount.textContent=(entry.entry_type==="CREDIT"?"+":"-")+formatNaira(entry.amount_kobo);
   top.append(type,amount);
-
-  const bottom=document.createElement("div");
-  bottom.className="activity-bottom";
-
-  const date=new Date(entry.created_at).toLocaleString("en-NG");
-
-  bottom.textContent=
-   date+" · "+entry.entry_status+" · "+
-   (entry.description||entry.reference||"Wallet transaction");
-
-  item.append(top,bottom);
-  target.append(item);
+  const bottom=document.createElement("div");bottom.className="activity-bottom";
+  bottom.textContent=new Date(entry.created_at).toLocaleString("en-NG")+" · "+entry.entry_status+" · "+(entry.description||entry.reference||"Wallet transaction");
+  item.append(top,bottom);target.append(item);
  });
 }
 
-/* LOAD LEDGER */
 async function loadLedger(){
- if(!currentUser) return;
-
- const recent=document.getElementById("recentActivity");
- const full=document.getElementById("fullActivity");
-
- recent.textContent="Loading activity...";
- full.textContent="Loading activity...";
-
+ if(!currentUser)return;
+ document.getElementById("recentActivity").textContent="Loading activity...";
+ document.getElementById("fullActivity").textContent="Loading activity...";
  try{
   const {data:entries,error}=await db
    .from("wallet_ledger")
@@ -683,45 +474,33 @@ async function loadLedger(){
    .eq("user_id",currentUser.id)
    .order("created_at",{ascending:false})
    .limit(30);
-
-  if(error) throw error;
-
+  if(error)throw error;
   const safeEntries=entries||[];
   renderLedger(safeEntries.slice(0,5),"recentActivity");
   renderLedger(safeEntries,"fullActivity");
  }catch(error){
-  recent.textContent="Could not load wallet activity.";
-  full.textContent="Could not load wallet activity: "+error.message;
+  document.getElementById("recentActivity").textContent="Could not load wallet activity.";
+  document.getElementById("fullActivity").textContent="Could not load wallet activity: "+error.message;
  }
 }
 
-/* LOGOUT */
 async function logout(){
  await db.auth.signOut();
-
- currentUser=null;
- currentWallet=null;
-
- document.getElementById("balance").textContent="Loading...";
+ currentUser=null;currentWallet=null;
+ actualBalanceText="";balanceHidden=false;
  document.getElementById("ceoIdentity").classList.remove("visible");
  document.getElementById("ceoLabel").classList.remove("visible");
  document.getElementById("homeTop").classList.remove("ceo-mode");
  document.getElementById("accountType").textContent="CUSTOMER WALLET";
-
- showLogin();
  show("login");
 }
 
-/* DEMO ACTIONS */
-function simulate(message){
- alert(message);
-}
+function simulate(message){alert(message)}
 
-/* AUTH STATE */
 db.auth.onAuthStateChange((event,session)=>{
  if(event==="SIGNED_OUT"){
-  currentUser=null;
-  currentWallet=null;
+  currentUser=null;currentWallet=null;
+  actualBalanceText="";balanceHidden=false;
   document.getElementById("ceoIdentity").classList.remove("visible");
   document.getElementById("ceoLabel").classList.remove("visible");
   document.getElementById("homeTop").classList.remove("ceo-mode");
@@ -729,24 +508,17 @@ db.auth.onAuthStateChange((event,session)=>{
  }
 });
 
-/* RESTORE EXISTING SESSION */
 (async function initialize(){
  const {data,error}=await db.auth.getSession();
-
  if(error){
   setAuthMessage("Unable to check your session. Please sign in again.","error");
   return;
  }
-
  if(data.session?.user){
-  try{
-   await loadDashboard(data.session.user);
-  }catch(error){
+  try{await loadDashboard(data.session.user)}
+  catch(error){
    show("login");
-   setAuthMessage(
-    "Your login succeeded, but the wallet could not be loaded: "+error.message,
-    "error"
-   );
+   setAuthMessage("Your login succeeded, but the wallet could not be loaded: "+error.message,"error");
   }
  }else{
   show("login");
