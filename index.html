@@ -78,6 +78,8 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .ceo-label{display:none;color:var(--gold);font-size:9px;font-weight:800;letter-spacing:1.3px;margin-top:3px}
 .ceo-label.visible{display:block}
 .loan-status{display:inline-block;margin-top:9px;padding:6px 10px;border-radius:20px;background:#fff4d8;color:#805d15;font-size:11px;font-weight:800}
+.forgot-link{display:block;text-align:center;margin-top:16px;color:#b18427;font-size:14px;font-weight:700;text-decoration:none}
+.forgot-link:active{text-decoration:underline}
 </style>
 </head>
 <body>
@@ -101,6 +103,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
    <input class="field" id="password" type="password" autocomplete="current-password" placeholder="Enter your password">
    <button class="primary" id="loginButton" onclick="signIn()">Sign in</button>
    <button class="secondary" style="margin-top:10px" onclick="showRegister()">Create customer account</button>
+   <a class="forgot-link" href="forgot-password.html">Forgot password?</a>
   </div>
   <div id="registerForm" style="display:none">
    <h2>Create your account</h2>
@@ -129,7 +132,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
    <button style="background:none;border:0;color:white;font-size:22px" onclick="show('activity')">♧</button>
   </div>
   <div class="welcome">Good day, <span id="customerName">Customer</span></div>
-
   <div id="ceoIdentity" class="ceo-identity">
    <div class="ceo-crown">
     <svg viewBox="0 0 64 64" aria-label="Gold crown">
@@ -144,7 +146,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
     <div class="ceo-role">Founder &amp; Chief Executive Officer</div>
    </div>
   </div>
-
   <div class="small" style="margin-top:22px">Available wallet balance</div>
   <div class="balance-line">
    <div class="balance" id="balance">Loading...</div>
@@ -219,82 +220,43 @@ button:disabled{opacity:.6;cursor:not-allowed}
  </div>
 </section>
 
-<!-- PERSONAL LOANS -->
 <section id="loans" class="screen">
  <div class="content">
   <button class="back" onclick="show('home')">← Back to Home</button>
-
   <div class="panel">
-   <div class="sectionhead">
-    Personal Loans
-    <span class="pill">APPLICATIONS</span>
-   </div>
+   <div class="sectionhead">Personal Loans <span class="pill">APPLICATIONS</span></div>
    <p class="muted">Apply for a personal loan and track your application.</p>
-
    <div id="loanMessage" class="status"></div>
-
    <form id="loanForm" onsubmit="submitLoanApplication(event)">
     <label class="label" for="loanAmount">Loan amount (₦)</label>
-    <input class="field" id="loanAmount" type="number"
-      min="1000" step="0.01" required placeholder="e.g. 50000">
-
+    <input class="field" id="loanAmount" type="number" min="1000" step="0.01" required placeholder="e.g. 50000">
     <label class="label" for="loanPurpose">What do you need the loan for?</label>
-    <input class="field" id="loanPurpose" maxlength="300"
-      required placeholder="Explain your loan purpose">
-
+    <input class="field" id="loanPurpose" maxlength="300" required placeholder="Explain your loan purpose">
     <label class="label" for="loanMonths">Repayment period</label>
     <select class="field" id="loanMonths" required>
      <option value="">Select repayment period</option>
-     <option value="1">1 month</option>
-     <option value="2">2 months</option>
-     <option value="3">3 months</option>
-     <option value="6">6 months</option>
-     <option value="9">9 months</option>
-     <option value="12">12 months</option>
-     <option value="18">18 months</option>
-     <option value="24">24 months</option>
-     <option value="36">36 months</option>
+     <option value="1">1 month</option><option value="2">2 months</option><option value="3">3 months</option><option value="6">6 months</option><option value="9">9 months</option><option value="12">12 months</option><option value="18">18 months</option><option value="24">24 months</option><option value="36">36 months</option>
     </select>
-
     <label class="label" for="loanIncome">Monthly income (₦)</label>
-    <input class="field" id="loanIncome" type="number"
-      min="1" step="0.01" required placeholder="Your monthly income">
-
+    <input class="field" id="loanIncome" type="number" min="1" step="0.01" required placeholder="Your monthly income">
     <label class="label" for="loanIncomeSource">Source of income</label>
     <select class="field" id="loanIncomeSource" required>
      <option value="">Select income source</option>
-     <option value="Employment">Employment / Salary</option>
-     <option value="Business">Business</option>
-     <option value="Self-employed">Self-employed</option>
-     <option value="Other">Other</option>
+     <option value="Employment">Employment / Salary</option><option value="Business">Business</option><option value="Self-employed">Self-employed</option><option value="Other">Other</option>
     </select>
-
     <label class="label" for="loanDebt">Existing monthly loan repayments (₦)</label>
-    <input class="field" id="loanDebt" type="number"
-      min="0" step="0.01" value="0" required>
-
+    <input class="field" id="loanDebt" type="number" min="0" step="0.01" value="0" required>
     <label style="display:flex;gap:9px;align-items:flex-start;font-size:12px;margin:12px 0">
      <input type="checkbox" id="loanConsent" required>
      <span>I confirm that the information supplied is accurate and consent to its use for loan application assessment.</span>
     </label>
-
-    <button class="primary" id="loanSubmitButton" type="submit">
-     Submit loan application
-    </button>
+    <button class="primary" id="loanSubmitButton" type="submit">Submit loan application</button>
    </form>
-
-   <div class="notice">
-    Submitting an application does not guarantee approval or disbursement.
-    Applications are subject to verification, affordability assessment
-    and the lending partner's approval policy.
-   </div>
+   <div class="notice">Submitting an application does not guarantee approval or disbursement. Applications are subject to verification, affordability assessment and the lending partner's approval policy.</div>
   </div>
-
   <div class="panel">
-   <div class="sectionhead">
-    My loan applications
-    <button class="secondary" style="width:auto;padding:7px 12px"
-      onclick="loadLoanApplications()">Refresh</button>
+   <div class="sectionhead">My loan applications
+    <button class="secondary" style="width:auto;padding:7px 12px" onclick="loadLoanApplications()">Refresh</button>
    </div>
    <div id="loanHistory" class="empty">Your applications will appear here.</div>
   </div>
@@ -304,7 +266,9 @@ button:disabled{opacity:.6;cursor:not-allowed}
 <section id="activity" class="screen">
  <div class="content"><button class="back" onclick="show('home')">← Back to Home</button>
   <div class="panel">
-   <div class="sectionhead">Wallet activity<button class="secondary" style="width:auto;padding:7px 12px" onclick="loadLedger()">Refresh</button></div>
+   <div class="sectionhead">Wallet activity
+    <button class="secondary" style="width:auto;padding:7px 12px" onclick="loadLedger()">Refresh</button>
+   </div>
    <div id="fullActivity" class="empty">Loading activity...</div>
   </div>
  </div>
@@ -365,9 +329,7 @@ function show(id){
  document.getElementById(id).classList.add("active");
  document.getElementById("nav").style.display=id==="login"?"none":"flex";
  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.screen===id));
- if(id==="loans" && currentUser){
-  loadLoanApplications();
- }
+ if(id==="loans"&&currentUser)loadLoanApplications();
  window.scrollTo(0,0);
 }
 
@@ -438,7 +400,6 @@ async function registerCustomer(){
  }
 }
 
-/* HIDE AND REVEAL BALANCE */
 function toggleBalance(){
  balanceHidden=!balanceHidden;
  updateBalanceDisplay();
@@ -455,44 +416,23 @@ function updateBalanceDisplay(){
 async function loadDashboard(user){
  currentUser=user;
  updateAccountIdentity(user);
-
- const {data:profile,error:profileError}=await db
-  .from("customer_profiles")
-  .select("full_name,email,phone_number")
-  .eq("id",user.id)
-  .maybeSingle();
+ const {data:profile,error:profileError}=await db.from("customer_profiles").select("full_name,email,phone_number").eq("id",user.id).maybeSingle();
  if(profileError)throw profileError;
-
- const displayName=isCEO(user)?"Joel Solomon":
-  profile?.full_name||user.user_metadata?.full_name||user.email||"Customer";
+ const displayName=isCEO(user)?"Joel Solomon":profile?.full_name||user.user_metadata?.full_name||user.email||"Customer";
  document.getElementById("customerName").textContent=displayName;
-
- const {data:wallet,error:walletError}=await db
-  .from("wallet_accounts")
-  .select("id,user_id,currency,balance_kobo,account_status")
-  .eq("user_id",user.id)
-  .maybeSingle();
+ const {data:wallet,error:walletError}=await db.from("wallet_accounts").select("id,user_id,currency,balance_kobo,account_status").eq("user_id",user.id).maybeSingle();
  if(walletError)throw walletError;
-
  if(!wallet){
-  currentWallet=null;
-  actualBalanceText="Unavailable";
-  updateBalanceDisplay();
+  currentWallet=null;actualBalanceText="Unavailable";updateBalanceDisplay();
   document.getElementById("walletStatus").textContent="Wallet not found. Please contact support.";
-  show("home");
-  return;
+  show("home");return;
  }
- currentWallet=wallet;
- displayWallet(wallet);
- show("home");
- await loadLedger();
+ currentWallet=wallet;displayWallet(wallet);show("home");await loadLedger();
 }
 
 function displayWallet(wallet){
  const amount=Number(wallet.balance_kobo)/100;
- actualBalanceText=new Intl.NumberFormat("en-NG",{
-  style:"currency",currency:wallet.currency||"NGN"
- }).format(amount);
+ actualBalanceText=new Intl.NumberFormat("en-NG",{style:"currency",currency:wallet.currency||"NGN"}).format(amount);
  updateBalanceDisplay();
  document.getElementById("walletStatus").textContent="Wallet status: "+wallet.account_status;
 }
@@ -501,15 +441,10 @@ async function refreshWallet(){
  if(!currentUser)return;
  document.getElementById("walletStatus").textContent="Refreshing wallet...";
  try{
-  const {data:wallet,error}=await db
-   .from("wallet_accounts")
-   .select("id,user_id,currency,balance_kobo,account_status")
-   .eq("user_id",currentUser.id)
-   .maybeSingle();
+  const {data:wallet,error}=await db.from("wallet_accounts").select("id,user_id,currency,balance_kobo,account_status").eq("user_id",currentUser.id).maybeSingle();
   if(error)throw error;
   if(!wallet)throw new Error("Wallet not found.");
-  currentWallet=wallet;
-  displayWallet(wallet);
+  currentWallet=wallet;displayWallet(wallet);
  }catch(error){
   document.getElementById("walletStatus").textContent="Could not refresh wallet: "+error.message;
  }
@@ -529,10 +464,8 @@ function renderLedger(entries,targetId){
  entries.forEach(entry=>{
   const item=document.createElement("div");item.className="activity-item";
   const top=document.createElement("div");top.className="activity-top";
-  const type=document.createElement("span");
-  type.textContent=entry.entry_type==="CREDIT"?"Wallet credit":"Wallet debit";
-  const amount=document.createElement("span");
-  amount.textContent=(entry.entry_type==="CREDIT"?"+":"-")+formatNaira(entry.amount_kobo);
+  const type=document.createElement("span");type.textContent=entry.entry_type==="CREDIT"?"Wallet credit":"Wallet debit";
+  const amount=document.createElement("span");amount.textContent=(entry.entry_type==="CREDIT"?"+":"-")+formatNaira(entry.amount_kobo);
   top.append(type,amount);
   const bottom=document.createElement("div");bottom.className="activity-bottom";
   bottom.textContent=new Date(entry.created_at).toLocaleString("en-NG")+" · "+entry.entry_status+" · "+(entry.description||entry.reference||"Wallet transaction");
@@ -545,12 +478,7 @@ async function loadLedger(){
  document.getElementById("recentActivity").textContent="Loading activity...";
  document.getElementById("fullActivity").textContent="Loading activity...";
  try{
-  const {data:entries,error}=await db
-   .from("wallet_ledger")
-   .select("entry_type,amount_kobo,reference,description,entry_status,created_at")
-   .eq("user_id",currentUser.id)
-   .order("created_at",{ascending:false})
-   .limit(30);
+  const {data:entries,error}=await db.from("wallet_ledger").select("entry_type,amount_kobo,reference,description,entry_status,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(30);
   if(error)throw error;
   const safeEntries=entries||[];
   renderLedger(safeEntries.slice(0,5),"recentActivity");
@@ -561,35 +489,19 @@ async function loadLedger(){
  }
 }
 
-/* PERSONAL LOAN APPLICATIONS */
-
 function showLoanMessage(message,type="info"){
  const box=document.getElementById("loanMessage");
- box.textContent=message;
- box.className="status show "+type;
+ box.textContent=message;box.className="status show "+type;
 }
 
 function formatLoanStatus(status){
- const labels={
-  pending:"Pending review",
-  under_review:"Under review",
-  eligible:"Eligible",
-  approved:"Approved",
-  rejected:"Not approved",
-  disbursed:"Disbursed",
-  cancelled:"Cancelled"
- };
+ const labels={pending:"Pending review",under_review:"Under review",eligible:"Eligible",approved:"Approved",rejected:"Not approved",disbursed:"Disbursed",cancelled:"Cancelled"};
  return labels[status]||status;
 }
 
 async function submitLoanApplication(event){
  event.preventDefault();
-
- if(!currentUser){
-  showLoanMessage("Please sign in before applying.","error");
-  return;
- }
-
+ if(!currentUser){showLoanMessage("Please sign in before applying.","error");return}
  const amount=Number(document.getElementById("loanAmount").value);
  const income=Number(document.getElementById("loanIncome").value);
  const debt=Number(document.getElementById("loanDebt").value);
@@ -598,150 +510,67 @@ async function submitLoanApplication(event){
  const incomeSource=document.getElementById("loanIncomeSource").value;
  const consent=document.getElementById("loanConsent").checked;
  const button=document.getElementById("loanSubmitButton");
-
- if(!Number.isFinite(amount)||amount<1000||
-    !Number.isFinite(income)||income<=0||
-    !Number.isFinite(debt)||debt<0||
-    !purpose||purpose.length>300||
-    !incomeSource||!consent||
-    !Number.isInteger(months)||months<1||months>36){
-  showLoanMessage("Please check all application details.","error");
-  return;
+ if(!Number.isFinite(amount)||amount<1000||!Number.isFinite(income)||income<=0||!Number.isFinite(debt)||debt<0||!purpose||purpose.length>300||!incomeSource||!consent||!Number.isInteger(months)||months<1||months>36){
+  showLoanMessage("Please check all application details.","error");return;
  }
-
- const amountKobo=Math.round(amount*100);
- const incomeKobo=Math.round(income*100);
- const debtKobo=Math.round(debt*100);
-
- if(!Number.isSafeInteger(amountKobo)||
-    !Number.isSafeInteger(incomeKobo)||
-    !Number.isSafeInteger(debtKobo)){
-  showLoanMessage("One of the amounts is too large.","error");
-  return;
+ const amountKobo=Math.round(amount*100),incomeKobo=Math.round(income*100),debtKobo=Math.round(debt*100);
+ if(!Number.isSafeInteger(amountKobo)||!Number.isSafeInteger(incomeKobo)||!Number.isSafeInteger(debtKobo)){
+  showLoanMessage("One of the amounts is too large.","error");return;
  }
-
- button.disabled=true;
- button.textContent="Submitting application...";
-
+ button.disabled=true;button.textContent="Submitting application...";
  try{
-  const {data,error}=await db
-   .from("loan_applications")
-   .insert({
-    user_id:currentUser.id,
-    loan_type:"personal",
-    amount_kobo:amountKobo,
-    purpose:purpose,
-    repayment_months:months,
-    monthly_income_kobo:incomeKobo,
-    income_source:incomeSource,
-    existing_monthly_debt_kobo:debtKobo,
-    status:"pending"
-   })
-   .select("id,status,created_at,amount_kobo")
-   .single();
-
+  const {data,error}=await db.from("loan_applications").insert({
+   user_id:currentUser.id,loan_type:"personal",amount_kobo:amountKobo,purpose,
+   repayment_months:months,monthly_income_kobo:incomeKobo,
+   income_source:incomeSource,existing_monthly_debt_kobo:debtKobo,status:"pending"
+  }).select("id,status,created_at,amount_kobo").single();
   if(error)throw error;
-
   document.getElementById("loanForm").reset();
   document.getElementById("loanDebt").value="0";
-
-  showLoanMessage(
-   "Your application was submitted successfully. Reference: "+data.id,
-   "success"
-  );
-
+  showLoanMessage("Your application was submitted successfully. Reference: "+data.id,"success");
   await loadLoanApplications();
-
  }catch(error){
   console.error("Loan application error:",error);
-  showLoanMessage(
-   "Application could not be submitted: "+error.message,
-   "error"
-  );
+  showLoanMessage("Application could not be submitted: "+error.message,"error");
  }finally{
-  button.disabled=false;
-  button.textContent="Submit loan application";
+  button.disabled=false;button.textContent="Submit loan application";
  }
 }
 
 async function loadLoanApplications(){
  const target=document.getElementById("loanHistory");
-
- if(!currentUser){
-  target.textContent="Please sign in to view your applications.";
-  return;
- }
-
- target.className="empty";
- target.textContent="Loading your applications...";
-
+ if(!currentUser){target.textContent="Please sign in to view your applications.";return}
+ target.className="empty";target.textContent="Loading your applications...";
  try{
-  const {data,error}=await db
-   .from("loan_applications")
-   .select("id,loan_type,amount_kobo,repayment_months,status,created_at,decision_note")
-   .eq("user_id",currentUser.id)
-   .order("created_at",{ascending:false});
-
+  const {data,error}=await db.from("loan_applications").select("id,loan_type,amount_kobo,repayment_months,status,created_at,decision_note").eq("user_id",currentUser.id).order("created_at",{ascending:false});
   if(error)throw error;
-
   target.replaceChildren();
-
-  if(!data||data.length===0){
-   target.className="empty";
-   target.textContent="You have not submitted any loan applications yet.";
-   return;
-  }
-
+  if(!data||data.length===0){target.className="empty";target.textContent="You have not submitted any loan applications yet.";return}
   target.className="";
-
   data.forEach(application=>{
-   const card=document.createElement("div");
-   card.className="activity-item";
-
-   const heading=document.createElement("div");
-   heading.className="activity-top";
-
-   const type=document.createElement("span");
-   type.textContent="Personal loan";
-
-   const amount=document.createElement("span");
-   amount.textContent=formatNaira(application.amount_kobo);
-
+   const card=document.createElement("div");card.className="activity-item";
+   const heading=document.createElement("div");heading.className="activity-top";
+   const type=document.createElement("span");type.textContent="Personal loan";
+   const amount=document.createElement("span");amount.textContent=formatNaira(application.amount_kobo);
    heading.append(type,amount);
-
-   const details=document.createElement("div");
-   details.className="activity-bottom";
-   details.textContent=
-    "Repayment period: "+application.repayment_months+
-    " months · "+new Date(application.created_at).toLocaleDateString("en-NG");
-
-   const status=document.createElement("div");
-   status.className="loan-status";
-   status.textContent=formatLoanStatus(application.status);
-
+   const details=document.createElement("div");details.className="activity-bottom";
+   details.textContent="Repayment period: "+application.repayment_months+" months · "+new Date(application.created_at).toLocaleDateString("en-NG");
+   const status=document.createElement("div");status.className="loan-status";status.textContent=formatLoanStatus(application.status);
    card.append(heading,details,status);
-
    if(application.decision_note){
-    const note=document.createElement("div");
-    note.className="activity-bottom";
-    note.textContent="Update: "+application.decision_note;
-    card.append(note);
+    const note=document.createElement("div");note.className="activity-bottom";note.textContent="Update: "+application.decision_note;card.append(note);
    }
-
    target.append(card);
   });
-
  }catch(error){
   console.error("Loan history error:",error);
-  target.className="empty";
-  target.textContent="Could not load applications: "+error.message;
+  target.className="empty";target.textContent="Could not load applications: "+error.message;
  }
 }
 
 async function logout(){
  await db.auth.signOut();
- currentUser=null;currentWallet=null;
- actualBalanceText="";balanceHidden=false;
+ currentUser=null;currentWallet=null;actualBalanceText="";balanceHidden=false;
  document.getElementById("ceoIdentity").classList.remove("visible");
  document.getElementById("ceoLabel").classList.remove("visible");
  document.getElementById("homeTop").classList.remove("ceo-mode");
@@ -753,8 +582,7 @@ function simulate(message){alert(message)}
 
 db.auth.onAuthStateChange((event,session)=>{
  if(event==="SIGNED_OUT"){
-  currentUser=null;currentWallet=null;
-  actualBalanceText="";balanceHidden=false;
+  currentUser=null;currentWallet=null;actualBalanceText="";balanceHidden=false;
   document.getElementById("ceoIdentity").classList.remove("visible");
   document.getElementById("ceoLabel").classList.remove("visible");
   document.getElementById("homeTop").classList.remove("ceo-mode");
@@ -764,19 +592,11 @@ db.auth.onAuthStateChange((event,session)=>{
 
 (async function initialize(){
  const {data,error}=await db.auth.getSession();
- if(error){
-  setAuthMessage("Unable to check your session. Please sign in again.","error");
-  return;
- }
+ if(error){setAuthMessage("Unable to check your session. Please sign in again.","error");return}
  if(data.session?.user){
   try{await loadDashboard(data.session.user)}
-  catch(error){
-   show("login");
-   setAuthMessage("Your login succeeded, but the wallet could not be loaded: "+error.message,"error");
-  }
- }else{
-  show("login");
- }
+  catch(error){show("login");setAuthMessage("Your login succeeded, but the wallet could not be loaded: "+error.message,"error")}
+ }else{show("login")}
 })();
 </script>
 </body>
