@@ -8,10 +8,7 @@
 <title>Beeperpay | Personal Banking</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-:root{
- --navy:#101d3a;--gold:#d9ad48;--gold2:#f2d68b;
- --bg:#f4f6fa;--ink:#17233b;--muted:#718096;--white:#fff;
-}
+:root{--navy:#101d3a;--gold:#d9ad48;--gold2:#f2d68b;--bg:#f4f6fa;--ink:#17233b;--muted:#718096;--white:#fff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
 button,input,select{font:inherit}
@@ -62,8 +59,6 @@ button{cursor:pointer}
 .balance-actions{display:flex;gap:10px;margin-top:15px}
 .balance-actions button{flex:1}
 button:disabled{opacity:.6;cursor:not-allowed}
-
-/* CEO identity */
 .top.ceo-mode{background:#080a0e;border-bottom:1px solid #9b762b;box-shadow:0 5px 25px #0002}
 .top.ceo-mode .logo{border-color:var(--gold);color:var(--gold)}
 .ceo-identity{display:none;align-items:center;gap:14px;margin-top:19px;padding:17px 15px;background:#050607;border:1px solid #b28a37;border-radius:17px;box-shadow:0 5px 20px #0005}
@@ -96,6 +91,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
  </div>
  <div class="login">
   <div id="authStatus" class="status"></div>
+
   <div id="loginForm">
    <label class="label">Email address</label>
    <input class="field" id="email" type="email" autocomplete="email" placeholder="Enter your email">
@@ -103,8 +99,9 @@ button:disabled{opacity:.6;cursor:not-allowed}
    <input class="field" id="password" type="password" autocomplete="current-password" placeholder="Enter your password">
    <button class="primary" id="loginButton" onclick="signIn()">Sign in</button>
    <button class="secondary" style="margin-top:10px" onclick="showRegister()">Create customer account</button>
-   <a class="forgot-link" href="forgot-password.html">Forgot password?</a>
+   <button type="button" class="forgot-link" onclick="showForgotPassword()" style="background:none;border:0;width:100%;cursor:pointer">Forgot password?</button>
   </div>
+
   <div id="registerForm" style="display:none">
    <h2>Create your account</h2>
    <label class="label">Full name</label>
@@ -118,6 +115,26 @@ button:disabled{opacity:.6;cursor:not-allowed}
    <button class="primary" id="registerButton" onclick="registerCustomer()">Create account</button>
    <button class="secondary" style="margin-top:10px" onclick="showLogin()">Back to sign in</button>
   </div>
+
+  <div id="forgotForm" style="display:none">
+   <h2>Reset your password</h2>
+   <p class="muted">Enter your registered email address. We'll send you a password reset link.</p>
+   <label class="label">Email address</label>
+   <input class="field" id="resetEmail" type="email" autocomplete="email" placeholder="Enter your registered email">
+   <button class="primary" id="resetButton" onclick="sendResetEmail()">Send reset link</button>
+   <button class="secondary" style="margin-top:10px" onclick="showLogin()">Back to sign in</button>
+  </div>
+
+  <div id="updatePasswordForm" style="display:none">
+   <h2>Create a new password</h2>
+   <p class="muted">Choose a new password for your Beeperpay account.</p>
+   <label class="label">New password</label>
+   <input class="field" id="newPassword" type="password" autocomplete="new-password" placeholder="At least 8 characters">
+   <label class="label">Confirm new password</label>
+   <input class="field" id="confirmNewPassword" type="password" autocomplete="new-password" placeholder="Enter password again">
+   <button class="primary" id="updatePasswordButton" onclick="saveNewPassword()">Update password</button>
+  </div>
+
   <div class="notice">Use your registered Beeperpay customer email and password. Never share your password, transaction PIN, BVN or NIN.</div>
  </div>
 </section>
@@ -134,9 +151,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
   <div class="welcome">Good day, <span id="customerName">Customer</span></div>
   <div id="ceoIdentity" class="ceo-identity">
    <div class="ceo-crown">
-    <svg viewBox="0 0 64 64" aria-label="Gold crown">
-     <path d="M8 18l13 12 11-19 11 19 13-12-5 31H13L8 18zm6 35h36v5H14z"/>
-    </svg>
+    <svg viewBox="0 0 64 64" aria-label="Gold crown"><path d="M8 18l13 12 11-19 11 19 13-12-5 31H13L8 18zm6 35h36v5H14z"/></svg>
    </div>
    <div class="ceo-details">
     <div class="ceo-name">Joel Solomon</div>
@@ -309,6 +324,7 @@ let currentUser=null;
 let currentWallet=null;
 let balanceHidden=false;
 let actualBalanceText="";
+let passwordRecoveryActive=false;
 
 function isCEO(user){
  return (user?.email||"").trim().toLowerCase()===CEO_EMAIL;
@@ -343,15 +359,105 @@ function clearAuthMessage(){
  box.textContent="";
  box.className="status";
 }
+function hideAuthForms(){
+ ["loginForm","registerForm","forgotForm","updatePasswordForm"].forEach(id=>{
+  document.getElementById(id).style.display="none";
+ });
+}
 function showRegister(){
  clearAuthMessage();
- document.getElementById("loginForm").style.display="none";
+ hideAuthForms();
  document.getElementById("registerForm").style.display="block";
 }
 function showLogin(){
- clearAuthMessage();
- document.getElementById("registerForm").style.display="none";
+ hideAuthForms();
  document.getElementById("loginForm").style.display="block";
+ clearAuthMessage();
+}
+function showForgotPassword(){
+ clearAuthMessage();
+ hideAuthForms();
+ document.getElementById("forgotForm").style.display="block";
+ const email=document.getElementById("email").value.trim();
+ if(email)document.getElementById("resetEmail").value=email;
+}
+function showPasswordUpdate(){
+ passwordRecoveryActive=true;
+ hideAuthForms();
+ document.getElementById("updatePasswordForm").style.display="block";
+ clearAuthMessage();
+ show("login");
+}
+
+async function sendResetEmail(){
+ const email=document.getElementById("resetEmail").value.trim();
+ const button=document.getElementById("resetButton");
+
+ if(!email){
+  setAuthMessage("Enter your registered email address.","error");
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent="Sending...";
+ clearAuthMessage();
+
+ try{
+  const redirectUrl=window.location.origin+window.location.pathname+"?reset=1";
+  const {error}=await db.auth.resetPasswordForEmail(email,{
+   redirectTo:redirectUrl
+  });
+  if(error)throw error;
+
+  setAuthMessage("If an account exists for this email, a password reset link will be sent. Check your inbox and spam folder.","success");
+ }catch(error){
+  setAuthMessage(error.message||"Could not send the reset email.","error");
+ }finally{
+  button.disabled=false;
+  button.textContent="Send reset link";
+ }
+}
+
+async function saveNewPassword(){
+ const password=document.getElementById("newPassword").value;
+ const confirm=document.getElementById("confirmNewPassword").value;
+ const button=document.getElementById("updatePasswordButton");
+
+ if(password.length<8){
+  setAuthMessage("Your new password must contain at least 8 characters.","error");
+  return;
+ }
+ if(password!==confirm){
+  setAuthMessage("The passwords do not match.","error");
+  return;
+ }
+ if(!passwordRecoveryActive){
+  setAuthMessage("Please open the password reset link sent to your email before changing your password.","error");
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent="Updating...";
+
+ try{
+  const {error}=await db.auth.updateUser({password});
+  if(error)throw error;
+
+  passwordRecoveryActive=false;
+  await db.auth.signOut();
+  hideAuthForms();
+  document.getElementById("loginForm").style.display="block";
+  setAuthMessage("Your password has been updated. You can now sign in using your new password.","success");
+  document.getElementById("password").value="";
+  document.getElementById("newPassword").value="";
+  document.getElementById("confirmNewPassword").value="";
+  window.history.replaceState({},document.title,window.location.pathname);
+ }catch(error){
+  setAuthMessage(error.message||"Unable to update your password. Please request a new reset link.","error");
+ }finally{
+  button.disabled=false;
+  button.textContent="Update password";
+ }
 }
 
 async function signIn(){
@@ -581,6 +687,11 @@ async function logout(){
 function simulate(message){alert(message)}
 
 db.auth.onAuthStateChange((event,session)=>{
+ if(event==="PASSWORD_RECOVERY"){
+  passwordRecoveryActive=true;
+  showPasswordUpdate();
+  return;
+ }
  if(event==="SIGNED_OUT"){
   currentUser=null;currentWallet=null;actualBalanceText="";balanceHidden=false;
   document.getElementById("ceoIdentity").classList.remove("visible");
@@ -593,10 +704,26 @@ db.auth.onAuthStateChange((event,session)=>{
 (async function initialize(){
  const {data,error}=await db.auth.getSession();
  if(error){setAuthMessage("Unable to check your session. Please sign in again.","error");return}
+
+ const isResetLink=new URLSearchParams(window.location.search).get("reset")==="1";
+
+ if(isResetLink){
+  if(data.session){
+   passwordRecoveryActive=true;
+   showPasswordUpdate();
+  }else{
+   showLogin();
+   setAuthMessage("Please open the latest password reset link from your email. If it has expired, request another one.","error");
+  }
+  return;
+ }
+
  if(data.session?.user){
   try{await loadDashboard(data.session.user)}
   catch(error){show("login");setAuthMessage("Your login succeeded, but the wallet could not be loaded: "+error.message,"error")}
- }else{show("login")}
+ }else{
+  show("login");
+ }
 })();
 </script>
 </body>
