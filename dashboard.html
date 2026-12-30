@@ -119,7 +119,7 @@ main{max-width:650px;margin:auto;padding:20px 17px}
 .copy-btn{
  width:100%;padding:15px;border-radius:14px;border:1px solid #fff0bd80;
  color:#172238;font-size:12px;font-weight:900;letter-spacing:1px;
- background:linear-gradient(135deg,#fff0bd,#c49a4c)
+ background:linear-gradient(135deg,#fff0bd,#c49a4c);cursor:pointer
 }
 .notice{
  margin-top:13px;padding:13px;border-radius:13px;color:#f3dba5;
@@ -139,6 +139,28 @@ main{max-width:650px;margin:auto;padding:20px 17px}
 .bottom-nav span{display:block;font-size:22px;margin-bottom:5px}
 .bottom-nav .active{color:var(--gold2)}
 footer{padding:24px 12px;color:#8f9db1;text-align:center;font-size:10px;line-height:1.8}
+
+/* BUSINESS ACCOUNT */
+.business-input{
+ width:100%;padding:15px;margin:9px 0 15px;
+ border-radius:13px;background:#ffffff12;
+ border:1px solid #d8b56855;color:white;font-size:14px;
+ outline:none
+}
+.business-input:focus{border-color:var(--gold)}
+.business-input::placeholder{color:#9ba9bd}
+.business-number{
+ color:var(--gold2);font-size:24px;font-weight:850;
+ letter-spacing:2px;overflow-wrap:anywhere
+}
+.business-status{
+ display:inline-block;padding:7px 12px;border-radius:20px;
+ background:#d8b56818;border:1px solid #d8b56855;
+ color:var(--gold2);font-size:11px;font-weight:800
+}
+#businessMessage{font-size:12px;line-height:1.6;color:var(--gold2)}
+[hidden]{display:none!important}
+
 @media(max-width:370px){
  .action-grid{grid-template-columns:repeat(3,1fr)}
  .balance-line h1{font-size:27px}
@@ -198,7 +220,6 @@ footer{padding:24px 12px;color:#8f9db1;text-align:center;font-size:10px;line-hei
   <a class="action" href="transfer.html"><div class="symbol">🏦</div><strong>To Bank</strong></a>
   <a class="action" href="beeperpay-transfer.html"><div class="symbol">🔄</div><strong>To Beeperpay</strong></a>
 
-  <!-- BEEPERPAY CARDS: VIRTUAL AND PHYSICAL -->
   <a class="action" href="card.html">
    <div class="symbol">💳</div>
    <strong>Cards</strong>
@@ -214,8 +235,8 @@ footer{padding:24px 12px;color:#8f9db1;text-align:center;font-size:10px;line-hei
 
  <div class="section-head"><h3>More Services</h3></div>
  <div class="action-grid">
-  <button class="action" onclick="comingSoon('Airtime')"><div class="symbol">📱</div><strong>Airtime</strong><small>Coming soon</small></button>
-  <button class="action" onclick="comingSoon('Data')"><div class="symbol">🌐</div><strong>Data</strong><small>Coming soon</small></button>
+  <a class="action" href="airtime.html"><div class="symbol">📱</div><strong>Airtime</strong></a>
+  <a class="action" href="data.html"><div class="symbol">🌐</div><strong>Data</strong></a>
   <button class="action" onclick="comingSoon('Betting')"><div class="symbol">🎮</div><strong>Betting</strong><small>Coming soon</small></button>
   <button class="action" onclick="comingSoon('Electricity')"><div class="symbol">💡</div><strong>Electricity</strong><small>Coming soon</small></button>
   <a class="action" href="support.html"><div class="symbol">🎧</div><strong>Support</strong></a>
@@ -233,17 +254,69 @@ footer{padding:24px 12px;color:#8f9db1;text-align:center;font-size:10px;line-hei
   <button onclick="comingSoon('Data deals')">Explore</button>
  </div>
 
+ <!-- BUSINESS ACCOUNT SECTION -->
+ <div class="section-head" id="businessSection">
+  <h3>My Business Account</h3>
+ </div>
+
+ <div class="receive-card">
+  <p>Keep your personal account and business account under one Beeperpay login.</p>
+
+  <div id="businessRegistrationForm">
+   <p><strong>Register your business</strong></p>
+   <input
+    class="business-input"
+    id="businessName"
+    type="text"
+    maxlength="100"
+    placeholder="Enter your business name"
+    autocomplete="organization"
+   >
+   <button class="copy-btn" id="registerBusiness" type="button">
+    REGISTER BUSINESS
+   </button>
+  </div>
+
+  <div id="businessAccountResult" hidden>
+   <p><strong>Business Name:</strong><br>
+    <span id="businessDisplayName"></span>
+   </p>
+
+   <p><strong>Business Account Number:</strong><br>
+    <span class="business-number" id="businessDisplayNumber"></span>
+   </p>
+
+   <p><strong>Account Status:</strong><br>
+    <span class="business-status" id="businessDisplayStatus"></span>
+   </p>
+
+   <button class="copy-btn" id="copyBusinessNumber" type="button">
+    COPY BUSINESS NUMBER
+   </button>
+  </div>
+
+  <p id="businessMessage" aria-live="polite"></p>
+
+  <div class="notice">
+   This number is currently an internal Beeperpay business identifier.
+   It is not yet a bank-issued account number and cannot receive external
+   bank transfers. Activation and external transfers require approval
+   and integration with an authorised financial partner.
+  </div>
+ </div>
+
  <div class="section-head" id="receiveSection"><h3>Receive Money</h3></div>
  <div class="receive-card">
-  <p><strong>Account Name:</strong><br><span id="receiveName">Loading...</span></p>
+  <p><strong>Personal Account Name:</strong><br><span id="receiveName">Loading...</span></p>
   <p><strong>Email Address:</strong><br><span id="receiveEmail">Loading...</span></p>
-  <p><strong>Phone Number:</strong><br><span id="receivePhone">Loading...</span></p>
-  <p><strong>Beeperpay Account Number:</strong><br>Not yet assigned</p>
+  <p><strong>Personal Phone Account Number:</strong><br><span id="receivePhone">Loading...</span></p>
+  <p><strong>External Bank Account Number:</strong><br>Not yet assigned</p>
   <button class="copy-btn" id="copyDetails">COPY MY DETAILS</button>
   <p id="copyMessage"></p>
   <div class="notice">
-   Demo information only. Incoming payments and real bank transfers are not currently enabled.
-   Do not send real funds to these details.
+   Demo information only. Your phone number is your Beeperpay personal
+   identifier. It is not yet a bank-issued account number. Do not send
+   real funds to these details.
   </div>
  </div>
 
@@ -275,6 +348,8 @@ const client = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 const DEMO_BALANCE = 0;
 let balanceVisible = false;
 let customerDetails = {name:"",email:"",phone:""};
+let currentUser = null;
+let currentBusinessNumber = "";
 
 const money = value => "₦" + (Number(value)||0).toLocaleString("en-NG",{
  minimumFractionDigits:2,maximumFractionDigits:2
@@ -306,6 +381,123 @@ function comingSoon(service){
  alert(service + " is coming soon to Beeperpay.");
 }
 
+function showBusinessAccount(account){
+ currentBusinessNumber = account.business_account_number || "";
+
+ document.getElementById("businessDisplayName").textContent =
+  account.business_name || "Business";
+
+ document.getElementById("businessDisplayNumber").textContent =
+  currentBusinessNumber || "Not assigned";
+
+ document.getElementById("businessDisplayStatus").textContent =
+  account.account_status || "PENDING";
+
+ document.getElementById("businessRegistrationForm").hidden = true;
+ document.getElementById("businessAccountResult").hidden = false;
+}
+
+async function loadBusinessAccount(){
+ const message = document.getElementById("businessMessage");
+
+ const {data,error} = await client
+  .from("business_accounts")
+  .select("business_name,business_account_number,account_status,created_at")
+  .eq("owner_id",currentUser.id)
+  .order("created_at",{ascending:true})
+  .limit(1);
+
+ if(error){
+  message.textContent = "Unable to load your business account: " + error.message;
+  return;
+ }
+
+ if(data && data.length > 0){
+  showBusinessAccount(data[0]);
+ }else{
+  document.getElementById("businessRegistrationForm").hidden = false;
+  document.getElementById("businessAccountResult").hidden = true;
+ }
+}
+
+document.getElementById("registerBusiness").addEventListener("click",async()=>{
+ const button = document.getElementById("registerBusiness");
+ const message = document.getElementById("businessMessage");
+ const nameInput = document.getElementById("businessName");
+ const businessName = nameInput.value.trim();
+
+ if(!currentUser){
+  message.textContent = "Please sign in again.";
+  return;
+ }
+
+ if(businessName.length < 2){
+  message.textContent = "Please enter a valid business name.";
+  return;
+ }
+
+ button.disabled = true;
+ button.textContent = "REGISTERING...";
+ message.textContent = "Creating your business account...";
+
+ try{
+  // Check whether this customer already has a business account.
+  const {data:existing,error:checkError} = await client
+   .from("business_accounts")
+   .select("business_name,business_account_number,account_status,created_at")
+   .eq("owner_id",currentUser.id)
+   .order("created_at",{ascending:true})
+   .limit(1);
+
+  if(checkError) throw checkError;
+
+  if(existing && existing.length > 0){
+   showBusinessAccount(existing[0]);
+   message.textContent = "You already have a business account.";
+   return;
+  }
+
+  // The database trigger generates the business number
+  // and forces the account status to PENDING.
+  const {data,error} = await client
+   .from("business_accounts")
+   .insert({
+    owner_id:currentUser.id,
+    business_name:businessName
+   })
+   .select("business_name,business_account_number,account_status")
+   .single();
+
+  if(error) throw error;
+
+  showBusinessAccount(data);
+  message.textContent = "Business registration submitted successfully. Your account is pending approval.";
+
+ }catch(error){
+  console.error("Business registration error:",error);
+  message.textContent = "Registration failed: " + (error.message || "Please try again.");
+ }finally{
+  button.disabled = false;
+  button.textContent = "REGISTER BUSINESS";
+ }
+});
+
+document.getElementById("copyBusinessNumber").addEventListener("click",async()=>{
+ const message = document.getElementById("businessMessage");
+
+ if(!currentBusinessNumber){
+  message.textContent = "No business number is available.";
+  return;
+ }
+
+ try{
+  await navigator.clipboard.writeText(currentBusinessNumber);
+  message.textContent = "Business number copied successfully.";
+ }catch(error){
+  message.textContent = "Copy unavailable. Please copy the number manually.";
+ }
+});
+
 async function loadDashboard(){
  const {data:{user},error} = await client.auth.getUser();
 
@@ -313,6 +505,8 @@ async function loadDashboard(){
   window.location.href = "login.html";
   return;
  }
+
+ currentUser = user;
 
  const metadata = user.user_metadata || {};
  const name = metadata.full_name || "Customer";
@@ -340,6 +534,8 @@ async function loadDashboard(){
 
  document.getElementById("verificationStatus").textContent =
   profile?.verification_status || (profileError ? "Unable to load" : "Not available");
+
+ await loadBusinessAccount();
 
  const key = "beeperpay_demo_transactions_" + user.id;
  let records = [];
@@ -383,16 +579,16 @@ async function loadDashboard(){
 
 document.getElementById("copyDetails").addEventListener("click",async()=>{
  const text =
-  "BEEPERPAY DEMO CUSTOMER DETAILS\n" +
+  "BEEPERPAY PERSONAL ACCOUNT DETAILS\n" +
   "Account Name: " + customerDetails.name + "\n" +
   "Email: " + customerDetails.email + "\n" +
-  "Phone: " + customerDetails.phone + "\n" +
-  "Account Number: Not yet assigned\n" +
+  "Personal Phone Account Identifier: " + customerDetails.phone + "\n" +
+  "External Bank Account Number: Not yet assigned\n" +
   "Demo only - no real payments enabled.";
 
  try{
   await navigator.clipboard.writeText(text);
-  document.getElementById("copyMessage").textContent = "Customer details copied successfully.";
+  document.getElementById("copyMessage").textContent = "Personal details copied successfully.";
  }catch(error){
   document.getElementById("copyMessage").textContent = "Copy unavailable. Please copy the details manually.";
  }
