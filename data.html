@@ -3,249 +3,269 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07152e">
-<title>Buy Data | Beeperpay</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beeperpay | Buy Data</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
+:root{--navy:#071426;--panel:#10233b;--gold:#d8b568;--muted:#a9b6c7;--white:#fff}
 *{box-sizing:border-box}
-body{margin:0;font-family:-apple-system,BlinkMacSystemFont,sans-serif;background:#f3f5f9;color:#101d35}
-.header{background:linear-gradient(135deg,#07152e,#183459);color:white;padding:24px 20px 65px;border-radius:0 0 30px 30px}
-.back{color:white;text-decoration:none;display:inline-block;margin-bottom:20px}
-.brand{color:#e7c77e;font-size:21px;font-weight:800;letter-spacing:2px}
-.header h1{font-size:29px;margin:22px 0 6px}
-.header p{color:#c1ccdc;font-size:14px}
-.container{max-width:520px;margin:-40px auto 30px;padding:0 16px}
-.card{background:white;padding:22px;border-radius:22px;margin-bottom:16px;box-shadow:0 8px 30px #1023450d}
-h3{font-size:15px;margin:0 0 16px}
-.networks{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.network{background:#f8f9fc;border:2px solid transparent;border-radius:15px;padding:12px 2px;cursor:pointer;color:#101d35;font-size:11px;font-weight:600}
-.network.active{border-color:#c7a45c;background:#fff9ec}
-.logo{width:44px;height:44px;border-radius:50%;display:flex;justify-content:center;align-items:center;margin:0 auto 8px;font-weight:900;font-size:12px}
-.mtn{background:#ffcc00;color:#111}
-.airtel{background:#e60026;color:white}
-.glo{background:#159b38;color:white}
-.mobile9{background:#006b45;color:white}
-label{display:block;font-size:13px;font-weight:600;margin:22px 0 9px}
-input,select{width:100%;padding:15px;border:1px solid #dce2eb;background:#f8f9fc;border-radius:13px;font-size:15px}
-.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.plan{padding:14px 11px;border:2px solid #eef0f5;background:#f8f9fc;border-radius:14px;text-align:left;cursor:pointer;color:#101d35}
-.plan.active{border-color:#c7a45c;background:#fff9ec}
-.plan strong{display:block;font-size:14px;margin-bottom:7px}
-.plan small{display:block;color:#78849a;line-height:1.5}
-.summary{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}
-.total{font-size:24px;font-weight:800}
-.purchase{width:100%;padding:17px;border:0;border-radius:15px;background:linear-gradient(135deg,#bfa05b,#eed69b);color:#07152e;font-size:16px;font-weight:800;opacity:.65;cursor:not-allowed}
-.notice{background:#fff8e8;border:1px solid #eddbb1;padding:14px;border-radius:13px;font-size:12px;line-height:1.6;margin-top:16px}
-.status{font-size:13px;line-height:1.5;color:#53647c;margin-bottom:12px}
-.footer{text-align:center;color:#8590a3;font-size:12px;line-height:1.8}
-.empty{padding:20px;background:#f8f9fc;border-radius:12px;color:#66748a;font-size:13px;text-align:center}
+body{margin:0;background:linear-gradient(160deg,#071426,#0b1d32);color:var(--white);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh}
+header{padding:25px 20px 15px;text-align:center}
+.logo{font-size:27px;font-weight:800;letter-spacing:2px;color:var(--gold)}
+.subtitle{color:var(--muted);font-size:14px;margin-top:7px}
+main{max-width:520px;margin:auto;padding:12px 18px 35px}
+.card{background:rgba(16,35,59,.94);border:1px solid rgba(216,181,104,.2);border-radius:20px;padding:20px;margin-bottom:16px;box-shadow:0 12px 30px #0002}
+h2{font-size:19px;margin:0 0 7px}
+.small{font-size:13px;color:var(--muted);line-height:1.5}
+label{display:block;font-size:13px;color:#d7dfeb;margin:17px 0 9px}
+.networks{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.network{border:1px solid #34475e;background:#0a1a2d;color:white;border-radius:13px;padding:14px 10px;font-size:14px;font-weight:700}
+.network.active{border:1px solid var(--gold);background:#26344a;color:var(--gold)}
+input,select{width:100%;padding:15px;border:1px solid #34475e;border-radius:12px;background:#09192b;color:white;font-size:15px;outline:none}
+input:focus,select:focus{border-color:var(--gold)}
+.plan-list{display:grid;gap:9px;margin-top:12px;max-height:390px;overflow:auto}
+.plan{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:14px;border:1px solid #34475e;background:#0a1a2d;border-radius:13px;color:white;width:100%}
+.plan.active{border-color:var(--gold);background:#1b3048}
+.plan-name{font-weight:650;font-size:14px;line-height:1.4}
+.plan-type{font-size:11px;color:var(--muted);margin-top:5px}
+.price{font-weight:750;color:var(--gold);white-space:nowrap}
+.summary{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid #ffffff12;font-size:14px}
+.summary:last-child{border:0}
+.summary span:first-child{color:var(--muted)}
+.total{font-size:18px;font-weight:800;color:var(--gold)}
+.purchase{width:100%;margin-top:17px;padding:16px;border:0;border-radius:13px;background:#4b5665;color:#d4d9df;font-size:15px;font-weight:750}
+.status{padding:12px;border-radius:11px;background:#0a1a2d;color:var(--muted);font-size:13px;line-height:1.5}
+.notice{border:1px solid #806a3c;background:#302a1b;color:#f0dcae;padding:13px;border-radius:12px;font-size:12px;line-height:1.6;margin-top:15px}
+.hidden{display:none}
+footer{text-align:center;color:#8190a4;font-size:11px;padding:15px}
 </style>
 </head>
 <body>
-<header class="header">
-<a class="back" href="./">❮ Back to Home</a>
-<div class="brand">BEEPERPAY</div>
-<h1>Buy Data</h1>
-<p>Choose your network and a live data bundle.</p>
+<header>
+  <div class="logo">BEEPERPAY</div>
+  <div class="subtitle">Buy Data · Choose your network and a live data bundle.</div>
 </header>
 
-<main class="container">
-<section class="card">
-<h3>Select Network</h3>
-<div class="networks">
-<button type="button" class="network active" onclick="selectNetwork('MTN')"><span class="logo mtn">MTN</span>MTN</button>
-<button type="button" class="network" onclick="selectNetwork('Airtel')"><span class="logo airtel">airtel</span>Airtel</button>
-<button type="button" class="network" onclick="selectNetwork('Glo')"><span class="logo glo">glo</span>Glo</button>
-<button type="button" class="network" onclick="selectNetwork('9mobile')"><span class="logo mobile9">9</span>9mobile</button>
-</div>
+<main>
+  <section class="card">
+    <h2>Select Network</h2>
+    <p class="small">Choose the mobile network for your data subscription.</p>
+    <div class="networks" id="networks">
+      <button class="network active" data-network="MTN">MTN</button>
+      <button class="network" data-network="Airtel">Airtel</button>
+      <button class="network" data-network="Glo">Glo</button>
+      <button class="network" data-network="m_9mobile">t2mobile / 9mobile</button>
+    </div>
 
-<label for="phone">Phone Number</label>
-<input id="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="08012345678" oninput="this.value=this.value.replace(/[^0-9]/g,'')">
-</section>
+    <label for="phone">Phone Number</label>
+    <input id="phone" type="tel" inputmode="numeric" maxlength="11" placeholder="Enter 11-digit phone number">
+    
+    <label for="category">Data category</label>
+    <select id="category">
+      <option value="ALL">All data plans</option>
+      <option value="SME">SME Data</option>
+      <option value="DIRECT">Direct Data</option>
+    </select>
+  </section>
 
-<section class="card">
-<h3>Choose Data Plan</h3>
-<p class="status" id="catalogueStatus">Checking your Beeperpay session...</p>
-<label for="typeFilter">Data category</label>
-<select id="typeFilter" onchange="renderPlans()">
-<option value="ALL">All data plans</option>
-<option value="SME">SME Data</option>
-<option value="DIRECT">Direct Data</option>
-</select>
-<div style="height:14px"></div>
-<div class="plans" id="plans">
-<div class="empty">Loading live provider plans...</div>
-</div>
-</section>
+  <section class="card">
+    <h2>Choose Data Plan</h2>
+    <p class="small" id="planInfo">Loading provider catalogue...</p>
+    <div id="planList" class="plan-list"></div>
+    <div id="empty" class="status hidden">No plans found for this selection.</div>
+  </section>
 
-<section class="card">
-<div class="summary">
-<span>Network</span><strong id="networkName">MTN</strong>
-</div>
-<div class="summary">
-<span>Selected plan</span><strong id="planName">Not selected</strong>
-</div>
-<div class="summary">
-<span>Provider price</span><span class="total" id="total">₦0.00</span>
-</div>
-<button class="purchase" disabled>Data Purchase Coming Soon</button>
-<div class="notice">
-🔒 Live provider catalogue connected. Purchases remain disabled while we complete payment, wallet, transaction and security testing. No money will be deducted.
-</div>
-</section>
+  <section class="card">
+    <h2>Order Summary</h2>
+    <div class="summary"><span>Network</span><strong id="summaryNetwork">MTN</strong></div>
+    <div class="summary"><span>Phone number</span><strong id="summaryPhone">Not entered</strong></div>
+    <div class="summary"><span>Selected plan</span><strong id="summaryPlan">Not selected</strong></div>
+    <div class="summary"><span>Provider price</span><strong class="total" id="summaryPrice">₦0.00</strong></div>
+    <button class="purchase" disabled>🔒 Purchases not enabled yet</button>
+    <div class="notice">
+      Live provider catalogue connected. Purchases remain disabled while we complete payment, wallet, transaction and security testing. No money will be deducted.
+    </div>
+  </section>
 
-<div class="footer">
-🔒 Secure by design<br>
-BEEPERPAY<br>
-Your money. Your future. Our priority.
-</div>
+  <div id="status" class="status">Connecting to Beeperpay catalogue...</div>
+  <footer>Your money. Your future. Our priority.</footer>
 </main>
 
 <script>
-const SUPABASE_URL="https://wrjvcvxswdojpxzcwyqw.supabase.co";
-const SUPABASE_KEY="sb_publishable_zTksapAhIoJp_0-9w1twlQ_j7WECGcv";
-const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const SUPABASE_URL = "https://wrjvcvxswdojpxzcwyqw.supabase.co";
+const SUPABASE_KEY = "sb_publishable_zTksapAhIoJp_0-9w1twlQ_j7WECGcv";
 
-let catalogues=null;
-let selectedNetwork="MTN";
-let selectedPlan=null;
+const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-const networkAliases={
-"MTN":"MTN",
-"Airtel":"Airtel",
-"Glo":"Glo",
-"9mobile":"m_9mobile",
-"t2mobile":"m_9mobile"
+const networkLabels = {
+  MTN: "MTN",
+  Airtel: "Airtel",
+  Glo: "Glo",
+  m_9mobile: "t2mobile / 9mobile"
 };
 
-function money(value){
-return Number(value).toLocaleString("en-NG",{
-style:"currency",currency:"NGN",
-minimumFractionDigits:2
+let currentNetwork = "MTN";
+let allPlans = {};
+let selectedPlan = null;
+
+const $ = id => document.getElementById(id);
+
+function money(value) {
+  const amount = Number(value);
+  return Number.isFinite(amount)
+    ? "₦" + amount.toLocaleString("en-NG", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      })
+    : "Price unavailable";
+}
+
+function setStatus(message) {
+  $("status").textContent = message;
+}
+
+function renderPlans() {
+  const list = $("planList");
+  const category = $("category").value;
+  list.innerHTML = "";
+  selectedPlan = null;
+  updateSummary();
+
+  const plans = allPlans[currentNetwork] || [];
+  const filtered = plans.filter(plan =>
+    category === "ALL" || plan.DATA_TYPE === category
+  );
+
+  $("planInfo").textContent =
+    filtered.length + " provider plans available for " +
+    networkLabels[currentNetwork] + ".";
+
+  $("empty").classList.toggle("hidden", filtered.length > 0);
+
+  filtered.forEach(plan => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "plan";
+
+    const name = document.createElement("div");
+    const planName = document.createElement("div");
+    planName.className = "plan-name";
+    planName.textContent = plan.PRODUCT_NAME || "Data plan";
+
+    const type = document.createElement("div");
+    type.className = "plan-type";
+    type.textContent = (plan.DATA_TYPE || "DATA") + " · Provider plan";
+
+    name.append(planName, type);
+
+    const price = document.createElement("div");
+    price.className = "price";
+    price.textContent = money(plan.PRODUCT_AMOUNT);
+
+    button.append(name, price);
+
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".plan").forEach(item =>
+        item.classList.remove("active")
+      );
+      button.classList.add("active");
+      selectedPlan = plan;
+      updateSummary();
+    });
+
+    list.appendChild(button);
+  });
+}
+
+function updateSummary() {
+  $("summaryNetwork").textContent = networkLabels[currentNetwork];
+  $("summaryPhone").textContent =
+    $("phone").value.trim() || "Not entered";
+  $("summaryPlan").textContent =
+    selectedPlan ? selectedPlan.PRODUCT_NAME : "Not selected";
+  $("summaryPrice").textContent =
+    selectedPlan ? money(selectedPlan.PRODUCT_AMOUNT) : "₦0.00";
+}
+
+document.querySelectorAll(".network").forEach(button => {
+  button.addEventListener("click", () => {
+    currentNetwork = button.dataset.network;
+    document.querySelectorAll(".network").forEach(item =>
+      item.classList.toggle("active", item === button)
+    );
+    renderPlans();
+  });
 });
-}
 
-function selectNetwork(network){
-selectedNetwork=network;
-selectedPlan=null;
+$("category").addEventListener("change", renderPlans);
+$("phone").addEventListener("input", updateSummary);
 
-document.querySelectorAll(".network").forEach(button=>{
-button.classList.toggle(
-"active",
-button.textContent.trim().toLowerCase().includes(
-network==="9mobile"?"9mobile":network.toLowerCase()
-)
-);
-});
+async function loadCatalogues() {
+  setStatus("Checking your Beeperpay sign-in...");
 
-document.getElementById("networkName").textContent=network;
-document.getElementById("planName").textContent="Not selected";
-document.getElementById("total").textContent="₦0.00";
+  try {
+    const { data: sessionData, error: sessionError } =
+      await client.auth.getSession();
 
-renderPlans();
-}
+    if (sessionError) throw sessionError;
 
-function getPlans(){
-if(!catalogues)return [];
+    if (!sessionData.session) {
+      setStatus("Please sign in to Beeperpay first, then reopen this page.");
+      $("planInfo").textContent = "Sign-in required.";
+      return;
+    }
 
-const key=networkAliases[selectedNetwork];
-const networkPlans=catalogues.data_plans?.[key];
+    setStatus("Loading live data plans from provider...");
 
-if(!Array.isArray(networkPlans))return [];
+    const { data, error } = await client.functions.invoke(
+      "nellobyte-catalogues",
+      { method: "GET" }
+    );
 
-return networkPlans.flatMap(group=>
-Array.isArray(group.PRODUCT)?group.PRODUCT:[]
-);
-}
+    if (error) throw error;
+    if (!data || !data.success || !data.catalogues) {
+      throw new Error(data?.message || "Catalogue response was incomplete.");
+    }
 
-function renderPlans(){
-const container=document.getElementById("plans");
-const filter=document.getElementById("typeFilter").value;
+    // Correct provider response structure:
+    // catalogues.data_plans.MOBILE_NETWORK.NETWORK_KEY[0].PRODUCT
+    const networkPlans =
+      data.catalogues.data_plans?.MOBILE_NETWORK || {};
 
-if(!catalogues){
-container.innerHTML='<div class="empty">Live catalogue not available.</div>';
-return;
-}
+    Object.keys(networkLabels).forEach(key => {
+      const networkEntry = networkPlans[key];
+      allPlans[key] =
+        Array.isArray(networkEntry) &&
+        Array.isArray(networkEntry[0]?.PRODUCT)
+          ? networkEntry[0].PRODUCT
+          : [];
+    });
 
-const plans=getPlans().filter(plan=>
-filter==="ALL"||plan.DATA_TYPE===filter
-);
+    renderPlans();
 
-if(!plans.length){
-container.innerHTML='<div class="empty">No plans found for this selection.</div>';
-return;
-}
+    const total = Object.values(allPlans)
+      .reduce((sum, plans) => sum + plans.length, 0);
 
-container.innerHTML="";
+    setStatus(
+      "Live catalogue loaded successfully. " + total +
+      " plans retrieved. Prices are supplied by the provider. No purchase was made."
+    );
 
-plans.forEach(plan=>{
-const button=document.createElement("button");
-button.type="button";
-button.className="plan";
-button.innerHTML=
-"<strong></strong><small></small><small></small>";
+  } catch (error) {
+    console.error("Catalogue error:", error);
+    setStatus(
+      "Could not load live plans. " +
+      (error.message || "Please try again.")
+    );
+    $("planInfo").textContent = "Catalogue could not be loaded.";
+    $("planList").innerHTML = "";
 
-button.querySelector("strong").textContent=plan.PRODUCT_NAME;
-button.querySelectorAll("small")[0].textContent=
-money(plan.PRODUCT_AMOUNT);
-button.querySelectorAll("small")[1].textContent=
-plan.DATA_TYPE+" · Code "+plan.PRODUCT_CODE;
-
-button.addEventListener("click",()=>{
-document.querySelectorAll(".plan").forEach(item=>
-item.classList.remove("active")
-);
-button.classList.add("active");
-selectedPlan=plan;
-document.getElementById("planName").textContent=
-plan.PRODUCT_NAME;
-document.getElementById("total").textContent=
-money(plan.PRODUCT_AMOUNT);
-});
-
-container.appendChild(button);
-});
-}
-
-async function loadCatalogues(){
-const status=document.getElementById("catalogueStatus");
-
-try{
-const {data:sessionData,error:sessionError}=
-await client.auth.getSession();
-
-if(sessionError)throw sessionError;
-
-if(!sessionData.session){
-status.textContent="Please sign in to Beeperpay to load plans.";
-document.getElementById("plans").innerHTML=
-'<div class="empty">Sign in to view live data plans.</div>';
-return;
-}
-
-status.textContent="Loading live data plans securely...";
-
-const {data,error}=await client.functions.invoke(
-"nellobyte-catalogues",
-{method:"GET"}
-);
-
-if(error)throw error;
-
-if(!data?.success||!data.catalogues?.data_plans){
-throw new Error(data?.message||"Catalogue response incomplete.");
-}
-
-catalogues=data.catalogues;
-status.textContent="Live catalogue loaded successfully. Prices are supplied by the provider.";
-renderPlans();
-
-}catch(error){
-status.textContent="Could not load live plans: "+error.message;
-document.getElementById("plans").innerHTML=
-'<div class="empty">Unable to load plans. Please refresh and try again.</div>';
-}
+    const retry = document.createElement("button");
+    retry.className = "network";
+    retry.textContent = "Retry catalogue";
+    retry.addEventListener("click", loadCatalogues);
+    $("planList").appendChild(retry);
+  }
 }
 
 loadCatalogues();
