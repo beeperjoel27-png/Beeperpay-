@@ -14,7 +14,7 @@
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:var(--bg);font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink)}
-button,input{font:inherit}
+button,input,select{font:inherit}
 button{cursor:pointer}
 .app{max-width:520px;min-height:100vh;margin:auto;background:var(--bg);padding-bottom:85px}
 .top{background:var(--navy);color:white;padding:22px 20px 26px;border-radius:0 0 24px 24px}
@@ -41,8 +41,8 @@ button{cursor:pointer}
 .nav button.active{color:var(--navy);font-weight:800}
 .primary{background:var(--navy);color:white;border:0;border-radius:12px;padding:13px 16px;width:100%;font-weight:700}
 .secondary{background:#f4f6fa;color:var(--navy);border:1px solid #e3e8f0;border-radius:12px;padding:12px;width:100%;font-weight:650}
-.field{display:block;width:100%;padding:13px;border:1px solid #dce2ec;border-radius:11px;margin:7px 0 14px;background:#fff}
-.label{font-size:12px;font-weight:700;color:#526078}
+.field{display:block;width:100%;padding:13px;border:1px solid #dce2ec;border-radius:11px;margin:7px 0 14px;background:#fff;color:var(--ink)}
+.label{display:block;font-size:12px;font-weight:700;color:#526078}
 .screen{display:none}
 .screen.active{display:block}
 .notice{background:#fff8e8;color:#805d15;border:1px solid #f2dfb3;border-radius:12px;padding:11px;font-size:12px;margin-top:12px}
@@ -77,6 +77,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .ceo-role{color:var(--gold2);font-size:11px;font-weight:650;margin-top:6px}
 .ceo-label{display:none;color:var(--gold);font-size:9px;font-weight:800;letter-spacing:1.3px;margin-top:3px}
 .ceo-label.visible{display:block}
+.loan-status{display:inline-block;margin-top:9px;padding:6px 10px;border-radius:20px;background:#fff4d8;color:#805d15;font-size:11px;font-weight:800}
 </style>
 </head>
 <body>
@@ -218,11 +219,84 @@ button:disabled{opacity:.6;cursor:not-allowed}
  </div>
 </section>
 
+<!-- PERSONAL LOANS -->
 <section id="loans" class="screen">
- <div class="content"><button class="back" onclick="show('home')">← Back to Home</button>
-  <div class="panel"><h2>Loans</h2><p>Explore a sample loan application journey.</p>
-   <button class="primary" onclick="simulate('Demo loan enquiry only. No loan application was submitted.')">Explore loan application</button>
-   <div class="notice">No credit decision or loan disbursement takes place here.</div>
+ <div class="content">
+  <button class="back" onclick="show('home')">← Back to Home</button>
+
+  <div class="panel">
+   <div class="sectionhead">
+    Personal Loans
+    <span class="pill">APPLICATIONS</span>
+   </div>
+   <p class="muted">Apply for a personal loan and track your application.</p>
+
+   <div id="loanMessage" class="status"></div>
+
+   <form id="loanForm" onsubmit="submitLoanApplication(event)">
+    <label class="label" for="loanAmount">Loan amount (₦)</label>
+    <input class="field" id="loanAmount" type="number"
+      min="1000" step="0.01" required placeholder="e.g. 50000">
+
+    <label class="label" for="loanPurpose">What do you need the loan for?</label>
+    <input class="field" id="loanPurpose" maxlength="300"
+      required placeholder="Explain your loan purpose">
+
+    <label class="label" for="loanMonths">Repayment period</label>
+    <select class="field" id="loanMonths" required>
+     <option value="">Select repayment period</option>
+     <option value="1">1 month</option>
+     <option value="2">2 months</option>
+     <option value="3">3 months</option>
+     <option value="6">6 months</option>
+     <option value="9">9 months</option>
+     <option value="12">12 months</option>
+     <option value="18">18 months</option>
+     <option value="24">24 months</option>
+     <option value="36">36 months</option>
+    </select>
+
+    <label class="label" for="loanIncome">Monthly income (₦)</label>
+    <input class="field" id="loanIncome" type="number"
+      min="1" step="0.01" required placeholder="Your monthly income">
+
+    <label class="label" for="loanIncomeSource">Source of income</label>
+    <select class="field" id="loanIncomeSource" required>
+     <option value="">Select income source</option>
+     <option value="Employment">Employment / Salary</option>
+     <option value="Business">Business</option>
+     <option value="Self-employed">Self-employed</option>
+     <option value="Other">Other</option>
+    </select>
+
+    <label class="label" for="loanDebt">Existing monthly loan repayments (₦)</label>
+    <input class="field" id="loanDebt" type="number"
+      min="0" step="0.01" value="0" required>
+
+    <label style="display:flex;gap:9px;align-items:flex-start;font-size:12px;margin:12px 0">
+     <input type="checkbox" id="loanConsent" required>
+     <span>I confirm that the information supplied is accurate and consent to its use for loan application assessment.</span>
+    </label>
+
+    <button class="primary" id="loanSubmitButton" type="submit">
+     Submit loan application
+    </button>
+   </form>
+
+   <div class="notice">
+    Submitting an application does not guarantee approval or disbursement.
+    Applications are subject to verification, affordability assessment
+    and the lending partner's approval policy.
+   </div>
+  </div>
+
+  <div class="panel">
+   <div class="sectionhead">
+    My loan applications
+    <button class="secondary" style="width:auto;padding:7px 12px"
+      onclick="loadLoanApplications()">Refresh</button>
+   </div>
+   <div id="loanHistory" class="empty">Your applications will appear here.</div>
   </div>
  </div>
 </section>
@@ -291,6 +365,9 @@ function show(id){
  document.getElementById(id).classList.add("active");
  document.getElementById("nav").style.display=id==="login"?"none":"flex";
  document.querySelectorAll(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.screen===id));
+ if(id==="loans" && currentUser){
+  loadLoanApplications();
+ }
  window.scrollTo(0,0);
 }
 
@@ -481,6 +558,183 @@ async function loadLedger(){
  }catch(error){
   document.getElementById("recentActivity").textContent="Could not load wallet activity.";
   document.getElementById("fullActivity").textContent="Could not load wallet activity: "+error.message;
+ }
+}
+
+/* PERSONAL LOAN APPLICATIONS */
+
+function showLoanMessage(message,type="info"){
+ const box=document.getElementById("loanMessage");
+ box.textContent=message;
+ box.className="status show "+type;
+}
+
+function formatLoanStatus(status){
+ const labels={
+  pending:"Pending review",
+  under_review:"Under review",
+  eligible:"Eligible",
+  approved:"Approved",
+  rejected:"Not approved",
+  disbursed:"Disbursed",
+  cancelled:"Cancelled"
+ };
+ return labels[status]||status;
+}
+
+async function submitLoanApplication(event){
+ event.preventDefault();
+
+ if(!currentUser){
+  showLoanMessage("Please sign in before applying.","error");
+  return;
+ }
+
+ const amount=Number(document.getElementById("loanAmount").value);
+ const income=Number(document.getElementById("loanIncome").value);
+ const debt=Number(document.getElementById("loanDebt").value);
+ const purpose=document.getElementById("loanPurpose").value.trim();
+ const months=Number(document.getElementById("loanMonths").value);
+ const incomeSource=document.getElementById("loanIncomeSource").value;
+ const consent=document.getElementById("loanConsent").checked;
+ const button=document.getElementById("loanSubmitButton");
+
+ if(!Number.isFinite(amount)||amount<1000||
+    !Number.isFinite(income)||income<=0||
+    !Number.isFinite(debt)||debt<0||
+    !purpose||purpose.length>300||
+    !incomeSource||!consent||
+    !Number.isInteger(months)||months<1||months>36){
+  showLoanMessage("Please check all application details.","error");
+  return;
+ }
+
+ const amountKobo=Math.round(amount*100);
+ const incomeKobo=Math.round(income*100);
+ const debtKobo=Math.round(debt*100);
+
+ if(!Number.isSafeInteger(amountKobo)||
+    !Number.isSafeInteger(incomeKobo)||
+    !Number.isSafeInteger(debtKobo)){
+  showLoanMessage("One of the amounts is too large.","error");
+  return;
+ }
+
+ button.disabled=true;
+ button.textContent="Submitting application...";
+
+ try{
+  const {data,error}=await db
+   .from("loan_applications")
+   .insert({
+    user_id:currentUser.id,
+    loan_type:"personal",
+    amount_kobo:amountKobo,
+    purpose:purpose,
+    repayment_months:months,
+    monthly_income_kobo:incomeKobo,
+    income_source:incomeSource,
+    existing_monthly_debt_kobo:debtKobo,
+    status:"pending"
+   })
+   .select("id,status,created_at,amount_kobo")
+   .single();
+
+  if(error)throw error;
+
+  document.getElementById("loanForm").reset();
+  document.getElementById("loanDebt").value="0";
+
+  showLoanMessage(
+   "Your application was submitted successfully. Reference: "+data.id,
+   "success"
+  );
+
+  await loadLoanApplications();
+
+ }catch(error){
+  console.error("Loan application error:",error);
+  showLoanMessage(
+   "Application could not be submitted: "+error.message,
+   "error"
+  );
+ }finally{
+  button.disabled=false;
+  button.textContent="Submit loan application";
+ }
+}
+
+async function loadLoanApplications(){
+ const target=document.getElementById("loanHistory");
+
+ if(!currentUser){
+  target.textContent="Please sign in to view your applications.";
+  return;
+ }
+
+ target.className="empty";
+ target.textContent="Loading your applications...";
+
+ try{
+  const {data,error}=await db
+   .from("loan_applications")
+   .select("id,loan_type,amount_kobo,repayment_months,status,created_at,decision_note")
+   .eq("user_id",currentUser.id)
+   .order("created_at",{ascending:false});
+
+  if(error)throw error;
+
+  target.replaceChildren();
+
+  if(!data||data.length===0){
+   target.className="empty";
+   target.textContent="You have not submitted any loan applications yet.";
+   return;
+  }
+
+  target.className="";
+
+  data.forEach(application=>{
+   const card=document.createElement("div");
+   card.className="activity-item";
+
+   const heading=document.createElement("div");
+   heading.className="activity-top";
+
+   const type=document.createElement("span");
+   type.textContent="Personal loan";
+
+   const amount=document.createElement("span");
+   amount.textContent=formatNaira(application.amount_kobo);
+
+   heading.append(type,amount);
+
+   const details=document.createElement("div");
+   details.className="activity-bottom";
+   details.textContent=
+    "Repayment period: "+application.repayment_months+
+    " months · "+new Date(application.created_at).toLocaleDateString("en-NG");
+
+   const status=document.createElement("div");
+   status.className="loan-status";
+   status.textContent=formatLoanStatus(application.status);
+
+   card.append(heading,details,status);
+
+   if(application.decision_note){
+    const note=document.createElement("div");
+    note.className="activity-bottom";
+    note.textContent="Update: "+application.decision_note;
+    card.append(note);
+   }
+
+   target.append(card);
+  });
+
+ }catch(error){
+  console.error("Loan history error:",error);
+  target.className="empty";
+  target.textContent="Could not load applications: "+error.message;
  }
 }
 
