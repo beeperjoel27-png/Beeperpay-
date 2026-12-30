@@ -1,0 +1,376 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buy Airtime | Beeperpay</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: #f4f6fa;
+  color: #101d35;
+}
+
+.header {
+  background: linear-gradient(135deg, #07152e, #183459);
+  color: white;
+  padding: 24px 20px 65px;
+  border-radius: 0 0 30px 30px;
+}
+
+.brand {
+  color: #e7c77e;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.back {
+  color: white;
+  text-decoration: none;
+  display: inline-block;
+  margin-bottom: 20px;
+}
+
+.header h1 {
+  margin: 22px 0 6px;
+  font-size: 29px;
+}
+
+.header p {
+  color: #c1ccdc;
+  font-size: 14px;
+}
+
+.container {
+  max-width: 480px;
+  margin: -40px auto 30px;
+  padding: 0 16px;
+}
+
+.card {
+  background: white;
+  border-radius: 22px;
+  padding: 22px;
+  box-shadow: 0 8px 30px #1023450d;
+  margin-bottom: 16px;
+}
+
+h3 {
+  font-size: 15px;
+  margin: 0 0 16px;
+}
+
+.networks {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.network {
+  background: #f8f9fc;
+  border: 2px solid transparent;
+  border-radius: 15px;
+  padding: 12px 2px;
+  cursor: pointer;
+  color: #101d35;
+  font-weight: 600;
+  font-size: 11px;
+}
+
+.network.active,
+.amount.active {
+  border-color: #c7a45c;
+  background: #fff9ec;
+}
+
+.logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 8px;
+  font-weight: 900;
+  font-size: 12px;
+}
+
+.mtn {
+  background: #ffcc00;
+  color: #111;
+}
+
+.airtel {
+  background: #e60026;
+  color: white;
+}
+
+.glo {
+  background: #159b38;
+  color: white;
+}
+
+.mobile9 {
+  background: #006b45;
+  color: white;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 22px 0 9px;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  border: 1px solid #dce2eb;
+  background: #f8f9fc;
+  border-radius: 13px;
+  font-size: 16px;
+  color: #101d35;
+  outline: none;
+}
+
+input:focus {
+  border-color: #c7a45c;
+}
+
+.amounts {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.amount {
+  padding: 16px 4px;
+  border-radius: 12px;
+  border: 2px solid #eef0f5;
+  background: #f8f9fc;
+  font-weight: 700;
+  color: #101d35;
+  cursor: pointer;
+}
+
+.summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  gap: 10px;
+}
+
+.total {
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.purchase {
+  width: 100%;
+  padding: 17px;
+  border: none;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #bfa05b, #eed69b);
+  color: #07152e;
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.purchase:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.notice {
+  background: #fff8e8;
+  border: 1px solid #eddbb1;
+  padding: 14px;
+  border-radius: 13px;
+  font-size: 12px;
+  line-height: 1.6;
+  margin-top: 16px;
+}
+
+.footer {
+  text-align: center;
+  color: #8590a3;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+</style>
+</head>
+
+<body>
+
+<header class="header">
+  <a class="back" href="./">❮ Back to Home</a>
+
+  <div class="brand">BEEPERPAY</div>
+
+  <h1>Buy Airtime</h1>
+  <p>Recharge your phone in seconds.</p>
+</header>
+
+<main class="container">
+
+  <section class="card">
+    <h3>Select Network</h3>
+
+    <div class="networks">
+
+      <button type="button" class="network"
+        onclick="selectNetwork(this, 'MTN')">
+        <span class="logo mtn">MTN</span>
+        MTN
+      </button>
+
+      <button type="button" class="network"
+        onclick="selectNetwork(this, 'Airtel')">
+        <span class="logo airtel">airtel</span>
+        Airtel
+      </button>
+
+      <button type="button" class="network"
+        onclick="selectNetwork(this, 'Glo')">
+        <span class="logo glo">glo</span>
+        Glo
+      </button>
+
+      <button type="button" class="network"
+        onclick="selectNetwork(this, '9mobile')">
+        <span class="logo mobile9">9</span>
+        9mobile
+      </button>
+
+    </div>
+
+    <label for="phone">Phone Number</label>
+
+    <input
+      id="phone"
+      type="tel"
+      inputmode="numeric"
+      autocomplete="tel"
+      maxlength="11"
+      placeholder="08012345678"
+      oninput="this.value=this.value.replace(/[^0-9]/g,'')"
+    >
+
+    <label for="amount">Airtime Amount</label>
+
+    <div class="amounts">
+      <button class="amount" onclick="selectAmount(this,100)">₦100</button>
+      <button class="amount" onclick="selectAmount(this,200)">₦200</button>
+      <button class="amount" onclick="selectAmount(this,500)">₦500</button>
+      <button class="amount" onclick="selectAmount(this,1000)">₦1,000</button>
+      <button class="amount" onclick="selectAmount(this,2000)">₦2,000</button>
+      <button class="amount" onclick="selectAmount(this,5000)">₦5,000</button>
+    </div>
+
+    <input
+      id="amount"
+      type="number"
+      inputmode="numeric"
+      min="1"
+      step="1"
+      placeholder="Enter custom amount"
+      oninput="customAmount()"
+    >
+
+  </section>
+
+  <section class="card">
+
+    <div class="summary">
+      <span>Selected network</span>
+      <strong id="networkName">Not selected</strong>
+    </div>
+
+    <div class="summary">
+      <span>Airtime amount</span>
+      <span class="total" id="total">₦0.00</span>
+    </div>
+
+    <button class="purchase" disabled>
+      Purchase Coming Soon
+    </button>
+
+    <div class="notice">
+      🔒 Airtime purchases are temporarily unavailable
+      while we complete our provider integration and
+      security testing. No money will be deducted.
+    </div>
+
+  </section>
+
+  <div class="footer">
+    🔒 Secure by design<br>
+    BEEPERPAY<br>
+    Your money. Your future. Our priority.
+  </div>
+
+</main>
+
+<script>
+
+let selectedNetwork = "";
+
+function selectNetwork(button, network) {
+  document.querySelectorAll(".network").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  selectedNetwork = network;
+
+  document.getElementById("networkName").textContent = network;
+}
+
+function selectAmount(button, value) {
+  document.querySelectorAll(".amount").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  button.classList.add("active");
+  document.getElementById("amount").value = value;
+
+  updateTotal();
+}
+
+function customAmount() {
+  document.querySelectorAll(".amount").forEach(item => {
+    item.classList.remove("active");
+  });
+
+  updateTotal();
+}
+
+function updateTotal() {
+  const value = Number(document.getElementById("amount").value);
+
+  const safeValue =
+    Number.isFinite(value) && value > 0 ? value : 0;
+
+  document.getElementById("total").textContent =
+    safeValue.toLocaleString("en-NG", {
+      style: "currency",
+      currency: "NGN"
+    });
+}
+
+</script>
+
+</body>
+</html>
