@@ -1,0 +1,500 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080a0e">
+<title>Beeperpay | CEO Management</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--navy:#101d3a;--gold:#d9ad48;--gold2:#f2d68b;--bg:#f3f5f9;--ink:#17233b;--muted:#718096}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+.app{max-width:1050px;margin:auto;min-height:100vh;padding-bottom:35px}
+header{background:#080a0e;color:white;padding:22px;border-bottom:2px solid #9b762b}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:19px;font-weight:900;letter-spacing:2px;color:var(--gold)}
+.brand small{display:block;color:#ddd;font-size:10px;letter-spacing:1px;margin-top:5px}
+.ceo{color:var(--gold2);font-size:12px;text-align:right}
+main{padding:18px}
+h1{font-size:24px;margin:8px 0}
+h2{font-size:17px;margin:0 0 14px}
+h3{font-size:14px;margin:0 0 8px}
+.muted{color:var(--muted);font-size:12px}
+.panel{background:white;border-radius:17px;padding:18px;margin-bottom:15px;box-shadow:0 4px 18px #1523420a}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:11px;margin:17px 0}
+.metric{background:white;border:1px solid #e8ecf3;border-radius:14px;padding:15px}
+.metric span{font-size:10px;color:var(--muted)}
+.metric strong{display:block;font-size:23px;margin-top:8px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:block;width:100%;border:1px solid #dce2ec;border-radius:10px;padding:12px;margin:7px 0 13px;background:white;color:var(--ink)}
+.label{font-size:12px;font-weight:750}
+.btn{border:0;border-radius:10px;padding:11px 14px;font-weight:750}
+.primary{background:var(--navy);color:white}
+.goldbtn{background:var(--gold);color:#171717}
+.secondary{background:#eef1f6;color:var(--navy)}
+.danger{background:#fff0f0;color:#a12c2c}
+.btn:disabled{opacity:.5}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:11px 0;border-top:1px solid #edf0f5}
+.status{padding:5px 9px;border-radius:20px;background:#fff3d5;color:#805d15;font-size:11px;font-weight:800;display:inline-block}
+.status.approved,.status.disbursed{background:#e7f7eb;color:#24633a}
+.status.rejected{background:#fff0f0;color:#a12c2c}
+.application{border:1px solid #e8ecf3;border-radius:13px;padding:14px;margin:10px 0}
+.application p{font-size:12px;color:var(--muted);margin:6px 0;overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.actions .btn{font-size:12px}
+.notice{padding:12px;border-radius:11px;background:#fff8e8;color:#805d15;font-size:12px;line-height:1.5;margin-top:12px}
+.message{display:none;padding:12px;border-radius:10px;margin:12px 0;font-size:13px;line-height:1.5}
+.message.show{display:block}
+.message.error{background:#fff0f0;color:#a12c2c}
+.message.success{background:#effaf2;color:#24633a}
+.message.info{background:#eef4ff;color:#294d82}
+#portal{display:none}
+#login{max-width:430px;margin:45px auto}
+textarea{min-height:75px;resize:vertical}
+hr{border:0;border-top:1px solid #edf0f5;margin:16px 0}
+.smallvalue{font-size:13px;font-weight:700;overflow-wrap:anywhere}
+@media(max-width:650px){main{padding:12px}.metrics{grid-template-columns:1fr 1fr}.grid2{grid-template-columns:1fr}.metric strong{font-size:20px}.head{align-items:flex-start}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="head">
+  <div class="brand">BEEPERPAY<small>PRIVATE CEO MANAGEMENT</small></div>
+  <div class="ceo">★ FOUNDER & CEO<br>LOAN OPERATIONS</div>
+ </div>
+</header>
+
+<section id="login" class="panel">
+ <h1>CEO sign in</h1>
+ <p class="muted">Private Beeperpay management access.</p>
+ <div id="loginMessage" class="message"></div>
+ <label class="label">CEO email</label>
+ <input class="field" id="email" type="email" autocomplete="username" placeholder="CEO email">
+ <label class="label">Password</label>
+ <input class="field" id="password" type="password" autocomplete="current-password" placeholder="Password">
+ <button class="btn primary" style="width:100%" id="loginButton" onclick="signIn()">Sign in securely</button>
+</section>
+
+<section id="portal">
+<main>
+ <div class="row" style="border:0">
+  <div><h1>Welcome back, CEO</h1><div class="muted" id="signedInEmail"></div></div>
+  <button class="btn secondary" onclick="logout()">Log out</button>
+ </div>
+ <div id="pageMessage" class="message"></div>
+
+ <div class="metrics">
+  <div class="metric"><span>TOTAL APPLICATIONS</span><strong id="totalCount">0</strong></div>
+  <div class="metric"><span>PENDING REVIEW</span><strong id="pendingCount">0</strong></div>
+  <div class="metric"><span>APPROVED</span><strong id="approvedCount">0</strong></div>
+  <div class="metric"><span>OVERDUE</span><strong id="overdueCount">0</strong></div>
+ </div>
+
+ <section class="panel">
+  <h2>Loan pricing settings</h2>
+  <div class="grid2">
+   <div><label class="label">Minimum loan (₦)</label><input class="field" id="minimumAmount" type="number" min="2000" step="100" value="2000"></div>
+   <div><label class="label">Annual interest rate (%)</label><input class="field" id="annualRate" type="number" min="0.01" max="100" step="0.01" value="18"></div>
+   <div><label class="label">Repayment term (days)</label><input class="field" id="repaymentDays" type="number" min="1" max="365" value="30"></div>
+   <div><label class="label">Interest method</label><select class="field" id="interestMethod"><option value="reducing_balance">Reducing balance</option></select></div>
+  </div>
+  <button class="btn goldbtn" onclick="savePricing()">Save pricing settings</button>
+  <div class="notice">Proposed pricing only. For a single repayment after 30 days, the estimate uses annual rate × days ÷ 365 on the outstanding principal. Disclose the actual cost and terms before any customer accepts an offer.</div>
+ </section>
+
+ <section class="panel">
+  <h2>Automatic repayment collection</h2>
+  <div class="row">
+   <div><strong>Auto-deduct availability</strong><div class="muted">Global management setting</div></div>
+   <select class="field" id="autoDeduct" style="width:110px;margin:0" onchange="saveAutoSetting()">
+    <option value="false">OFF</option><option value="true">ON</option>
+   </select>
+  </div>
+  <div class="notice">This switch does not debit customers. Actual deductions require explicit customer consent, a valid mandate, provider approval and a secure server-side collection process.</div>
+ </section>
+
+ <section class="panel">
+  <div class="row" style="border:0">
+   <h2>Customer loan applications</h2>
+   <button class="btn secondary" onclick="loadApplications()">Refresh</button>
+  </div>
+  <div class="grid2">
+   <div><label class="label">Filter</label>
+    <select class="field" id="statusFilter" onchange="renderApplications()">
+     <option value="all">All applications</option>
+     <option value="pending">Pending</option>
+     <option value="under_review">Under review</option>
+     <option value="approved">Approved</option>
+     <option value="rejected">Rejected</option>
+     <option value="disbursed">Disbursed</option>
+    </select>
+   </div>
+   <div><label class="label">Search customer or reference</label><input class="field" id="search" placeholder="Search..." oninput="renderApplications()"></div>
+  </div>
+  <div id="applicationList" class="muted">Loading applications...</div>
+ </section>
+
+ <section class="panel" id="detailPanel" style="display:none">
+  <div class="row" style="border:0"><h2>Application review</h2><button class="btn secondary" onclick="closeDetails()">Close</button></div>
+  <div id="detailContent"></div>
+ </section>
+
+ <section class="panel">
+  <h2>Official Beeperpay calling number</h2>
+  <p class="muted">Coming soon — add the official number after launch.</p>
+  <div class="notice">Until then, contact customers only through authorised staff devices using their registered contact number. Record legitimate contact attempts and outcomes.</div>
+ </section>
+
+ <section class="panel">
+  <h2>Loan decision history</h2>
+  <div id="auditList" class="muted">Loading history...</div>
+ </section>
+</main>
+</section>
+</div>
+
+<script>
+const SUPABASE_URL="https://wrjvcvxswdojpxzcwyqw.supabase.co";
+const SUPABASE_KEY="sb_publishable_zTksapAhIoJp_0-9w1twlq_j7WECGcv";
+const CEO_EMAIL="beeperjoel27@gmail.com";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+
+let user=null,applications=[],profiles={},pricing=null,selected=null;
+
+function isCEO(u){return (u?.email||"").trim().toLowerCase()===CEO_EMAIL}
+function money(kobo){return new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN"}).format(Number(kobo||0)/100)}
+function escapeHTML(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function msg(id,text,type="info"){const e=document.getElementById(id);e.textContent=text;e.className="message show "+type}
+function clearMsg(id){const e=document.getElementById(id);e.textContent="";e.className="message"}
+function statusName(s){return ({pending:"Pending review",under_review:"Under review",approved:"Approved",rejected:"Rejected",disbursed:"Disbursed",cancelled:"Cancelled"})[s]||s||"Unknown"}
+function formatDate(v){return v?new Date(v).toLocaleString("en-NG"):"Not available"}
+
+async function signIn(){
+ const email=document.getElementById("email").value.trim();
+ const password=document.getElementById("password").value;
+ const button=document.getElementById("loginButton");
+ clearMsg("loginMessage");
+ if(!email||!password){msg("loginMessage","Enter your CEO email and password.","error");return}
+ button.disabled=true;button.textContent="Signing in...";
+ try{
+  const {data,error}=await db.auth.signInWithPassword({email,password});
+  if(error)throw error;
+  if(!isCEO(data.user)){await db.auth.signOut();throw new Error("This account is not authorised for CEO access.")}
+  await openPortal(data.user);
+ }catch(e){msg("loginMessage",e.message,"error")}
+ finally{button.disabled=false;button.textContent="Sign in securely"}
+}
+
+async function openPortal(u){
+ if(!isCEO(u))throw new Error("CEO access denied.");
+ user=u;
+ document.getElementById("login").style.display="none";
+ document.getElementById("portal").style.display="block";
+ document.getElementById("signedInEmail").textContent=u.email;
+ await Promise.all([loadPricing(),loadApplications(),loadAudit()]);
+}
+
+async function loadPricing(){
+ const {data,error}=await db.from("loan_pricing_settings").select("*").eq("id",1).single();
+ if(error)throw error;
+ pricing=data;
+ document.getElementById("minimumAmount").value=Number(data.minimum_amount_kobo)/100;
+ document.getElementById("annualRate").value=data.annual_rate_percent;
+ document.getElementById("repaymentDays").value=data.repayment_days;
+ document.getElementById("interestMethod").value=data.interest_method;
+ document.getElementById("autoDeduct").value=String(data.auto_deduct_available);
+}
+
+async function savePricing(){
+ try{
+  const minimum=Number(document.getElementById("minimumAmount").value);
+  const rate=Number(document.getElementById("annualRate").value);
+  const days=Number(document.getElementById("repaymentDays").value);
+  if(!Number.isFinite(minimum)||minimum<2000||!Number.isFinite(rate)||rate<=0||rate>100||!Number.isInteger(days)||days<1||days>365)throw new Error("Check the minimum, annual rate and repayment days.");
+  const {error}=await db.from("loan_pricing_settings").update({
+   minimum_amount_kobo:Math.round(minimum*100),
+   annual_rate_percent:rate,
+   interest_method:"reducing_balance",
+   repayment_days:days,
+   updated_at:new Date().toISOString(),
+   updated_by:user.id
+  }).eq("id",1);
+  if(error)throw error;
+  await loadPricing();
+  msg("pageMessage","Pricing settings saved.","success");
+ }catch(e){msg("pageMessage",e.message,"error")}
+}
+
+async function saveAutoSetting(){
+ const enabled=document.getElementById("autoDeduct").value==="true";
+ try{
+  const {error}=await db.from("loan_pricing_settings").update({
+   auto_deduct_available:enabled,
+   updated_at:new Date().toISOString(),
+   updated_by:user.id
+  }).eq("id",1);
+  if(error)throw error;
+  await loadPricing();
+  msg("pageMessage","Auto-deduct availability updated. No customer has been charged.","success");
+ }catch(e){
+  document.getElementById("autoDeduct").value=String(!!pricing?.auto_deduct_available);
+  msg("pageMessage",e.message,"error");
+ }
+}
+
+async function loadApplications(){
+ const target=document.getElementById("applicationList");
+ target.textContent="Loading applications...";
+ try{
+  const {data,error}=await db.from("loan_applications").select("*").order("created_at",{ascending:false});
+  if(error)throw error;
+  applications=data||[];
+  const ids=[...new Set(applications.map(a=>a.user_id).filter(Boolean))];
+  profiles={};
+  if(ids.length){
+   const {data:people,error:pe}=await db.from("customer_profiles").select("id,full_name,email,phone_number").in("id",ids);
+   if(pe)throw pe;
+   (people||[]).forEach(p=>profiles[p.id]=p);
+  }
+  updateMetrics();
+  renderApplications();
+ }catch(e){target.textContent="Could not load applications: "+e.message;msg("pageMessage",e.message,"error")}
+}
+
+function updateMetrics(){
+ const count=s=>applications.filter(a=>a.status===s).length;
+ const overdue=applications.filter(a=>a.status==="disbursed"&&a.due_at&&new Date(a.due_at)<new Date()&&Number(a.amount_repaid_kobo||0)<Number(a.total_repayment_kobo||0)).length;
+ document.getElementById("totalCount").textContent=applications.length;
+ document.getElementById("pendingCount").textContent=count("pending")+count("under_review");
+ document.getElementById("approvedCount").textContent=count("approved")+count("disbursed");
+ document.getElementById("overdueCount").textContent=overdue;
+}
+
+function renderApplications(){
+ const target=document.getElementById("applicationList");
+ const filter=document.getElementById("statusFilter").value;
+ const search=document.getElementById("search").value.trim().toLowerCase();
+ const list=applications.filter(a=>{
+  const p=profiles[a.user_id]||{};
+  const text=[a.id,p.full_name,p.email,p.phone_number].join(" ").toLowerCase();
+  return (filter==="all"||a.status===filter)&&text.includes(search);
+ });
+ target.replaceChildren();
+ if(!list.length){target.textContent="No matching loan applications.";return}
+ list.forEach(a=>{
+  const p=profiles[a.user_id]||{};
+  const card=document.createElement("article");card.className="application";
+  const h=document.createElement("h3");h.textContent=(p.full_name||"Customer")+" · "+money(a.amount_kobo);
+  const s=document.createElement("span");s.className="status "+(a.status||"");s.textContent=statusName(a.status);
+  const info=document.createElement("p");
+  info.textContent="Reference: "+a.id+" · Submitted: "+formatDate(a.created_at);
+  const purpose=document.createElement("p");purpose.textContent="Purpose: "+(a.purpose||"Not supplied");
+  const button=document.createElement("button");button.className="btn primary";button.textContent="Review application";button.onclick=()=>openDetails(a.id);
+  card.append(h,s,info,purpose,button);target.append(card);
+ });
+}
+
+function openDetails(id){
+ selected=applications.find(a=>a.id===id);
+ if(!selected)return;
+ const a=selected,p=profiles[a.user_id]||{};
+ const income=Number(a.monthly_income_kobo||0);
+ const debt=Number(a.existing_monthly_debt_kobo||0);
+ const burden=income>0?(debt/income*100):0;
+ const phone=p.phone_number||"";
+ const phoneLink=phone?'<a href="tel:'+encodeURIComponent(phone)+'">'+escapeHTML(phone)+'</a>':"Not provided";
+ const panel=document.getElementById("detailPanel");
+ document.getElementById("detailContent").innerHTML=`
+ <h3>${escapeHTML(p.full_name||"Customer")}</h3>
+ <p class="muted">${escapeHTML(p.email||"No email")} · ${phoneLink}</p>
+ <div class="grid2">
+  <div><span class="muted">Requested amount</span><div class="smallvalue">${money(a.amount_kobo)}</div></div>
+  <div><span class="muted">Application status</span><div class="smallvalue">${escapeHTML(statusName(a.status))}</div></div>
+  <div><span class="muted">Monthly income</span><div class="smallvalue">${money(income)}</div></div>
+  <div><span class="muted">Existing monthly repayments</span><div class="smallvalue">${money(debt)}</div></div>
+  <div><span class="muted">Existing debt / income</span><div class="smallvalue">${income>0?burden.toFixed(1)+"%":"Not calculable"}</div></div>
+  <div><span class="muted">Income source</span><div class="smallvalue">${escapeHTML(a.income_source||"Not provided")}</div></div>
+  <div><span class="muted">Requested repayment period</span><div class="smallvalue">${escapeHTML(a.repayment_months||"Not supplied")} month(s)</div></div>
+  <div><span class="muted">Submitted</span><div class="smallvalue">${escapeHTML(formatDate(a.created_at))}</div></div>
+ </div>
+ <hr>
+ <div><span class="muted">Loan purpose</span><p>${escapeHTML(a.purpose||"Not provided")}</p></div>
+ <div><span class="muted">Application reference</span><p style="overflow-wrap:anywhere">${escapeHTML(a.id)}</p></div>
+ <hr>
+ <h3>Decision and review</h3>
+ <label class="label">Approved amount (₦)</label>
+ <input class="field" id="approvedAmount" type="number" min="2000" step="100" value="${Number(a.amount_kobo||0)/100}">
+ <label class="label">Decision note for customer</label>
+ <textarea class="field" id="decisionNote" maxlength="1000" placeholder="Explain the decision or information needed">${escapeHTML(a.decision_note||"")}</textarea>
+ <div id="estimateBox" class="notice">Pricing estimate will appear here.</div>
+ <div class="actions">
+  <button class="btn goldbtn" onclick="decide('approved')">Approve application</button>
+  <button class="btn secondary" onclick="decide('under_review')">Request information</button>
+  <button class="btn danger" onclick="decide('rejected')">Reject application</button>
+ </div>
+ <hr>
+ <h3>Customer contact log</h3>
+ <label class="label">Contact method</label>
+ <select class="field" id="contactType"><option value="call">Phone call</option><option value="sms">SMS</option><option value="email">Email</option><option value="other">Other</option></select>
+ <label class="label">Outcome</label>
+ <input class="field" id="contactOutcome" maxlength="150" placeholder="e.g. No answer / Customer reached">
+ <label class="label">Contact notes</label>
+ <textarea class="field" id="contactNotes" maxlength="1000" placeholder="Record relevant contact notes"></textarea>
+ <button class="btn primary" onclick="saveContact()">Save contact record</button>
+ <div id="contactHistory" class="muted" style="margin-top:12px">Loading contact history...</div>
+ `;
+ panel.style.display="block";
+ updateEstimate();
+ document.getElementById("approvedAmount").addEventListener("input",updateEstimate);
+ loadContactHistory(a.id);
+ panel.scrollIntoView({behavior:"smooth"});
+}
+
+function updateEstimate(){
+ if(!selected||!pricing)return;
+ const amount=Number(document.getElementById("approvedAmount")?.value||0);
+ const days=Number(pricing.repayment_days);
+ const rate=Number(pricing.annual_rate_percent);
+ const interest=amount*rate/100*days/365;
+ const box=document.getElementById("estimateBox");
+ if(!box)return;
+ box.textContent="Illustrative estimate: principal "+money(amount*100)+", interest "+money(Math.round(interest*100))+", total "+money(Math.round((amount+interest)*100))+" after "+days+" days. Subject to final disclosed offer and approved terms.";
+}
+
+function closeDetails(){
+ document.getElementById("detailPanel").style.display="none";
+ selected=null;
+}
+
+async function decide(newStatus){
+ if(!selected)return;
+ const a=selected;
+ const note=document.getElementById("decisionNote").value.trim();
+ const amount=Number(document.getElementById("approvedAmount").value);
+ if(!note){msg("pageMessage","Please enter a decision note before saving.","error");return}
+ if(newStatus==="approved"&&(!Number.isFinite(amount)||amount<Number(pricing.minimum_amount_kobo)/100)){
+  msg("pageMessage","Approved amount must meet the current minimum loan amount.","error");return;
+ }
+ if(!confirm("Save this application decision: "+statusName(newStatus)+"?"))return;
+ try{
+  const oldStatus=a.status;
+  const update={status:newStatus,decision_note:note};
+  if(newStatus==="approved"){
+   const principal=Math.round(amount*100);
+   const days=Number(pricing.repayment_days);
+   const interest=Math.round(principal*Number(pricing.annual_rate_percent)/100*days/365);
+   update.approved_amount_kobo=principal;
+   update.annual_rate_percent=pricing.annual_rate_percent;
+   update.interest_method="reducing_balance";
+   update.loan_term_days=days;
+   update.interest_amount_kobo=interest;
+   update.total_repayment_kobo=principal+interest;
+   update.due_at=new Date(Date.now()+days*86400000).toISOString();
+  }
+  const {error}=await db.from("loan_applications").update(update).eq("id",a.id);
+  if(error)throw error;
+  const {error:auditError}=await db.from("loan_application_audit").insert({
+   loan_application_id:a.id,
+   action:newStatus==="approved"?"application_approved":newStatus==="rejected"?"application_rejected":"information_requested",
+   old_status:oldStatus,
+   new_status:newStatus,
+   note:note,
+   performed_by:user.id
+  });
+  if(auditError)throw new Error("Decision saved, but audit record failed: "+auditError.message);
+  msg("pageMessage","Application decision saved. No funds were disbursed.","success");
+  await loadApplications();await loadAudit();closeDetails();
+ }catch(e){msg("pageMessage",e.message,"error")}
+}
+
+async function saveContact(){
+ if(!selected)return;
+ const outcome=document.getElementById("contactOutcome").value.trim();
+ const notes=document.getElementById("contactNotes").value.trim();
+ if(!outcome&&!notes){msg("pageMessage","Enter a contact outcome or notes.","error");return}
+ try{
+  const {error}=await db.from("loan_contact_logs").insert({
+   loan_application_id:selected.id,
+   customer_id:selected.user_id,
+   contact_type:document.getElementById("contactType").value,
+   outcome,notes,contacted_by:user.id
+  });
+  if(error)throw error;
+  document.getElementById("contactOutcome").value="";
+  document.getElementById("contactNotes").value="";
+  msg("pageMessage","Customer contact record saved.","success");
+  await loadContactHistory(selected.id);
+ }catch(e){msg("pageMessage",e.message,"error")}
+}
+
+async function loadContactHistory(id){
+ const target=document.getElementById("contactHistory");
+ try{
+  const {data,error}=await db.from("loan_contact_logs").select("contact_type,outcome,notes,contacted_at").eq("loan_application_id",id).order("contacted_at",{ascending:false});
+  if(error)throw error;
+  target.replaceChildren();
+  if(!data?.length){target.textContent="No contact records yet.";return}
+  data.forEach(item=>{
+   const div=document.createElement("div");div.className="row";
+   const left=document.createElement("div");
+   const strong=document.createElement("strong");strong.textContent=(item.contact_type||"contact").toUpperCase()+" · "+(item.outcome||"No outcome");
+   const note=document.createElement("div");note.className="muted";note.textContent=item.notes||"No notes";
+   left.append(strong,note);
+   const date=document.createElement("span");date.className="muted";date.textContent=formatDate(item.contacted_at);
+   div.append(left,date);target.append(div);
+  });
+ }catch(e){target.textContent="Could not load contact history: "+e.message}
+}
+
+async function loadAudit(){
+ const target=document.getElementById("auditList");
+ try{
+  const {data,error}=await db.from("loan_application_audit").select("loan_application_id,action,old_status,new_status,note,performed_at").order("performed_at",{ascending:false}).limit(30);
+  if(error)throw error;
+  target.replaceChildren();
+  if(!data?.length){target.textContent="No loan decisions recorded yet.";return}
+  data.forEach(item=>{
+   const div=document.createElement("div");div.className="row";
+   const left=document.createElement("div");
+   const strong=document.createElement("strong");strong.textContent=item.action.replaceAll("_"," ");
+   const note=document.createElement("div");note.className="muted";note.textContent=(item.old_status||"new")+" → "+(item.new_status||"")+" · "+(item.note||"");
+   left.append(strong,note);
+   const date=document.createElement("span");date.className="muted";date.textContent=formatDate(item.performed_at);
+   div.append(left,date);target.append(div);
+  });
+ }catch(e){target.textContent="Could not load decision history: "+e.message}
+}
+
+async function logout(){
+ await db.auth.signOut();
+ user=null;applications=[];profiles={};pricing=null;selected=null;
+ document.getElementById("portal").style.display="none";
+ document.getElementById("login").style.display="block";
+ closeDetails();
+}
+
+db.auth.onAuthStateChange((event,session)=>{
+ if(event==="SIGNED_OUT"){
+  user=null;
+  document.getElementById("portal").style.display="none";
+  document.getElementById("login").style.display="block";
+ }
+});
+
+(async function initialize(){
+ const {data,error}=await db.auth.getSession();
+ if(error){msg("loginMessage","Unable to check your session. Please sign in again.","error");return}
+ if(data.session?.user){
+  if(!isCEO(data.session.user)){await db.auth.signOut();return}
+  try{await openPortal(data.session.user)}
+  catch(e){msg("loginMessage",e.message,"error")}
+ }
+})();
+</script>
+</body>
+</html>
