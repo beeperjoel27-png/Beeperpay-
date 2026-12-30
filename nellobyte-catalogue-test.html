@@ -1,0 +1,140 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07152e">
+  <title>Beeperpay Catalogue Test</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body {
+      margin: 0;
+      padding: 22px;
+      background: #07152e;
+      color: white;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    main { max-width: 600px; margin: auto; }
+    h1 { color: #e7c77e; }
+    .card {
+      background: #142b4b;
+      border: 1px solid #d8b56855;
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 18px;
+    }
+    button {
+      width: 100%;
+      padding: 15px;
+      border: 0;
+      border-radius: 12px;
+      background: #e7c77e;
+      color: #07152e;
+      font-weight: 800;
+      font-size: 15px;
+    }
+    pre {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 12px;
+      color: #e6edf7;
+      line-height: 1.6;
+    }
+    .muted { color: #bdc9d9; font-size: 13px; }
+  </style>
+</head>
+<body>
+<main>
+  <h1>BEEPERPAY</h1>
+  <p>Live Airtime & Data Catalogue Check</p>
+
+  <section class="card">
+    <p id="status" class="muted">Checking your login session...</p>
+    <button id="loadButton" disabled>LOAD LIVE CATALOGUES</button>
+  </section>
+
+  <section class="card">
+    <h3>Provider Response</h3>
+    <pre id="result">Waiting for test...</pre>
+  </section>
+
+  <p class="muted">
+    Read-only diagnostic. No airtime, data or wallet purchases
+    will be made.
+  </p>
+</main>
+
+<script>
+const SUPABASE_URL =
+  "https://wrjvcvxswdojpxzcwyqw.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_zTksapAhIoJp_0-9w1twlQ_j7WECGcv";
+
+const client = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+const statusBox = document.getElementById("status");
+const resultBox = document.getElementById("result");
+const loadButton = document.getElementById("loadButton");
+
+async function checkSession() {
+  try {
+    const { data, error } = await client.auth.getSession();
+
+    if (error) throw error;
+
+    if (!data.session) {
+      statusBox.textContent =
+        "Please sign in to Beeperpay first.";
+      return;
+    }
+
+    statusBox.textContent =
+      "Signed in. Ready to test the provider catalogues.";
+
+    loadButton.disabled = false;
+  } catch (error) {
+    statusBox.textContent =
+      "Session check failed: " + error.message;
+  }
+}
+
+loadButton.addEventListener("click", async () => {
+  loadButton.disabled = true;
+  loadButton.textContent = "LOADING...";
+  resultBox.textContent = "Contacting Nellobyte...";
+
+  try {
+    const { data, error } = await client.functions.invoke(
+      "nellobyte-catalogues",
+      { method: "GET" }
+    );
+
+    if (error) throw error;
+
+    resultBox.textContent =
+      JSON.stringify(data, null, 2);
+
+    statusBox.textContent = data.success
+      ? "Catalogue request completed."
+      : "Catalogue request returned an error.";
+  } catch (error) {
+    resultBox.textContent =
+      "Request failed: " + error.message;
+
+    statusBox.textContent =
+      "The catalogue test did not complete.";
+  } finally {
+    loadButton.disabled = false;
+    loadButton.textContent = "LOAD LIVE CATALOGUES";
+  }
+});
+
+checkSession();
+</script>
+</body>
+</html>
