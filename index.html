@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -28,7 +27,7 @@ button{cursor:pointer}
 .panel{background:white;border-radius:18px;padding:17px;margin-bottom:14px;box-shadow:0 3px 16px #1020440b}
 .sectionhead{display:flex;justify-content:space-between;align-items:center;font-weight:750;margin-bottom:14px}
 .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.tile{border:1px solid #e9edf4;background:#fff;border-radius:14px;padding:15px 6px;text-align:center;color:var(--ink);font-size:12px}
+.tile{border:1px solid #e9edf4;background:#fff;border-radius:14px;padding:15px 6px;text-align:center;color:var(--ink);font-size:12px;text-decoration:none;display:block}
 .tile span{display:block;font-size:23px;margin-bottom:7px}
 .muted{color:var(--muted);font-size:12px}
 .row{display:flex;justify-content:space-between;align-items:center;padding:11px 0;border-top:1px solid #edf0f5}
@@ -79,7 +78,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
 </head>
 <body>
 <main class="app">
-
 <section id="login" class="screen active">
  <div class="top">
   <div class="brand"><div class="logo">B</div><div>BEEPERPAY<div class="tag">YOUR MONEY. YOUR FUTURE. OUR PRIORITY.</div></div></div>
@@ -91,7 +89,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
  </div>
  <div class="login">
   <div id="authStatus" class="status"></div>
-
   <div id="loginForm">
    <label class="label">Email address</label>
    <input class="field" id="email" type="email" autocomplete="email" placeholder="Enter your email">
@@ -101,7 +98,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
    <button class="secondary" style="margin-top:10px" onclick="showRegister()">Create customer account</button>
    <button type="button" class="forgot-link" onclick="showForgotPassword()" style="background:none;border:0;width:100%;cursor:pointer">Forgot password?</button>
   </div>
-
   <div id="registerForm" style="display:none">
    <h2>Create your account</h2>
    <label class="label">Full name</label>
@@ -115,7 +111,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
    <button class="primary" id="registerButton" onclick="registerCustomer()">Create account</button>
    <button class="secondary" style="margin-top:10px" onclick="showLogin()">Back to sign in</button>
   </div>
-
   <div id="forgotForm" style="display:none">
    <h2>Reset your password</h2>
    <p class="muted">Enter your registered email address. We'll send you a password reset link.</p>
@@ -124,7 +119,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
    <button class="primary" id="resetButton" onclick="sendResetEmail()">Send reset link</button>
    <button class="secondary" style="margin-top:10px" onclick="showLogin()">Back to sign in</button>
   </div>
-
   <div id="updatePasswordForm" style="display:none">
    <h2>Create a new password</h2>
    <p class="muted">Choose a new password for your Beeperpay account.</p>
@@ -134,11 +128,9 @@ button:disabled{opacity:.6;cursor:not-allowed}
    <input class="field" id="confirmNewPassword" type="password" autocomplete="new-password" placeholder="Enter password again">
    <button class="primary" id="updatePasswordButton" onclick="saveNewPassword()">Update password</button>
   </div>
-
   <div class="notice">Use your registered Beeperpay customer email and password. Never share your password, transaction PIN, BVN or NIN.</div>
  </div>
 </section>
-
 <section id="home" class="screen">
  <div class="top" id="homeTop">
   <div class="topline">
@@ -176,6 +168,10 @@ button:disabled{opacity:.6;cursor:not-allowed}
   <div class="panel">
    <div class="sectionhead">Quick services <span class="muted">Explore</span></div>
    <div class="grid">
+    <!-- ADD MONEY: available to CEO and every customer -->
+    <a class="tile" href="add-money.html">
+     <span>＋</span>Add Money
+    </a>
     <button class="tile" onclick="show('transfer')"><span>↗</span>Transfer</button>
     <button class="tile" onclick="show('bills')"><span>▣</span>Pay bills</button>
     <button class="tile" onclick="show('airtime')"><span>▤</span>Airtime &amp; data</button>
@@ -191,7 +187,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
   <div class="notice">Wallet balances are read from your Beeperpay database. Transfers and bill payments are not enabled for real money.</div>
  </div>
 </section>
-
 <section id="transfer" class="screen">
  <div class="content"><button class="back" onclick="show('home')">← Back to Home</button>
   <div class="panel">
@@ -204,7 +199,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </div>
  </div>
 </section>
-
 <section id="bills" class="screen">
  <div class="content"><button class="back" onclick="show('home')">← Back to Home</button>
   <div class="panel"><h2>Pay bills</h2><p class="muted">Choose a demo bill category.</p>
@@ -216,7 +210,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </div>
  </div>
 </section>
-
 <section id="airtime" class="screen">
  <div class="content"><button class="back" onclick="show('home')">← Back to Home</button>
   <div class="panel"><h2>Airtime &amp; data</h2>
@@ -226,7 +219,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </div>
  </div>
 </section>
-
 <section id="savings" class="screen">
  <div class="content"><button class="back" onclick="show('home')">← Back to Home</button>
   <div class="panel"><h2>Savings</h2><p>Explore planned savings features and goals.</p>
@@ -234,7 +226,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </div>
  </div>
 </section>
-
 <section id="loans" class="screen">
  <div class="content">
   <button class="back" onclick="show('home')">← Back to Home</button>
@@ -277,7 +268,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </div>
  </div>
 </section>
-
 <section id="activity" class="screen">
  <div class="content"><button class="back" onclick="show('home')">← Back to Home</button>
   <div class="panel">
@@ -288,7 +278,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </div>
  </div>
 </section>
-
 <section id="more" class="screen">
  <div class="content">
   <div class="panel"><h2>More</h2>
@@ -304,7 +293,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </div>
  </div>
 </section>
-
 <nav class="nav" id="nav" style="display:none">
  <button class="active" data-screen="home" onclick="show('home')"><b>⌂</b>Home</button>
  <button data-screen="loans" onclick="show('loans')"><b>♧</b>Loan</button>
@@ -313,23 +301,19 @@ button:disabled{opacity:.6;cursor:not-allowed}
  <button data-screen="more" onclick="show('more')"><b>☰</b>More</button>
 </nav>
 </main>
-
 <script>
 const SUPABASE_URL="https://wrjvcvxswdojpxzcwyqw.supabase.co";
 const SUPABASE_KEY="sb_publishable_zTksapAhIoJp_0-9w1twlQ_j7WECGcv";
-const CEO_EMAIL="beeperjoel27@gmail.com";
+const CEO_EMAIL="beeperpay@gmail.com";
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
 let currentUser=null;
 let currentWallet=null;
 let balanceHidden=false;
 let actualBalanceText="";
 let passwordRecoveryActive=false;
-
 function isCEO(user){
  return (user?.email||"").trim().toLowerCase()===CEO_EMAIL;
 }
-
 function updateAccountIdentity(user){
  const ceo=isCEO(user);
  document.getElementById("ceoIdentity").classList.toggle("visible",ceo);
@@ -339,7 +323,6 @@ function updateAccountIdentity(user){
  document.getElementById("accountEmail").textContent=user?.email||"";
  document.getElementById("accountRole").textContent=ceo?"Account display: Founder & Chief Executive Officer":"Account type: Customer";
 }
-
 function show(id){
  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
  document.getElementById(id).classList.add("active");
@@ -348,7 +331,6 @@ function show(id){
  if(id==="loans"&&currentUser)loadLoanApplications();
  window.scrollTo(0,0);
 }
-
 function setAuthMessage(message,type="info"){
  const box=document.getElementById("authStatus");
  box.textContent=message;
@@ -388,61 +370,33 @@ function showPasswordUpdate(){
  clearAuthMessage();
  show("login");
 }
-
 async function sendResetEmail(){
  const email=document.getElementById("resetEmail").value.trim();
  const button=document.getElementById("resetButton");
-
- if(!email){
-  setAuthMessage("Enter your registered email address.","error");
-  return;
- }
-
- button.disabled=true;
- button.textContent="Sending...";
- clearAuthMessage();
-
+ if(!email){setAuthMessage("Enter your registered email address.","error");return}
+ button.disabled=true;button.textContent="Sending...";clearAuthMessage();
  try{
   const redirectUrl=window.location.origin+window.location.pathname+"?reset=1";
-  const {error}=await db.auth.resetPasswordForEmail(email,{
-   redirectTo:redirectUrl
-  });
+  const {error}=await db.auth.resetPasswordForEmail(email,{redirectTo:redirectUrl});
   if(error)throw error;
-
   setAuthMessage("If an account exists for this email, a password reset link will be sent. Check your inbox and spam folder.","success");
  }catch(error){
   setAuthMessage(error.message||"Could not send the reset email.","error");
  }finally{
-  button.disabled=false;
-  button.textContent="Send reset link";
+  button.disabled=false;button.textContent="Send reset link";
  }
 }
-
 async function saveNewPassword(){
  const password=document.getElementById("newPassword").value;
  const confirm=document.getElementById("confirmNewPassword").value;
  const button=document.getElementById("updatePasswordButton");
-
- if(password.length<8){
-  setAuthMessage("Your new password must contain at least 8 characters.","error");
-  return;
- }
- if(password!==confirm){
-  setAuthMessage("The passwords do not match.","error");
-  return;
- }
- if(!passwordRecoveryActive){
-  setAuthMessage("Please open the password reset link sent to your email before changing your password.","error");
-  return;
- }
-
- button.disabled=true;
- button.textContent="Updating...";
-
+ if(password.length<8){setAuthMessage("Your new password must contain at least 8 characters.","error");return}
+ if(password!==confirm){setAuthMessage("The passwords do not match.","error");return}
+ if(!passwordRecoveryActive){setAuthMessage("Please open the password reset link sent to your email before changing your password.","error");return}
+ button.disabled=true;button.textContent="Updating...";
  try{
   const {error}=await db.auth.updateUser({password});
   if(error)throw error;
-
   passwordRecoveryActive=false;
   await db.auth.signOut();
   hideAuthForms();
@@ -455,11 +409,9 @@ async function saveNewPassword(){
  }catch(error){
   setAuthMessage(error.message||"Unable to update your password. Please request a new reset link.","error");
  }finally{
-  button.disabled=false;
-  button.textContent="Update password";
+  button.disabled=false;button.textContent="Update password";
  }
 }
-
 async function signIn(){
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("password").value;
@@ -477,7 +429,6 @@ async function signIn(){
   button.disabled=false;button.textContent="Sign in";
  }
 }
-
 async function registerCustomer(){
  const fullName=document.getElementById("fullName").value.trim();
  const phoneNumber=document.getElementById("phoneNumber").value.trim();
@@ -505,7 +456,6 @@ async function registerCustomer(){
   button.disabled=false;button.textContent="Create account";
  }
 }
-
 function toggleBalance(){
  balanceHidden=!balanceHidden;
  updateBalanceDisplay();
@@ -518,7 +468,6 @@ function updateBalanceDisplay(){
  eye.setAttribute("aria-label",balanceHidden?"Reveal balance":"Hide balance");
  eye.title=balanceHidden?"Reveal balance":"Hide balance";
 }
-
 async function loadDashboard(user){
  currentUser=user;
  updateAccountIdentity(user);
@@ -535,14 +484,12 @@ async function loadDashboard(user){
  }
  currentWallet=wallet;displayWallet(wallet);show("home");await loadLedger();
 }
-
 function displayWallet(wallet){
  const amount=Number(wallet.balance_kobo)/100;
  actualBalanceText=new Intl.NumberFormat("en-NG",{style:"currency",currency:wallet.currency||"NGN"}).format(amount);
  updateBalanceDisplay();
  document.getElementById("walletStatus").textContent="Wallet status: "+wallet.account_status;
 }
-
 async function refreshWallet(){
  if(!currentUser)return;
  document.getElementById("walletStatus").textContent="Refreshing wallet...";
@@ -555,11 +502,9 @@ async function refreshWallet(){
   document.getElementById("walletStatus").textContent="Could not refresh wallet: "+error.message;
  }
 }
-
 function formatNaira(kobo){
  return new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN"}).format(Number(kobo)/100);
 }
-
 function renderLedger(entries,targetId){
  const target=document.getElementById(targetId);
  target.replaceChildren();
@@ -578,7 +523,6 @@ function renderLedger(entries,targetId){
   item.append(top,bottom);target.append(item);
  });
 }
-
 async function loadLedger(){
  if(!currentUser)return;
  document.getElementById("recentActivity").textContent="Loading activity...";
@@ -594,17 +538,14 @@ async function loadLedger(){
   document.getElementById("fullActivity").textContent="Could not load wallet activity: "+error.message;
  }
 }
-
 function showLoanMessage(message,type="info"){
  const box=document.getElementById("loanMessage");
  box.textContent=message;box.className="status show "+type;
 }
-
 function formatLoanStatus(status){
  const labels={pending:"Pending review",under_review:"Under review",eligible:"Eligible",approved:"Approved",rejected:"Not approved",disbursed:"Disbursed",cancelled:"Cancelled"};
  return labels[status]||status;
 }
-
 async function submitLoanApplication(event){
  event.preventDefault();
  if(!currentUser){showLoanMessage("Please sign in before applying.","error");return}
@@ -642,7 +583,6 @@ async function submitLoanApplication(event){
   button.disabled=false;button.textContent="Submit loan application";
  }
 }
-
 async function loadLoanApplications(){
  const target=document.getElementById("loanHistory");
  if(!currentUser){target.textContent="Please sign in to view your applications.";return}
@@ -673,7 +613,6 @@ async function loadLoanApplications(){
   target.className="empty";target.textContent="Could not load applications: "+error.message;
  }
 }
-
 async function logout(){
  await db.auth.signOut();
  currentUser=null;currentWallet=null;actualBalanceText="";balanceHidden=false;
@@ -683,9 +622,7 @@ async function logout(){
  document.getElementById("accountType").textContent="CUSTOMER WALLET";
  show("login");
 }
-
 function simulate(message){alert(message)}
-
 db.auth.onAuthStateChange((event,session)=>{
  if(event==="PASSWORD_RECOVERY"){
   passwordRecoveryActive=true;
@@ -700,13 +637,10 @@ db.auth.onAuthStateChange((event,session)=>{
   show("login");
  }
 });
-
 (async function initialize(){
  const {data,error}=await db.auth.getSession();
  if(error){setAuthMessage("Unable to check your session. Please sign in again.","error");return}
-
  const isResetLink=new URLSearchParams(window.location.search).get("reset")==="1";
-
  if(isResetLink){
   if(data.session){
    passwordRecoveryActive=true;
@@ -717,7 +651,6 @@ db.auth.onAuthStateChange((event,session)=>{
   }
   return;
  }
-
  if(data.session?.user){
   try{await loadDashboard(data.session.user)}
   catch(error){show("login");setAuthMessage("Your login succeeded, but the wallet could not be loaded: "+error.message,"error")}
