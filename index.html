@@ -1,4 +1,3 @@
-
 <!doctype html>
 <html lang="en">
 <head>
@@ -58,6 +57,8 @@ button{cursor:pointer}
 .balance-actions{display:flex;gap:10px;margin-top:15px}
 .balance-actions button{flex:1}
 button:disabled{opacity:.6;cursor:not-allowed}
+
+/* CEO HEADER AND IDENTITY */
 .top.ceo-mode{background:#080a0e;border-bottom:1px solid #9b762b;box-shadow:0 5px 25px #0002}
 .top.ceo-mode .logo{border-color:var(--gold);color:var(--gold)}
 .ceo-identity{display:none;align-items:center;gap:14px;margin-top:19px;padding:17px 15px;background:#050607;border:1px solid #b28a37;border-radius:17px;box-shadow:0 5px 20px #0005}
@@ -71,9 +72,118 @@ button:disabled{opacity:.6;cursor:not-allowed}
 .ceo-role{color:var(--gold2);font-size:11px;font-weight:650;margin-top:6px}
 .ceo-label{display:none;color:var(--gold);font-size:9px;font-weight:800;letter-spacing:1.3px;margin-top:3px}
 .ceo-label.visible{display:block}
+
 .loan-status{display:inline-block;margin-top:9px;padding:6px 10px;border-radius:20px;background:#fff4d8;color:#805d15;font-size:11px;font-weight:800}
 .forgot-link{display:block;text-align:center;margin-top:16px;color:#b18427;font-size:14px;font-weight:700;text-decoration:none}
 .forgot-link:active{text-decoration:underline}
+
+/* PREMIUM BLACK AND GOLD CEO DASHBOARD */
+.app.ceo-app{
+ --bg:#080a0e;
+ --ink:#f5f0e4;
+ --muted:#b9ad91;
+ background:#080a0e;
+ color:#f5f0e4;
+}
+
+.app.ceo-app #home{
+ background:#080a0e;
+}
+
+.app.ceo-app #home .content{
+ background:#080a0e;
+}
+
+.app.ceo-app #home .panel{
+ background:linear-gradient(145deg,#191713,#090909);
+ border:1px solid #80652c;
+ color:#f5e7c1;
+ box-shadow:0 8px 24px #0008;
+}
+
+.app.ceo-app #home .sectionhead{
+ color:#f2d68b;
+}
+
+.app.ceo-app #home .muted{
+ color:#c5b78f;
+}
+
+.app.ceo-app #home .tile{
+ background:linear-gradient(145deg,#191713,#090909);
+ color:#f2d68b;
+ border:1px solid #80652c;
+ box-shadow:0 4px 12px #0005;
+}
+
+.app.ceo-app #home .tile span{
+ color:#e5bd61;
+}
+
+.app.ceo-app #home .notice{
+ background:#17130a;
+ color:#f2d68b;
+ border:1px solid #80652c;
+}
+
+.app.ceo-app #home .balance-actions .secondary{
+ background:#17130a;
+ color:#f2d68b;
+ border:1px solid #80652c;
+}
+
+.app.ceo-app .nav{
+ background:#090a0d;
+ border-top:1px solid #80652c;
+}
+
+.app.ceo-app .nav button{
+ color:#b9ad91;
+}
+
+.app.ceo-app .nav button.active{
+ color:#f2d68b;
+}
+
+.app.ceo-app #home .ceo-identity{
+ background:linear-gradient(135deg,#17130a,#050505);
+ border:1px solid #d9ad48;
+ box-shadow:0 8px 25px #0009;
+}
+
+.app.ceo-app #home .ceo-crown svg{
+ filter:drop-shadow(0 0 7px #d9ad4877);
+}
+
+.app.ceo-app #home .welcome{
+ color:#e5d4a9;
+}
+
+.app.ceo-app #home .small{
+ color:#d3c49f;
+}
+
+.app.ceo-app #home .balance{
+ color:#fff4d5;
+}
+
+.app.ceo-app #home .balance-eye{
+ background:#17130a;
+ border-color:#d9ad48;
+ color:#f2d68b;
+}
+
+.app.ceo-app #home .activity-item{
+ border-top-color:#493a1e;
+}
+
+.app.ceo-app #home .activity-top{
+ color:#f5e7c1;
+}
+
+.app.ceo-app #home .activity-bottom{
+ color:#c5b78f;
+}
 </style>
 </head>
 <body>
@@ -312,7 +422,6 @@ button:disabled{opacity:.6;cursor:not-allowed}
 const SUPABASE_URL="https://wrjvcvxswdojpxzcwyqw.supabase.co";
 const SUPABASE_KEY="sb_publishable_zTksapAhIoJp_0-9w1twlQ_j7WECGcv";
 
-/* CORRECTED CEO EMAIL */
 const CEO_EMAIL="beeperpay27@gmail.com";
 
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
@@ -328,6 +437,10 @@ function isCEO(user){
 
 function updateAccountIdentity(user){
  const ceo=isCEO(user);
+
+ /* Apply or remove the full CEO dashboard theme */
+ document.querySelector(".app").classList.toggle("ceo-app",ceo);
+
  document.getElementById("ceoIdentity").classList.toggle("visible",ceo);
  document.getElementById("ceoLabel").classList.toggle("visible",ceo);
  document.getElementById("homeTop").classList.toggle("ceo-mode",ceo);
@@ -643,6 +756,7 @@ async function logout(){
  document.getElementById("ceoIdentity").classList.remove("visible");
  document.getElementById("ceoLabel").classList.remove("visible");
  document.getElementById("homeTop").classList.remove("ceo-mode");
+ document.querySelector(".app").classList.remove("ceo-app");
  document.getElementById("accountType").textContent="CUSTOMER WALLET";
  show("login");
 }
@@ -658,6 +772,7 @@ db.auth.onAuthStateChange((event,session)=>{
   document.getElementById("ceoIdentity").classList.remove("visible");
   document.getElementById("ceoLabel").classList.remove("visible");
   document.getElementById("homeTop").classList.remove("ceo-mode");
+  document.querySelector(".app").classList.remove("ceo-app");
   show("login");
  }
 });
