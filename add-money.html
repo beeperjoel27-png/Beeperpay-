@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,109 +10,51 @@
 
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{
- --navy:#050e20;
- --gold:#d8b568;
- --gold2:#f8e5b2;
- --text:#edf1f8;
- --muted:#aab7c9;
-}
+:root{--navy:#050e20;--gold:#d8b568;--gold2:#f8e5b2;--text:#edf1f8;--muted:#aab7c9}
 body{
- margin:0;min-height:100vh;padding-bottom:35px;
- color:var(--text);
+ margin:0;min-height:100vh;padding-bottom:35px;color:var(--text);
  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
- background:
- radial-gradient(ellipse at 10% 0%,#1a3a60 0%,transparent 40%),
- radial-gradient(ellipse at 100% 50%,#172943 0%,transparent 38%),
- linear-gradient(145deg,#050c19,#0a1930 60%,#071020);
+ background:radial-gradient(ellipse at 10% 0%,#1a3a60 0%,transparent 40%),radial-gradient(ellipse at 100% 50%,#172943 0%,transparent 38%),linear-gradient(145deg,#050c19,#0a1930 60%,#071020)
 }
-.header{
- padding:24px 20px 28px;
- border-radius:0 0 30px 30px;
- background:linear-gradient(140deg,#19385c,#071326 80%);
- border-bottom:1px solid #d8b56860;
- box-shadow:0 15px 40px #0007;
-}
+.header{padding:24px 20px 28px;border-radius:0 0 30px 30px;background:linear-gradient(140deg,#19385c,#071326 80%);border-bottom:1px solid #d8b56860;box-shadow:0 15px 40px #0007}
 .top{display:flex;align-items:center;justify-content:space-between}
 .brand{font-size:20px;letter-spacing:2px;font-weight:900;color:var(--gold2)}
-.back{
- color:var(--gold2);text-decoration:none;font-size:13px;
- border:1px solid #d8b56855;padding:9px 14px;border-radius:20px
-}
+.back{color:var(--gold2);text-decoration:none;font-size:13px;border:1px solid #d8b56855;padding:9px 14px;border-radius:20px}
 .header h1{font-size:27px;margin:27px 0 7px}
 .header p{color:#bdc9d9;font-size:13px;margin:0}
 .container{max-width:520px;margin:22px auto;padding:0 17px}
-.card{
- padding:23px 20px;border-radius:25px;
- background:linear-gradient(145deg,#ffffff16,#ffffff05);
- border:1px solid #ffffff20;
- box-shadow:0 16px 40px #0005,inset 0 1px 2px #ffffff25;
- backdrop-filter:blur(22px);
- -webkit-backdrop-filter:blur(22px);
-}
-.balance-card{
- padding:20px;border-radius:20px;margin-bottom:20px;
- background:linear-gradient(130deg,#23466c,#0b1a31 75%);
- border:1px solid #d8b56855;
- box-shadow:inset 0 1px 2px #ffffff35,0 10px 25px #0004;
-}
+.card{padding:23px 20px;border-radius:25px;background:linear-gradient(145deg,#ffffff16,#ffffff05);border:1px solid #ffffff20;box-shadow:0 16px 40px #0005,inset 0 1px 2px #ffffff25;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.balance-card{padding:20px;border-radius:20px;margin-bottom:20px;background:linear-gradient(130deg,#23466c,#0b1a31 75%);border:1px solid #d8b56855;box-shadow:inset 0 1px 2px #ffffff35,0 10px 25px #0004}
 .balance-card span{font-size:12px;color:#d2dbea}
-.balance-card strong{
- display:block;font-size:27px;color:var(--gold2);margin-top:9px
-}
+.balance-card strong{display:block;font-size:27px;color:var(--gold2);margin-top:9px}
 .helper{font-size:11px;color:var(--muted);margin-top:7px;line-height:1.6}
-.method{
- display:flex;align-items:center;gap:13px;
- padding:15px;margin-top:11px;border-radius:15px;
- background:#ffffff09;border:1px solid #ffffff20;
-}
-.method-icon{
- display:grid;place-items:center;width:43px;height:43px;
- flex-shrink:0;border-radius:13px;
- background:linear-gradient(145deg,#29496e,#0a1930);
- border:1px solid #d8b56845;font-size:21px
-}
+.method{display:flex;align-items:center;gap:13px;padding:15px;margin-top:11px;border-radius:15px;background:#ffffff09;border:1px solid #ffffff20}
+.method-icon{display:grid;place-items:center;width:43px;height:43px;flex-shrink:0;border-radius:13px;background:linear-gradient(145deg,#29496e,#0a1930);border:1px solid #d8b56845;font-size:21px}
 .method-info{flex:1}
 .method-info strong{font-size:12px;color:white}
 .method-info p{font-size:10px;color:var(--muted);margin:5px 0 0}
-.tag{
- font-size:9px;color:var(--gold2);
- border:1px solid #d8b56860;padding:6px 8px;border-radius:15px
-}
-.notice{
- padding:14px;margin-top:17px;border-radius:14px;
- color:#f0dcae;background:#d8b56812;
- border:1px solid #d8b56840;font-size:11px;line-height:1.7
-}
-.history-item{
- padding:15px;margin-top:11px;border-radius:14px;
- background:#ffffff09;border:1px solid #ffffff18;
- display:flex;justify-content:space-between;gap:10px
-}
+.tag{font-size:9px;color:var(--gold2);border:1px solid #d8b56860;padding:6px 8px;border-radius:15px;white-space:nowrap}
+.notice{padding:14px;margin-top:17px;border-radius:14px;color:#f0dcae;background:#d8b56812;border:1px solid #d8b56840;font-size:11px;line-height:1.7}
+.history-item{padding:15px;margin-top:11px;border-radius:14px;background:#ffffff09;border:1px solid #ffffff18;display:flex;justify-content:space-between;gap:10px}
 .history-item strong{font-size:12px}
-.history-item small{
- display:block;color:var(--muted);margin-top:6px;font-size:10px;
- overflow-wrap:anywhere
-}
-.history-item .amount{
- color:var(--gold2);font-weight:800;font-size:12px;white-space:nowrap
-}
+.history-item small{display:block;color:var(--muted);margin-top:6px;font-size:10px;overflow-wrap:anywhere}
+.history-item .amount{color:var(--gold2);font-weight:800;font-size:12px;white-space:nowrap}
 .status{color:var(--gold2)!important}
 .loading{color:var(--muted);font-size:12px}
-.error{
- padding:13px;border-radius:12px;
- background:#7e202033;color:#ffbcbc;border:1px solid #e66;
- font-size:12px;line-height:1.6
-}
-footer{
- text-align:center;color:#8190a6;
- font-size:10px;padding:25px 12px;line-height:1.8
-}
+.error{padding:13px;border-radius:12px;background:#7e202033;color:#ffbcbc;border:1px solid #e66;font-size:12px;line-height:1.6}
+.success{padding:13px;border-radius:12px;background:#164b352e;color:#b8f5d2;border:1px solid #4caa7a;font-size:12px;line-height:1.7}
+.primary-btn{width:100%;margin-top:15px;padding:15px;border:1px solid #f8e5b2;border-radius:14px;background:linear-gradient(135deg,#f8e5b2,#c69b4e);color:#101b2a;font-weight:900;font-size:13px;cursor:pointer}
+.primary-btn:disabled{opacity:.55;cursor:not-allowed}
+.account-box{display:none;margin-top:15px;padding:16px;border-radius:15px;background:#d8b56812;border:1px solid #d8b56860}
+.account-box strong{display:block;color:var(--gold2);font-size:18px;letter-spacing:1px;margin:8px 0}
+.account-box p{font-size:11px;color:var(--muted);line-height:1.6;margin:5px 0}
+.account-label{font-size:10px;color:var(--gold2);text-transform:uppercase;letter-spacing:1px}
+.copy-btn{padding:9px 13px;border-radius:10px;border:1px solid #d8b56880;background:#ffffff10;color:var(--gold2);font-size:11px;margin-top:8px}
+footer{text-align:center;color:#8190a6;font-size:10px;padding:25px 12px;line-height:1.8}
 </style>
 </head>
 
 <body>
-
 <header class="header">
  <div class="top">
   <div class="brand">BEEPERPAY</div>
@@ -126,16 +69,12 @@ footer{
  <div class="balance-card">
   <span>Wallet Balance</span>
   <strong id="walletBalance">Loading...</strong>
-  <div class="helper" id="walletStatus">
-   Connecting securely to your wallet...
-  </div>
+  <div class="helper" id="walletStatus">Connecting securely to your wallet...</div>
  </div>
 
  <section class="card">
   <h3>Fund Your Account</h3>
-  <p class="helper">
-   Choose how you would like to fund your Beeperpay wallet.
-  </p>
+  <p class="helper">Choose how you would like to fund your Beeperpay wallet.</p>
 
   <div class="method">
    <div class="method-icon">🏦</div>
@@ -158,33 +97,34 @@ footer{
   <div class="method">
    <div class="method-icon">🟡</div>
    <div class="method-info">
-    <strong>Paga Funding</strong>
-    <p>Paga payment confirmation is being integrated.</p>
+    <strong>Paga Sandbox Account</strong>
+    <p>Generate a test subsidiary account through Paga.</p>
    </div>
-   <span class="tag">COMING SOON</span>
+   <span class="tag">SANDBOX</span>
   </div>
 
+  <button class="primary-btn" id="generateButton" type="button">
+   Generate Paga Sandbox Account
+  </button>
+
+  <div id="accountResult" class="account-box" aria-live="polite"></div>
+  <div id="pagaMessage" role="status" aria-live="polite"></div>
+
   <div class="notice">
-   <strong>Important:</strong>
-   Your wallet balance is loaded from your Beeperpay account.
-   Payment methods are not active yet. Do not transfer money to
-   any account claiming to be a Beeperpay funding account until
-   official payment instructions are displayed here.
+   <strong>Sandbox notice:</strong>
+   This feature requests a Paga test account only. It does not accept real deposits,
+   transfer money, or credit your Beeperpay wallet. Do not send money to any account
+   generated during sandbox testing.
   </div>
  </section>
 
  <section class="card" style="margin-top:20px">
   <h3>Wallet Transactions</h3>
-  <p class="helper">
-   Your wallet activity recorded by Beeperpay.
-  </p>
-  <div id="history">
-   <p class="loading">Loading your transactions...</p>
-  </div>
+  <p class="helper">Your wallet activity recorded by Beeperpay.</p>
+  <div id="history"><p class="loading">Loading your transactions...</p></div>
  </section>
 
  <div id="message" role="status" aria-live="polite"></div>
-
 </main>
 
 <footer>
@@ -194,216 +134,237 @@ footer{
 </footer>
 
 <script>
-const SUPABASE_URL =
- "https://wrjvcvxswdojpxzcwyqw.supabase.co";
+const SUPABASE_URL="https://wrjvcvxswdojpxzcwyqw.supabase.co";
+const SUPABASE_KEY="sb_publishable_zTksapAhIoJp_0-9w1twlQ_j7WECGcv";
 
-const SUPABASE_KEY =
- "sb_publishable_zTksapAhIoJp_0-9w1twlQ_j7WECGcv";
+const client=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const client = window.supabase.createClient(
- SUPABASE_URL,
- SUPABASE_KEY
-);
+const balanceElement=document.getElementById("walletBalance");
+const walletStatus=document.getElementById("walletStatus");
+const historyElement=document.getElementById("history");
+const messageElement=document.getElementById("message");
+const generateButton=document.getElementById("generateButton");
+const pagaMessage=document.getElementById("pagaMessage");
+const accountResult=document.getElementById("accountResult");
 
-const balanceElement =
- document.getElementById("walletBalance");
-
-const walletStatus =
- document.getElementById("walletStatus");
-
-const historyElement =
- document.getElementById("history");
-
-const messageElement =
- document.getElementById("message");
+let currentUser=null;
 
 function formatMoney(kobo){
- const naira = Number(kobo || 0) / 100;
-
- return "₦" + naira.toLocaleString("en-NG", {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2
- });
+ const naira=Number(kobo||0)/100;
+ return "₦"+naira.toLocaleString("en-NG",{minimumFractionDigits:2,maximumFractionDigits:2});
 }
 
 function safeText(value){
- return value === null ||
-        value === undefined ||
-        value === ""
-        ? "—"
-        : String(value);
+ return value===null||value===undefined||value===""?"—":String(value);
 }
 
 function formatDate(value){
- if(!value) return "Date unavailable";
-
- const date = new Date(value);
-
- if(Number.isNaN(date.getTime())){
-  return "Date unavailable";
- }
-
- return date.toLocaleString("en-NG");
+ if(!value)return "Date unavailable";
+ const date=new Date(value);
+ return Number.isNaN(date.getTime())?"Date unavailable":date.toLocaleString("en-NG");
 }
 
 function showError(text){
- messageElement.className = "error";
- messageElement.textContent = text;
+ messageElement.className="error";
+ messageElement.textContent=text;
 }
 
 async function initialize(){
-
  try{
+  const {data,error}=await client.auth.getUser();
 
-  const {data,error} = await client.auth.getUser();
-
-  if(error || !data.user){
-   window.location.href = "index.html";
+  if(error||!data.user){
+   window.location.href="index.html";
    return;
   }
 
-  const user = data.user;
-
-  await loadWallet(user.id);
+  currentUser=data.user;
+  await loadWallet(currentUser.id);
 
  }catch(error){
-
-  balanceElement.textContent = "Unavailable";
-  walletStatus.textContent = "Unable to connect to your wallet.";
-
-  showError(
-   "Connection error: " + error.message
-  );
-
+  balanceElement.textContent="Unavailable";
+  walletStatus.textContent="Unable to connect to your wallet.";
+  showError("Connection error: "+error.message);
  }
 }
 
 async function loadWallet(userId){
-
- const {data:wallet,error} = await client
+ const {data:wallet,error}=await client
   .from("wallet_accounts")
   .select("id,balance_kobo,currency,account_status")
   .eq("user_id",userId)
   .maybeSingle();
 
  if(error){
-
-  balanceElement.textContent = "Unavailable";
-  walletStatus.textContent = "Could not load your wallet.";
-
-  showError(
-   "Wallet loading failed: " + error.message
-  );
-
-  historyElement.textContent =
-   "Transaction history is unavailable.";
-
+  balanceElement.textContent="Unavailable";
+  walletStatus.textContent="Could not load your wallet.";
+  showError("Wallet loading failed: "+error.message);
+  historyElement.textContent="Transaction history is unavailable.";
   return;
  }
 
  if(!wallet){
-
-  balanceElement.textContent = "₦0.00";
-
-  walletStatus.textContent =
-   "No wallet account has been assigned to this login yet.";
-
-  historyElement.textContent =
-   "No wallet account found.";
-
+  balanceElement.textContent="₦0.00";
+  walletStatus.textContent="No wallet account has been assigned to this login yet.";
+  historyElement.textContent="No wallet account found.";
   return;
  }
 
- balanceElement.textContent =
-  formatMoney(wallet.balance_kobo);
-
- walletStatus.textContent =
-  "Wallet status: " + safeText(wallet.account_status);
-
+ balanceElement.textContent=formatMoney(wallet.balance_kobo);
+ walletStatus.textContent="Wallet status: "+safeText(wallet.account_status);
  await loadHistory(userId);
 }
 
 async function loadHistory(userId){
+ historyElement.innerHTML="";
 
- historyElement.innerHTML = "";
-
- const loading = document.createElement("p");
- loading.className = "loading";
- loading.textContent = "Loading your transactions...";
-
+ const loading=document.createElement("p");
+ loading.className="loading";
+ loading.textContent="Loading your transactions...";
  historyElement.appendChild(loading);
 
- const {data:records,error} = await client
+ const {data:records,error}=await client
   .from("wallet_ledger")
-  .select(
-   "entry_type,amount_kobo,reference,description,entry_status,created_at"
-  )
+  .select("entry_type,amount_kobo,reference,description,entry_status,created_at")
   .eq("user_id",userId)
   .order("created_at",{ascending:false})
   .limit(20);
 
- historyElement.innerHTML = "";
+ historyElement.innerHTML="";
 
  if(error){
-
-  const errorText = document.createElement("p");
-  errorText.className = "helper";
-  errorText.textContent =
-   "Could not load transaction history: " + error.message;
-
+  const errorText=document.createElement("p");
+  errorText.className="helper";
+  errorText.textContent="Could not load transaction history: "+error.message;
   historyElement.appendChild(errorText);
   return;
  }
 
- if(!records || records.length === 0){
-
-  const empty = document.createElement("p");
-  empty.className = "helper";
-  empty.textContent =
-   "No wallet transactions have been recorded yet.";
-
+ if(!records||records.length===0){
+  const empty=document.createElement("p");
+  empty.className="helper";
+  empty.textContent="No wallet transactions have been recorded yet.";
   historyElement.appendChild(empty);
   return;
  }
 
  records.forEach(record=>{
+  const item=document.createElement("div");
+  item.className="history-item";
 
-  const item = document.createElement("div");
-  item.className = "history-item";
+  const details=document.createElement("div");
+  const title=document.createElement("strong");
+  title.textContent=safeText(record.description||record.entry_type);
 
-  const details = document.createElement("div");
+  const date=document.createElement("small");
+  date.textContent=formatDate(record.created_at);
 
-  const title = document.createElement("strong");
-  title.textContent =
-   safeText(record.description || record.entry_type);
+  const status=document.createElement("small");
+  status.className="status";
+  status.textContent="Status: "+safeText(record.entry_status);
 
-  const date = document.createElement("small");
-  date.textContent = formatDate(record.created_at);
-
-  const status = document.createElement("small");
-  status.className = "status";
-  status.textContent =
-   "Status: " + safeText(record.entry_status);
-
-  const reference = document.createElement("small");
-  reference.textContent =
-   "Ref: " + safeText(record.reference);
+  const reference=document.createElement("small");
+  reference.textContent="Ref: "+safeText(record.reference);
 
   details.append(title,date,status,reference);
 
-  const amount = document.createElement("div");
-  amount.className = "amount";
-  amount.textContent = formatMoney(record.amount_kobo);
+  const amount=document.createElement("div");
+  amount.className="amount";
+  amount.textContent=formatMoney(record.amount_kobo);
 
   item.append(details,amount);
-
   historyElement.appendChild(item);
-
  });
 }
 
+function showPagaAccount(account){
+ accountResult.innerHTML="";
+ accountResult.style.display="block";
+
+ const label=document.createElement("div");
+ label.className="account-label";
+ label.textContent="Paga sandbox account number";
+
+ const number=document.createElement("strong");
+ number.textContent=safeText(account.account_number);
+
+ const name=document.createElement("p");
+ name.textContent="Account name: "+safeText(account.account_name);
+
+ const status=document.createElement("p");
+ status.textContent="Account status: "+safeText(account.account_status);
+
+ const warning=document.createElement("p");
+ warning.textContent="SANDBOX ONLY — this is not a real funding account. Do not send money to it.";
+
+ accountResult.append(label,number,name,status,warning);
+
+ if(account.account_number){
+  const copy=document.createElement("button");
+  copy.type="button";
+  copy.className="copy-btn";
+  copy.textContent="Copy test account number";
+  copy.addEventListener("click",async()=>{
+   try{
+    await navigator.clipboard.writeText(String(account.account_number));
+    copy.textContent="Copied";
+   }catch(e){
+    copy.textContent="Copy unavailable";
+   }
+  });
+  accountResult.appendChild(copy);
+ }
+}
+
+generateButton.addEventListener("click",async()=>{
+ if(!currentUser){
+  pagaMessage.className="error";
+  pagaMessage.textContent="Please sign in again before continuing.";
+  return;
+ }
+
+ generateButton.disabled=true;
+ generateButton.textContent="Requesting sandbox account...";
+ pagaMessage.className="loading";
+ pagaMessage.textContent="Contacting Paga sandbox securely...";
+ accountResult.style.display="none";
+ accountResult.innerHTML="";
+
+ try{
+  const {data,error}=await client.functions.invoke(
+   "paga-create-account",
+   {body:{}}
+  );
+
+  if(error){
+   let detail=error.message||"The request could not be completed.";
+   try{
+    if(error.context&&typeof error.context.json==="function"){
+     const body=await error.context.json();
+     if(body&&body.error)detail=body.error;
+    }
+   }catch(e){}
+   throw new Error(detail);
+  }
+
+  if(!data||data.success!==true||!data.account){
+   throw new Error(data?.error||"Paga did not confirm the sandbox account.");
+  }
+
+  showPagaAccount(data.account);
+  pagaMessage.className="success";
+  pagaMessage.textContent="Paga confirmed a sandbox account. No real funds have been moved.";
+
+ }catch(error){
+  pagaMessage.className="error";
+  pagaMessage.textContent="Sandbox account request failed: "+(error.message||"Please try again later.");
+ }finally{
+  generateButton.disabled=false;
+  generateButton.textContent="Generate Paga Sandbox Account";
+ }
+});
+
 initialize();
 </script>
-
 </body>
 </html>
