@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -12,7 +11,6 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
  --navy:#050e20;
- --navy2:#102746;
  --gold:#d8b568;
  --gold2:#f8e5b2;
  --text:#edf1f8;
@@ -35,10 +33,7 @@ body{
  box-shadow:0 15px 40px #0007;
 }
 .top{display:flex;align-items:center;justify-content:space-between}
-.brand{
- font-size:20px;letter-spacing:2px;
- font-weight:900;color:var(--gold2)
-}
+.brand{font-size:20px;letter-spacing:2px;font-weight:900;color:var(--gold2)}
 .back{
  color:var(--gold2);text-decoration:none;font-size:13px;
  border:1px solid #d8b56855;padding:9px 14px;border-radius:20px
@@ -62,34 +57,9 @@ body{
 }
 .balance-card span{font-size:12px;color:#d2dbea}
 .balance-card strong{
- display:block;font-size:25px;color:var(--gold2);
- margin-top:9px
+ display:block;font-size:27px;color:var(--gold2);margin-top:9px
 }
-label{
- display:block;margin:19px 0 8px;
- font-size:12px;font-weight:750;color:#e8d4a5
-}
-input,select{
- width:100%;padding:15px 14px;border-radius:13px;
- border:1px solid #ffffff27;background:#09182b;
- color:white;font-size:15px;outline:none;font-family:inherit
-}
-input:focus,select:focus{
- border-color:var(--gold);
- box-shadow:0 0 0 3px #d8b56818
-}
-input::placeholder{color:#8493a8}
-select option{background:#0b1c36;color:white}
-.amount-wrap{position:relative}
-.currency{
- position:absolute;left:14px;top:50%;
- transform:translateY(-50%);
- color:var(--gold2);font-weight:800
-}
-.amount-wrap input{
- padding-left:43px;font-size:25px;font-weight:800
-}
-.helper{font-size:10px;color:var(--muted);margin-top:7px;line-height:1.6}
+.helper{font-size:11px;color:var(--muted);margin-top:7px;line-height:1.6}
 .method{
  display:flex;align-items:center;gap:13px;
  padding:15px;margin-top:11px;border-radius:15px;
@@ -106,52 +76,12 @@ select option{background:#0b1c36;color:white}
 .method-info p{font-size:10px;color:var(--muted);margin:5px 0 0}
 .tag{
  font-size:9px;color:var(--gold2);
- border:1px solid #d8b56860;
- padding:6px 8px;border-radius:15px
+ border:1px solid #d8b56860;padding:6px 8px;border-radius:15px
 }
-.primary,.secondary{
- width:100%;padding:16px;border-radius:14px;
- margin-top:22px;font-size:13px;font-weight:900;
- letter-spacing:1px;cursor:pointer
-}
-.primary{
- border:1px solid #fff0bd;color:#172238;
- background:linear-gradient(135deg,#fff0bd,#c49a4c);
- box-shadow:0 9px 22px #0004
-}
-.secondary{
- color:var(--gold2);background:#ffffff0b;
- border:1px solid #d8b56860
-}
-button:disabled{opacity:.55;cursor:not-allowed}
 .notice{
  padding:14px;margin-top:17px;border-radius:14px;
  color:#f0dcae;background:#d8b56812;
- border:1px solid #d8b56840;
- font-size:11px;line-height:1.7
-}
-.hidden{display:none}
-#message{
- margin-top:16px;font-size:12px;line-height:1.7;
- overflow-wrap:anywhere
-}
-.success{
- padding:16px;border-radius:14px;
- background:#d8b56816;color:#f8e5b2;
- border:1px solid #d8b56870
-}
-.error{
- padding:13px;border-radius:12px;
- background:#7e202033;color:#ffbcbc;border:1px solid #e66
-}
-.reference{
- margin-top:14px;padding:15px;
- border-radius:13px;background:#ffffff0a;
- border:1px solid #ffffff20
-}
-.reference strong{
- display:block;color:var(--gold2);
- font-size:15px;margin-top:7px;overflow-wrap:anywhere
+ border:1px solid #d8b56840;font-size:11px;line-height:1.7
 }
 .history-item{
  padding:15px;margin-top:11px;border-radius:14px;
@@ -159,8 +89,20 @@ button:disabled{opacity:.55;cursor:not-allowed}
  display:flex;justify-content:space-between;gap:10px
 }
 .history-item strong{font-size:12px}
-.history-item small{display:block;color:var(--muted);margin-top:6px;font-size:10px}
-.history-item .amount{color:var(--gold2);font-weight:800;font-size:12px}
+.history-item small{
+ display:block;color:var(--muted);margin-top:6px;font-size:10px;
+ overflow-wrap:anywhere
+}
+.history-item .amount{
+ color:var(--gold2);font-weight:800;font-size:12px;white-space:nowrap
+}
+.status{color:var(--gold2)!important}
+.loading{color:var(--muted);font-size:12px}
+.error{
+ padding:13px;border-radius:12px;
+ background:#7e202033;color:#ffbcbc;border:1px solid #e66;
+ font-size:12px;line-height:1.6
+}
 footer{
  text-align:center;color:#8190a6;
  font-size:10px;padding:25px 12px;line-height:1.8
@@ -173,7 +115,7 @@ footer{
 <header class="header">
  <div class="top">
   <div class="brand">BEEPERPAY</div>
-  <a class="back" href="dashboard.html">← Dashboard</a>
+  <a class="back" href="index.html">← Dashboard</a>
  </div>
  <h1>Add Money</h1>
  <p>Fund your Beeperpay account with ease.</p>
@@ -183,113 +125,61 @@ footer{
 
  <div class="balance-card">
   <span>Wallet Balance</span>
-  <strong>₦0.00</strong>
-  <div class="helper">Demo balance. No real funds are currently available.</div>
+  <strong id="walletBalance">Loading...</strong>
+  <div class="helper" id="walletStatus">
+   Connecting securely to your wallet...
+  </div>
  </div>
 
- <section class="card" id="formSection">
+ <section class="card">
   <h3>Fund Your Account</h3>
-  <p class="helper">Enter the amount you would like to add.</p>
+  <p class="helper">
+   Choose how you would like to fund your Beeperpay wallet.
+  </p>
 
-  <form id="fundingForm">
-
-   <label for="amount">Funding Amount</label>
-   <div class="amount-wrap">
-    <span class="currency">₦</span>
-    <input id="amount" type="number"
-     min="100" max="100000000" step="1"
-     placeholder="0.00" required>
+  <div class="method">
+   <div class="method-icon">🏦</div>
+   <div class="method-info">
+    <strong>Bank Transfer</strong>
+    <p>Bank funding setup is not yet activated.</p>
    </div>
-   <div class="helper">Minimum demo request: ₦100.</div>
+   <span class="tag">COMING SOON</span>
+  </div>
 
-   <label>Choose Payment Method</label>
-
-   <div class="method">
-    <div class="method-icon">🏦</div>
-    <div class="method-info">
-     <strong>Bank Transfer</strong>
-     <p>Bank funding integration not yet enabled.</p>
-    </div>
-    <span class="tag">COMING SOON</span>
+  <div class="method">
+   <div class="method-icon">💳</div>
+   <div class="method-info">
+    <strong>Card Payment</strong>
+    <p>Secure card payment setup is not yet activated.</p>
    </div>
+   <span class="tag">COMING SOON</span>
+  </div>
 
-   <div class="method">
-    <div class="method-icon">💳</div>
-    <div class="method-info">
-     <strong>Card Payment</strong>
-     <p>Secure card payment integration pending.</p>
-    </div>
-    <span class="tag">COMING SOON</span>
+  <div class="method">
+   <div class="method-icon">🟡</div>
+   <div class="method-info">
+    <strong>Paga Funding</strong>
+    <p>Paga payment confirmation is being integrated.</p>
    </div>
-
-   <div class="method">
-    <div class="method-icon">🟡</div>
-    <div class="method-info">
-     <strong>Paga Funding</strong>
-     <p>Partner connection and payment confirmation pending.</p>
-    </div>
-    <span class="tag">COMING SOON</span>
-   </div>
-
-   <label for="method">Select Preferred Method</label>
-   <select id="method" required>
-    <option value="">Select a method</option>
-    <option value="Bank Transfer">Bank Transfer</option>
-    <option value="Card Payment">Card Payment</option>
-    <option value="Paga Funding">Paga Funding</option>
-   </select>
-
-   <button class="primary" type="submit">
-    CREATE FUNDING REQUEST →
-   </button>
-  </form>
+   <span class="tag">COMING SOON</span>
+  </div>
 
   <div class="notice">
-   <strong>Important:</strong> This page currently creates demonstration requests only. It does not provide bank details, process card payments, receive funds or increase your wallet balance.
+   <strong>Important:</strong>
+   Your wallet balance is loaded from your Beeperpay account.
+   Payment methods are not active yet. Do not transfer money to
+   any account claiming to be a Beeperpay funding account until
+   official payment instructions are displayed here.
   </div>
- </section>
-
- <section class="card hidden" id="resultSection">
-  <h3>Funding Request</h3>
-  <div class="success">
-   Your demonstration funding request has been created.
-   No payment has been received.
-  </div>
-
-  <div class="reference">
-   <span class="helper">Demo Reference Number</span>
-   <strong id="referenceNumber"></strong>
-  </div>
-
-  <div class="reference">
-   <span class="helper">Requested Amount</span>
-   <strong id="resultAmount"></strong>
-  </div>
-
-  <div class="reference">
-   <span class="helper">Payment Method</span>
-   <strong id="resultMethod"></strong>
-  </div>
-
-  <div class="reference">
-   <span class="helper">Request Status</span>
-   <strong>DEMO ONLY - NOT PAID</strong>
-  </div>
-
-  <button class="secondary" id="newRequest">
-   CREATE ANOTHER REQUEST
-  </button>
-  <a href="dashboard.html" class="primary"
-   style="display:block;text-align:center;text-decoration:none;color:#172238">
-   RETURN TO DASHBOARD
-  </a>
  </section>
 
  <section class="card" style="margin-top:20px">
-  <h3>Recent Funding Requests</h3>
-  <p class="helper">Your demonstration requests on this device.</p>
+  <h3>Wallet Transactions</h3>
+  <p class="helper">
+   Your wallet activity recorded by Beeperpay.
+  </p>
   <div id="history">
-   <p class="helper">No funding requests yet.</p>
+   <p class="loading">Loading your transactions...</p>
   </div>
  </section>
 
@@ -304,158 +194,213 @@ footer{
 </footer>
 
 <script>
-const SUPABASE_URL = "https://wrjvcvxswdojpxzcwyqw.supabase.co";
-const SUPABASE_KEY = "sb_publishable_zTksapAhIoJp_0-9w1twlQ_j7WECGcv";
+const SUPABASE_URL =
+ "https://wrjvcvxswdojpxzcwyqw.supabase.co";
+
+const SUPABASE_KEY =
+ "sb_publishable_zTksapAhIoJp_0-9w1twlQ_j7WECGcv";
 
 const client = window.supabase.createClient(
  SUPABASE_URL,
  SUPABASE_KEY
 );
 
-let currentUser = null;
+const balanceElement =
+ document.getElementById("walletBalance");
 
-const amountInput = document.getElementById("amount");
-const methodInput = document.getElementById("method");
-const form = document.getElementById("fundingForm");
-const formSection = document.getElementById("formSection");
-const resultSection = document.getElementById("resultSection");
-const message = document.getElementById("message");
+const walletStatus =
+ document.getElementById("walletStatus");
 
-function formatMoney(amount){
- return "₦" + Number(amount).toLocaleString("en-NG",{
-  minimumFractionDigits:2,
-  maximumFractionDigits:2
+const historyElement =
+ document.getElementById("history");
+
+const messageElement =
+ document.getElementById("message");
+
+function formatMoney(kobo){
+ const naira = Number(kobo || 0) / 100;
+
+ return "₦" + naira.toLocaleString("en-NG", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2
  });
 }
 
+function safeText(value){
+ return value === null ||
+        value === undefined ||
+        value === ""
+        ? "—"
+        : String(value);
+}
+
+function formatDate(value){
+ if(!value) return "Date unavailable";
+
+ const date = new Date(value);
+
+ if(Number.isNaN(date.getTime())){
+  return "Date unavailable";
+ }
+
+ return date.toLocaleString("en-NG");
+}
+
+function showError(text){
+ messageElement.className = "error";
+ messageElement.textContent = text;
+}
+
 async function initialize(){
- const {data,error} = await client.auth.getUser();
 
- if(error || !data.user){
-  window.location.href = "login.html";
-  return;
- }
-
- currentUser = data.user;
- showHistory();
-}
-
-function getStorageKey(){
- return "beeperpay_demo_funding_" + currentUser.id;
-}
-
-function getRequests(){
  try{
-  const records = JSON.parse(
-   localStorage.getItem(getStorageKey()) || "[]"
-  );
-  return Array.isArray(records) ? records : [];
+
+  const {data,error} = await client.auth.getUser();
+
+  if(error || !data.user){
+   window.location.href = "index.html";
+   return;
+  }
+
+  const user = data.user;
+
+  await loadWallet(user.id);
+
  }catch(error){
-  return [];
+
+  balanceElement.textContent = "Unavailable";
+  walletStatus.textContent = "Unable to connect to your wallet.";
+
+  showError(
+   "Connection error: " + error.message
+  );
+
  }
 }
 
-function saveRequests(records){
- localStorage.setItem(getStorageKey(),JSON.stringify(records));
-}
+async function loadWallet(userId){
 
-function showHistory(){
- const history = document.getElementById("history");
- const records = getRequests().slice().reverse();
+ const {data:wallet,error} = await client
+  .from("wallet_accounts")
+  .select("id,balance_kobo,currency,account_status")
+  .eq("user_id",userId)
+  .maybeSingle();
 
- history.replaceChildren();
+ if(error){
 
- if(records.length === 0){
-  history.textContent = "No funding requests yet.";
-  history.className = "helper";
+  balanceElement.textContent = "Unavailable";
+  walletStatus.textContent = "Could not load your wallet.";
+
+  showError(
+   "Wallet loading failed: " + error.message
+  );
+
+  historyElement.textContent =
+   "Transaction history is unavailable.";
+
   return;
  }
 
- history.className = "";
+ if(!wallet){
 
- records.slice(0,10).forEach(record=>{
+  balanceElement.textContent = "₦0.00";
+
+  walletStatus.textContent =
+   "No wallet account has been assigned to this login yet.";
+
+  historyElement.textContent =
+   "No wallet account found.";
+
+  return;
+ }
+
+ balanceElement.textContent =
+  formatMoney(wallet.balance_kobo);
+
+ walletStatus.textContent =
+  "Wallet status: " + safeText(wallet.account_status);
+
+ await loadHistory(userId);
+}
+
+async function loadHistory(userId){
+
+ historyElement.innerHTML = "";
+
+ const loading = document.createElement("p");
+ loading.className = "loading";
+ loading.textContent = "Loading your transactions...";
+
+ historyElement.appendChild(loading);
+
+ const {data:records,error} = await client
+  .from("wallet_ledger")
+  .select(
+   "entry_type,amount_kobo,reference,description,entry_status,created_at"
+  )
+  .eq("user_id",userId)
+  .order("created_at",{ascending:false})
+  .limit(20);
+
+ historyElement.innerHTML = "";
+
+ if(error){
+
+  const errorText = document.createElement("p");
+  errorText.className = "helper";
+  errorText.textContent =
+   "Could not load transaction history: " + error.message;
+
+  historyElement.appendChild(errorText);
+  return;
+ }
+
+ if(!records || records.length === 0){
+
+  const empty = document.createElement("p");
+  empty.className = "helper";
+  empty.textContent =
+   "No wallet transactions have been recorded yet.";
+
+  historyElement.appendChild(empty);
+  return;
+ }
+
+ records.forEach(record=>{
+
   const item = document.createElement("div");
   item.className = "history-item";
 
   const details = document.createElement("div");
+
   const title = document.createElement("strong");
-  title.textContent = record.method;
+  title.textContent =
+   safeText(record.description || record.entry_type);
 
   const date = document.createElement("small");
-  date.textContent = record.date;
+  date.textContent = formatDate(record.created_at);
 
   const status = document.createElement("small");
-  status.textContent = "Demo only - not paid";
+  status.className = "status";
+  status.textContent =
+   "Status: " + safeText(record.entry_status);
 
-  details.append(title,date,status);
+  const reference = document.createElement("small");
+  reference.textContent =
+   "Ref: " + safeText(record.reference);
+
+  details.append(title,date,status,reference);
 
   const amount = document.createElement("div");
   amount.className = "amount";
-  amount.textContent = formatMoney(record.amount);
+  amount.textContent = formatMoney(record.amount_kobo);
 
   item.append(details,amount);
-  history.appendChild(item);
+
+  historyElement.appendChild(item);
+
  });
 }
-
-form.addEventListener("submit",function(event){
- event.preventDefault();
- message.textContent = "";
- message.className = "";
-
- const amount = Number(amountInput.value);
- const method = methodInput.value;
-
- if(!Number.isFinite(amount) || amount < 100 || amount > 100000000){
-  message.className = "error";
-  message.textContent = "Please enter a valid amount between ₦100 and ₦100,000,000.";
-  return;
- }
-
- if(!method){
-  message.className = "error";
-  message.textContent = "Please select a payment method.";
-  return;
- }
-
- if(!currentUser){
-  message.className = "error";
-  message.textContent = "Please sign in again.";
-  return;
- }
-
- const reference = "BPF" + Date.now();
-
- const request = {
-  reference:reference,
-  amount:amount,
-  method:method,
-  status:"DEMO ONLY - NOT PAID",
-  date:new Date().toLocaleString("en-NG")
- };
-
- const records = getRequests();
- records.push(request);
- saveRequests(records);
-
- document.getElementById("referenceNumber").textContent = reference;
- document.getElementById("resultAmount").textContent = formatMoney(amount);
- document.getElementById("resultMethod").textContent = method;
-
- formSection.classList.add("hidden");
- resultSection.classList.remove("hidden");
-
- showHistory();
-
- window.scrollTo({top:0,behavior:"smooth"});
-});
-
-document.getElementById("newRequest").addEventListener("click",function(){
- resultSection.classList.add("hidden");
- formSection.classList.remove("hidden");
- form.reset();
- window.scrollTo({top:0,behavior:"smooth"});
-});
 
 initialize();
 </script>
