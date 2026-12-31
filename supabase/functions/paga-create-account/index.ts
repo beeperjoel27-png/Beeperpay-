@@ -19,13 +19,43 @@ function reply(data: unknown, status = 200) {
   });
 }
 
-async function sha512(value: string) {
-  const bytes = new TextEncoder().encode(value);
-  const digest = await crypto.subtle.digest("SHA-512", bytes);
+async function sha512(value: string): Promise<string> {
+  const digest = await crypto.subtle.digest(
+    "SHA-512",
+    new TextEncoder().encode(value),
+  );
 
   return Array.from(new Uint8Array(digest))
     .map((b) => b.toString(16).padStart(2, "0"))
     .join("");
+}
+
+async function readPagaResponse(response: Response) {
+  const raw = await response.text();
+
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return {
+      statusCode: "INVALID_RESPONSE",
+      statusMessage: raw.slice(0, 180),
+    };
+  }
+}
+
+function safePagaLog(
+  operation: string,
+  httpStatus: number,
+  result: Record<string, unknown>,
+) {
+  console.info("PAGA_ACCOUNT_DIAGNOSTIC", {
+    operation,
+    httpStatus,
+    statusCode: String(result.statusCode ?? "MISSING"),
+    statusMessage: String(
+      result.statusMessage ?? "No message returned",
+    ).slice(0, 180),
+  });
 }
 
 Deno.serve(async (req) => {
@@ -41,20 +71,24 @@ Deno.serve(async (req) => {
     const publicKey = Deno.env.get("PAGA_PUBLIC_KEY");
     const secretKey = Deno.env.get("PAGA_SECRET_KEY");
     const hashKey = Deno.env.get("PAGA_HASH_KEY");
-
     const supabaseUrl = Deno.env.get("SUPABASE_URL");
-    const serviceKey = Deno.env.get(
-      "SUPABASE_SERVICE_ROLE_KEY"
-    );
+    const serviceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 
     if (
       !publicKey || !secretKey || !hashKey ||
       !supabaseUrl || !serviceKey
     ) {
-      return reply({
-        error: "Server configuration incomplete"
-      }, 500);
+      console.error("Paga account configuration incomplete");
+      return reply({ error: "Server configuration incomplete" }, 500);
     }
+
+    const authorization = req.headers.get("Authorization");
+
+    if (!authorization?.startsWith("Bearer ")) {
+      return reply({ error: "Login required" }, 401);
+    }
+
+    const token = authorization.slice(7);
 
     const supabase = createClient(
       supabaseUrl,
@@ -64,17 +98,8 @@ Deno.serve(async (req) => {
           persistSession: false,
           autoRefreshToken: false,
         },
-      }
+      },
     );
-
-    const authorization =
-      req.headers.get("Authorization");
-
-    if (!authorization?.startsWith("Bearer ")) {
-      return reply({ error: "Login required" }, 401);
-    }
-
-    const token = authorization.slice(7);
 
     const { data: authData, error: authError } =
       await supabase.auth.getUser(token);
@@ -93,9 +118,7 @@ Deno.serve(async (req) => {
         .single();
 
     if (profileError || !profile) {
-      return reply({
-        error: "Customer profile not found"
-      }, 404);
+      return reply({ error: "Customer profile not found" }, 404);
     }
 
     if (
@@ -103,7 +126,7 @@ Deno.serve(async (req) => {
       profile.verification_status !== "Verified"
     ) {
       return reply({
-        error: "Active and verified profile required"
+        error: "Active and verified profile required",
       }, 403);
     }
 
@@ -115,12 +138,15 @@ Deno.serve(async (req) => {
         .maybeSingle();
 
     if (lookupError) {
-      return reply({
-        error: "Account lookup failed"
-      }, 500);
+      console.error("Paga account database lookup failed");
+      return reply({ error: "Account lookup failed" }, 500);
     }
 
-    if (existing?.account_number) {
+    if (
+      existing?.account_number &&
+      /^\d{10}$/.test(String(existing.account_number)) &&
+      existing.account_status === "ACTIVE"
+    ) {
       return reply({
         success: true,
         environment: "SANDBOX",
@@ -128,56 +154,54 @@ Deno.serve(async (req) => {
       });
     }
 
-    const fullName =
-      String(profile.full_name || "").trim();
-
-    const names = fullName.split(/\s+/);
+    const fullName = String(profile.full_name || "").trim();
+    const names = fullName.split(/\s+/).filter(Boolean);
 
     if (names.length < 2) {
-      return reply({
-        error: "First and last name required"
-      }, 400);
+      return reply({ error: "First and last name required" }, 400);
     }
 
-    const phone = profile.phone_number;
-    const email = user.email_confirmed_at
-      ? user.email
-      : null;
+    const phone = String(profile.phone_number || "").trim();
+    const email = user.email_confirmed_at ? user.email : null;
 
     if (!phone && !email) {
       return reply({
-        error: "Customer contact details required"
+        error: "A verified email or phone number is required",
       }, 400);
     }
 
-    const identifier = user.id
-      .replace(/-/g, "")
-      .slice(0, 26);
+    // Keep the same account references when retrying an existing request.
+    const identifier = user.id.replace(/-/g, "").slice(0, 26);
 
     const accountReference =
-      existing?.account_reference ||
-      `BP-${identifier}`;
+      existing?.account_reference || `BP-${identifier}`;
 
     const referenceNumber =
-      existing?.reference_number ||
-      `BP-${crypto.randomUUID()}`;
+      existing?.reference_number || `BP-${crypto.randomUUID()}`;
+
+    if (
+      accountReference.length < 11 ||
+      accountReference.length > 30
+    ) {
+      return reply({ error: "Invalid account reference" }, 500);
+    }
 
     if (!existing) {
-      const { error: insertError } =
-        await supabase
-          .from("paga_customer_accounts")
-          .insert({
-            user_id: user.id,
-            account_reference: accountReference,
-            reference_number: referenceNumber,
-            account_name: fullName,
-            account_status: "PENDING",
-            currency: "NGN",
-          });
+      const { error: insertError } = await supabase
+        .from("paga_customer_accounts")
+        .insert({
+          user_id: user.id,
+          account_reference: accountReference,
+          reference_number: referenceNumber,
+          account_name: fullName,
+          account_status: "PENDING",
+          currency: "NGN",
+        });
 
       if (insertError) {
+        console.error("Paga account preparation failed");
         return reply({
-          error: "Account preparation failed. Retry."
+          error: "Account preparation failed. Please retry.",
         }, 409);
       }
     }
@@ -189,43 +213,72 @@ Deno.serve(async (req) => {
       "Basic " + btoa(`${publicKey}:${secretKey}`);
 
     async function retrieveAccount() {
-      const ref = crypto.randomUUID();
+      const retrieveReference = crypto.randomUUID();
 
       const hash = await sha512(
-        ref + accountReference + hashKey
+        retrieveReference + accountReference + hashKey,
       );
 
       const response = await fetch(
-        `${baseUrl}/${encodeURIComponent(accountReference)}?referenceNumber=${encodeURIComponent(ref)}`,
+        `${baseUrl}/${encodeURIComponent(accountReference)}?referenceNumber=${encodeURIComponent(retrieveReference)}`,
         {
+          method: "GET",
           headers: {
             Authorization: basicAuth,
             hash,
             Accept: "application/json",
           },
           signal: AbortSignal.timeout(20000),
-        }
+        },
       );
 
-      if (!response.ok) return null;
+      const result = await readPagaResponse(response);
 
-      const result = await response.json();
+      safePagaLog("RETRIEVE", response.status, result);
 
-      return String(result.statusCode) === "0"
-        ? result
-        : null;
+      if (
+        response.ok &&
+        String(result.statusCode) === "0"
+      ) {
+        return result;
+      }
+
+      return null;
     }
 
-    let result = existing
-      ? await retrieveAccount()
-      : null;
+    // First check whether a previous attempt already created the account.
+    let result = existing ? await retrieveAccount() : null;
 
     if (!result) {
-      const hash = await sha512(
-        referenceNumber +
-        accountReference +
-        hashKey
-      );
+      // Paga's documented creation hash order:
+      // referenceNumber + accountReference + iifiNumber
+      // + bankPublicId + destination + accountNumber
+      // + callbackUrl + hashKey.
+      //
+      // Optional fields not being sent must be empty strings.
+      const createHashInput = [
+        referenceNumber,
+        accountReference,
+        "", // iifiNumber
+        "", // autoSweep.bankPublicId
+        "", // autoSweep.destination
+        "", // autoSweep.accountNumber
+        "", // callbackUrl
+        hashKey,
+      ].join("");
+
+      const hash = await sha512(createHashInput);
+
+      const requestBody = {
+        referenceNumber,
+        accountReference,
+        accountName: fullName,
+        firstName: names[0],
+        lastName: names.slice(1).join(" "),
+        ...(phone ? { phoneNumber: phone } : {}),
+        ...(email ? { email } : {}),
+        status: "ACTIVE",
+      };
 
       const response = await fetch(baseUrl, {
         method: "POST",
@@ -235,25 +288,26 @@ Deno.serve(async (req) => {
           "Content-Type": "application/json",
           Accept: "application/json",
         },
-        body: JSON.stringify({
-          referenceNumber,
-          accountReference,
-          accountName: fullName,
-          firstName: names[0],
-          lastName: names.slice(1).join(" "),
-          ...(phone ? { phoneNumber: phone } : {}),
-          ...(email ? { email } : {}),
-          status: "ACTIVE",
-        }),
+        body: JSON.stringify(requestBody),
         signal: AbortSignal.timeout(20000),
       });
 
-      result = await response.json();
+      result = await readPagaResponse(response);
 
+      safePagaLog("CREATE", response.status, result);
+
+      // A duplicate response can mean a previous request succeeded.
       if (String(result.statusCode) === "102") {
         result = await retrieveAccount();
-      } else if (!response.ok) {
-        result = null;
+      }
+
+      if (!response.ok && !result) {
+        return reply({
+          success: false,
+          error: "Paga rejected the account request.",
+          pagaHttpStatus: response.status,
+          pagaStatusCode: "REQUEST_FAILED",
+        }, 502);
       }
     }
 
@@ -261,14 +315,25 @@ Deno.serve(async (req) => {
       !result ||
       String(result.statusCode) !== "0" ||
       result.accountReference !== accountReference ||
-      !/^\d{10}$/.test(
-        String(result.accountNumber || "")
-      ) ||
-      result.currency !== "NGN"
+      !/^\d{10}$/.test(String(result.accountNumber || "")) ||
+      result.currency !== "NGN" ||
+      result.status !== "ACTIVE"
     ) {
+      const statusCode = String(result?.statusCode ?? "UNKNOWN");
+      const statusMessage = String(
+        result?.statusMessage ?? "Paga did not confirm the account",
+      ).slice(0, 180);
+
+      console.warn("PAGA_ACCOUNT_NOT_CONFIRMED", {
+        statusCode,
+        statusMessage,
+      });
+
       return reply({
         success: false,
-        error: "Paga account not confirmed. Retry later."
+        error: "Paga has not confirmed the account yet.",
+        pagaStatusCode: statusCode,
+        pagaStatusMessage: statusMessage,
       }, 502);
     }
 
@@ -279,6 +344,7 @@ Deno.serve(async (req) => {
           account_number: result.accountNumber,
           account_name: fullName,
           account_status: result.status,
+          currency: "NGN",
           updated_at: new Date().toISOString(),
         })
         .eq("user_id", user.id)
@@ -286,8 +352,10 @@ Deno.serve(async (req) => {
         .single();
 
     if (updateError) {
+      console.error("Paga account database reconciliation failed");
       return reply({
-        error: "Account reconciliation required"
+        success: false,
+        error: "Paga account created but database reconciliation is required.",
       }, 500);
     }
 
@@ -297,11 +365,14 @@ Deno.serve(async (req) => {
       account,
     });
 
-  } catch {
+  } catch (error) {
+    console.error("Paga account function failed", {
+      errorName: error instanceof Error ? error.name : "UnknownError",
+    });
+
     return reply({
       success: false,
-      error: "Service temporarily unavailable"
+      error: "Service temporarily unavailable. Check function logs.",
     }, 500);
   }
 });
-
