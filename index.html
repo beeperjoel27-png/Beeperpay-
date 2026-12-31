@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -43,7 +44,6 @@ button{cursor:pointer}
 .screen.active{display:block}
 .notice{background:#fff8e8;color:#805d15;border:1px solid #f2dfb3;border-radius:12px;padding:11px;font-size:12px;margin-top:12px}
 .login{padding:24px 22px}
-.login h1{color:var(--navy)}
 .pill{font-size:10px;color:#8a651a;background:#fff4d8;border-radius:20px;padding:5px 8px}
 .back{border:0;background:none;color:var(--navy);font-weight:700;padding:5px 0 15px}
 .empty{text-align:center;padding:24px;color:var(--muted);font-size:13px}
@@ -131,6 +131,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
   <div class="notice">Use your registered Beeperpay customer email and password. Never share your password, transaction PIN, BVN or NIN.</div>
  </div>
 </section>
+
 <section id="home" class="screen">
  <div class="top" id="homeTop">
   <div class="topline">
@@ -168,10 +169,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
   <div class="panel">
    <div class="sectionhead">Quick services <span class="muted">Explore</span></div>
    <div class="grid">
-    <!-- ADD MONEY: available to CEO and every customer -->
-    <a class="tile" href="add-money.html">
-     <span>＋</span>Add Money
-    </a>
+    <a class="tile" href="add-money.html"><span>＋</span>Add Money</a>
     <button class="tile" onclick="show('transfer')"><span>↗</span>Transfer</button>
     <button class="tile" onclick="show('bills')"><span>▣</span>Pay bills</button>
     <button class="tile" onclick="show('airtime')"><span>▤</span>Airtime &amp; data</button>
@@ -187,6 +185,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
   <div class="notice">Wallet balances are read from your Beeperpay database. Transfers and bill payments are not enabled for real money.</div>
  </div>
 </section>
+
 <section id="transfer" class="screen">
  <div class="content"><button class="back" onclick="show('home')">← Back to Home</button>
   <div class="panel">
@@ -199,6 +198,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </div>
  </div>
 </section>
+
 <section id="bills" class="screen">
  <div class="content"><button class="back" onclick="show('home')">← Back to Home</button>
   <div class="panel"><h2>Pay bills</h2><p class="muted">Choose a demo bill category.</p>
@@ -210,6 +210,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </div>
  </div>
 </section>
+
 <section id="airtime" class="screen">
  <div class="content"><button class="back" onclick="show('home')">← Back to Home</button>
   <div class="panel"><h2>Airtime &amp; data</h2>
@@ -219,6 +220,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </div>
  </div>
 </section>
+
 <section id="savings" class="screen">
  <div class="content"><button class="back" onclick="show('home')">← Back to Home</button>
   <div class="panel"><h2>Savings</h2><p>Explore planned savings features and goals.</p>
@@ -226,6 +228,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </div>
  </div>
 </section>
+
 <section id="loans" class="screen">
  <div class="content">
   <button class="back" onclick="show('home')">← Back to Home</button>
@@ -268,6 +271,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </div>
  </div>
 </section>
+
 <section id="activity" class="screen">
  <div class="content"><button class="back" onclick="show('home')">← Back to Home</button>
   <div class="panel">
@@ -278,6 +282,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </div>
  </div>
 </section>
+
 <section id="more" class="screen">
  <div class="content">
   <div class="panel"><h2>More</h2>
@@ -293,6 +298,7 @@ button:disabled{opacity:.6;cursor:not-allowed}
   </div>
  </div>
 </section>
+
 <nav class="nav" id="nav" style="display:none">
  <button class="active" data-screen="home" onclick="show('home')"><b>⌂</b>Home</button>
  <button data-screen="loans" onclick="show('loans')"><b>♧</b>Loan</button>
@@ -301,19 +307,25 @@ button:disabled{opacity:.6;cursor:not-allowed}
  <button data-screen="more" onclick="show('more')"><b>☰</b>More</button>
 </nav>
 </main>
+
 <script>
 const SUPABASE_URL="https://wrjvcvxswdojpxzcwyqw.supabase.co";
 const SUPABASE_KEY="sb_publishable_zTksapAhIoJp_0-9w1twlQ_j7WECGcv";
-const CEO_EMAIL="beeperpay@gmail.com";
+
+/* CORRECTED CEO EMAIL */
+const CEO_EMAIL="beeperpay27@gmail.com";
+
 const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let currentUser=null;
 let currentWallet=null;
 let balanceHidden=false;
 let actualBalanceText="";
 let passwordRecoveryActive=false;
+
 function isCEO(user){
  return (user?.email||"").trim().toLowerCase()===CEO_EMAIL;
 }
+
 function updateAccountIdentity(user){
  const ceo=isCEO(user);
  document.getElementById("ceoIdentity").classList.toggle("visible",ceo);
@@ -323,6 +335,7 @@ function updateAccountIdentity(user){
  document.getElementById("accountEmail").textContent=user?.email||"";
  document.getElementById("accountRole").textContent=ceo?"Account display: Founder & Chief Executive Officer":"Account type: Customer";
 }
+
 function show(id){
  document.querySelectorAll(".screen").forEach(s=>s.classList.remove("active"));
  document.getElementById(id).classList.add("active");
@@ -331,6 +344,7 @@ function show(id){
  if(id==="loans"&&currentUser)loadLoanApplications();
  window.scrollTo(0,0);
 }
+
 function setAuthMessage(message,type="info"){
  const box=document.getElementById("authStatus");
  box.textContent=message;
@@ -347,8 +361,7 @@ function hideAuthForms(){
  });
 }
 function showRegister(){
- clearAuthMessage();
- hideAuthForms();
+ clearAuthMessage();hideAuthForms();
  document.getElementById("registerForm").style.display="block";
 }
 function showLogin(){
@@ -357,19 +370,17 @@ function showLogin(){
  clearAuthMessage();
 }
 function showForgotPassword(){
- clearAuthMessage();
- hideAuthForms();
+ clearAuthMessage();hideAuthForms();
  document.getElementById("forgotForm").style.display="block";
  const email=document.getElementById("email").value.trim();
  if(email)document.getElementById("resetEmail").value=email;
 }
 function showPasswordUpdate(){
- passwordRecoveryActive=true;
- hideAuthForms();
+ passwordRecoveryActive=true;hideAuthForms();
  document.getElementById("updatePasswordForm").style.display="block";
- clearAuthMessage();
- show("login");
+ clearAuthMessage();show("login");
 }
+
 async function sendResetEmail(){
  const email=document.getElementById("resetEmail").value.trim();
  const button=document.getElementById("resetButton");
@@ -386,6 +397,7 @@ async function sendResetEmail(){
   button.disabled=false;button.textContent="Send reset link";
  }
 }
+
 async function saveNewPassword(){
  const password=document.getElementById("newPassword").value;
  const confirm=document.getElementById("confirmNewPassword").value;
@@ -412,6 +424,7 @@ async function saveNewPassword(){
   button.disabled=false;button.textContent="Update password";
  }
 }
+
 async function signIn(){
  const email=document.getElementById("email").value.trim();
  const password=document.getElementById("password").value;
@@ -429,6 +442,7 @@ async function signIn(){
   button.disabled=false;button.textContent="Sign in";
  }
 }
+
 async function registerCustomer(){
  const fullName=document.getElementById("fullName").value.trim();
  const phoneNumber=document.getElementById("phoneNumber").value.trim();
@@ -456,9 +470,9 @@ async function registerCustomer(){
   button.disabled=false;button.textContent="Create account";
  }
 }
+
 function toggleBalance(){
- balanceHidden=!balanceHidden;
- updateBalanceDisplay();
+ balanceHidden=!balanceHidden;updateBalanceDisplay();
 }
 function updateBalanceDisplay(){
  const balance=document.getElementById("balance");
@@ -468,6 +482,7 @@ function updateBalanceDisplay(){
  eye.setAttribute("aria-label",balanceHidden?"Reveal balance":"Hide balance");
  eye.title=balanceHidden?"Reveal balance":"Hide balance";
 }
+
 async function loadDashboard(user){
  currentUser=user;
  updateAccountIdentity(user);
@@ -484,12 +499,14 @@ async function loadDashboard(user){
  }
  currentWallet=wallet;displayWallet(wallet);show("home");await loadLedger();
 }
+
 function displayWallet(wallet){
  const amount=Number(wallet.balance_kobo)/100;
  actualBalanceText=new Intl.NumberFormat("en-NG",{style:"currency",currency:wallet.currency||"NGN"}).format(amount);
  updateBalanceDisplay();
  document.getElementById("walletStatus").textContent="Wallet status: "+wallet.account_status;
 }
+
 async function refreshWallet(){
  if(!currentUser)return;
  document.getElementById("walletStatus").textContent="Refreshing wallet...";
@@ -502,9 +519,11 @@ async function refreshWallet(){
   document.getElementById("walletStatus").textContent="Could not refresh wallet: "+error.message;
  }
 }
+
 function formatNaira(kobo){
  return new Intl.NumberFormat("en-NG",{style:"currency",currency:"NGN"}).format(Number(kobo)/100);
 }
+
 function renderLedger(entries,targetId){
  const target=document.getElementById(targetId);
  target.replaceChildren();
@@ -523,6 +542,7 @@ function renderLedger(entries,targetId){
   item.append(top,bottom);target.append(item);
  });
 }
+
 async function loadLedger(){
  if(!currentUser)return;
  document.getElementById("recentActivity").textContent="Loading activity...";
@@ -538,6 +558,7 @@ async function loadLedger(){
   document.getElementById("fullActivity").textContent="Could not load wallet activity: "+error.message;
  }
 }
+
 function showLoanMessage(message,type="info"){
  const box=document.getElementById("loanMessage");
  box.textContent=message;box.className="status show "+type;
@@ -546,6 +567,7 @@ function formatLoanStatus(status){
  const labels={pending:"Pending review",under_review:"Under review",eligible:"Eligible",approved:"Approved",rejected:"Not approved",disbursed:"Disbursed",cancelled:"Cancelled"};
  return labels[status]||status;
 }
+
 async function submitLoanApplication(event){
  event.preventDefault();
  if(!currentUser){showLoanMessage("Please sign in before applying.","error");return}
@@ -583,6 +605,7 @@ async function submitLoanApplication(event){
   button.disabled=false;button.textContent="Submit loan application";
  }
 }
+
 async function loadLoanApplications(){
  const target=document.getElementById("loanHistory");
  if(!currentUser){target.textContent="Please sign in to view your applications.";return}
@@ -613,6 +636,7 @@ async function loadLoanApplications(){
   target.className="empty";target.textContent="Could not load applications: "+error.message;
  }
 }
+
 async function logout(){
  await db.auth.signOut();
  currentUser=null;currentWallet=null;actualBalanceText="";balanceHidden=false;
@@ -622,12 +646,12 @@ async function logout(){
  document.getElementById("accountType").textContent="CUSTOMER WALLET";
  show("login");
 }
+
 function simulate(message){alert(message)}
+
 db.auth.onAuthStateChange((event,session)=>{
  if(event==="PASSWORD_RECOVERY"){
-  passwordRecoveryActive=true;
-  showPasswordUpdate();
-  return;
+  passwordRecoveryActive=true;showPasswordUpdate();return;
  }
  if(event==="SIGNED_OUT"){
   currentUser=null;currentWallet=null;actualBalanceText="";balanceHidden=false;
@@ -637,14 +661,14 @@ db.auth.onAuthStateChange((event,session)=>{
   show("login");
  }
 });
+
 (async function initialize(){
  const {data,error}=await db.auth.getSession();
  if(error){setAuthMessage("Unable to check your session. Please sign in again.","error");return}
  const isResetLink=new URLSearchParams(window.location.search).get("reset")==="1";
  if(isResetLink){
   if(data.session){
-   passwordRecoveryActive=true;
-   showPasswordUpdate();
+   passwordRecoveryActive=true;showPasswordUpdate();
   }else{
    showLogin();
    setAuthMessage("Please open the latest password reset link from your email. If it has expired, request another one.","error");
